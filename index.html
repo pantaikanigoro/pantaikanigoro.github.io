@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pantai Kanigoro</title>
+    <meta name="description" content="Foto, video, dan cerita Pantai Kanigoro, Gunungkidul.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --laut: #0c3a44;
+            --laut-tua: #07252c;
+            --buih: #f1f6f5;
+            --karang: #cdd3cf;
+            --matahari: #f0b648;
+            --teks: #10262b;
+            --judul: "Bricolage Grotesque", system-ui, sans-serif;
+            --isi: "Literata", Georgia, serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --buih: #0a1a1e;
+                --teks: #e6efee;
+                --karang: #2a3d41;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--isi);
+            background: var(--buih);
+            color: var(--teks);
+            line-height: 1.7;
+            font-size: 1.05rem
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            display: block
+        }
+
+        .wrap {
+            width: min(100% - 2.5rem, 44rem);
+            margin-inline: auto
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 92svh;
+            display: flex;
+            align-items: flex-end;
+            color: #fff;
+            background: linear-gradient(160deg, #1c6a78 0%, var(--laut) 55%, var(--laut-tua) 100%);
+            overflow: hidden
+        }
+
+        .hero img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(7, 37, 44, .85), rgba(7, 37, 44, 0) 60%)
+        }
+
+        .hero .wrap {
+            position: relative;
+            z-index: 1;
+            padding-block: 3rem 3.5rem
+        }
+
+        .hero h1 {
+            font-family: var(--judul);
+            font-weight: 800;
+            font-size: clamp(3rem, 15vw, 6.5rem);
+            line-height: .95;
+            letter-spacing: -.03em
+        }
+
+        .hero p {
+            margin-top: 1rem;
+            max-width: 28rem;
+            font-size: 1.15rem;
+            opacity: .92
+        }
+
+        .ombak {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 36px;
+            z-index: 2;
+            fill: var(--buih)
+        }
+
+        /* BAGIAN */
+        section {
+            padding-block: 3.5rem
+        }
+
+        h2 {
+            font-family: var(--judul);
+            font-weight: 700;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+            letter-spacing: -.02em
+        }
+
+        .narasi p+p {
+            margin-top: 1.1rem
+        }
+
+        .narasi p:first-of-type::first-letter {
+            font-family: var(--judul);
+            font-weight: 800;
+            font-size: 3.4rem;
+            float: left;
+            line-height: .85;
+            padding: .3rem .5rem 0 0;
+            color: var(--matahari)
+        }
+
+        /* GALERI */
+        .galeri {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .6rem
+        }
+
+        .galeri figure {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: .4rem;
+            background: linear-gradient(135deg, var(--karang), #9fb8b5)
+        }
+
+        .galeri figure:nth-child(3n+1) {
+            grid-column: span 2;
+            aspect-ratio: 16/10
+        }
+
+        .galeri img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: zoom-in;
+            transition: transform .4s
+        }
+
+        .galeri img:hover {
+            transform: scale(1.04)
+        }
+
+        .galeri figcaption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: .6rem .8rem;
+            font-size: .85rem;
+            color: #fff;
+            background: linear-gradient(to top, rgba(0, 0, 0, .6), transparent)
+        }
+
+        /* VIDEO */
+        .video {
+            background: var(--laut-tua);
+            color: #fff
+        }
+
+        .video video {
+            width: 100%;
+            border-radius: .4rem;
+            background: #000;
+            aspect-ratio: 16/9
+        }
+
+        /* INFO */
+        dl {
+            display: grid;
+            gap: 1.1rem
+        }
+
+        dt {
+            font-family: var(--judul);
+            font-weight: 700
+        }
+
+        dd {
+            border-left: 3px solid var(--matahari);
+            padding-left: .9rem;
+            margin-top: .2rem
+        }
+
+        .tombol {
+            display: inline-block;
+            margin-top: 1.8rem;
+            padding: .9rem 1.5rem;
+            background: var(--matahari);
+            color: #2b1d00;
+            font-family: var(--judul);
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 2rem
+        }
+
+        .tombol:focus-visible,
+        a:focus-visible,
+        video:focus-visible {
+            outline: 3px solid var(--matahari);
+            outline-offset: 3px
+        }
+
+        footer {
+            padding: 2rem 1rem 3rem;
+            text-align: center;
+            font-size: .9rem;
+            border-top: 1px solid var(--karang)
+        }
+
+        /* LIGHTBOX */
+        #lb {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            padding: 1rem
+        }
+
+        #lb.buka {
+            display: flex
+        }
+
+        #lb img {
+            max-height: 92vh;
+            object-fit: contain;
+            cursor: zoom-out
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            .galeri img {
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero">
+        <!-- Ganti dengan foto utama: taruh di assets/hero.jpg -->
+        <img src="assets/hero.jpg" alt="Pemandangan Pantai Kanigoro" onerror="this.remove()">
+        <div class="wrap">
+            <h1>Pantai<br>Kanigoro</h1>
+            <p>Pasir, karang, dan laut selatan Gunungkidul. Lihat fotonya, tonton videonya, lalu datang sendiri.</p>
+        </div>
+        <svg class="ombak" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 20 Q150 0 300 20 T600 20 T900 20 T1200 20 V40 H0Z" />
+        </svg>
+    </header>
+
+    <main>
+        <section class="narasi">
+            <div class="wrap">
+                <h2>Cerita pantainya</h2>
+                <!-- EDIT narasi ini sesuai pengamatan kalian -->
+                <p>Tulis paragraf pertama di sini. Ceritakan suasana saat pertama sampai: suara ombak, warna air, dan
+                    apa yang pertama terlihat dari pintu masuk pantai.</p>
+                <p>Paragraf kedua: apa yang bisa dilakukan pengunjung, misalnya jalan di tepi pantai, foto sunset, atau
+                    menikmati makanan dari warung sekitar.</p>
+                <p>Paragraf ketiga: kenapa pantai ini layak dikunjungi dan apa yang membuatnya berbeda dari pantai lain
+                    di Gunungkidul.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <h2>Foto</h2>
+                <!-- Taruh foto di assets/foto1.jpg dst. Tambah/kurangi blok figure sesuai jumlah foto -->
+                <div class="galeri">
+                    <figure><img src="assets/foto1.jpg" alt="Foto 1 Pantai Kanigoro" loading="lazy"
+                            onerror="this.remove()">
+                        <figcaption>Isi keterangan foto 1</figcaption>
+                    </figure>
+                    <figure><img src="assets/foto2.jpg" alt="Foto 2 Pantai Kanigoro" loading="lazy"
+                            onerror="this.remove()">
+                        <figcaption>Isi keterangan foto 2</figcaption>
+                    </figure>
+                    <figure><img src="assets/foto3.jpg" alt="Foto 3 Pantai Kanigoro" loading="lazy"
+                            onerror="this.remove()">
+                        <figcaption>Isi keterangan foto 3</figcaption>
+                    </figure>
+                    <figure><img src="assets/foto4.jpg" alt="Foto 4 Pantai Kanigoro" loading="lazy"
+                            onerror="this.remove()">
+                        <figcaption>Isi keterangan foto 4</figcaption>
+                    </figure>
+                    <figure><img src="assets/foto5.jpg" alt="Foto 5 Pantai Kanigoro" loading="lazy"
+                            onerror="this.remove()">
+                        <figcaption>Isi keterangan foto 5</figcaption>
+                    </figure>
+                    <figure><img src="assets/foto6.jpg" alt="Foto 6 Pantai Kanigoro" loading="lazy"
+                            onerror="this.remove()">
+                        <figcaption>Isi keterangan foto 6</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="video">
+            <div class="wrap">
+                <h2>Video</h2>
+                <!-- Taruh video di assets/video.mp4 (usahakan di bawah 25 MB) dan poster di assets/hero.jpg -->
+                <video controls playsinline preload="metadata" poster="assets/hero.jpg">
+                    <source src="assets/video.mp4" type="video/mp4">
+                    Browser kamu tidak mendukung video.
+                </video>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <h2>Info kunjungan</h2>
+                <!-- EDIT info ini sesuai data sebenarnya -->
+                <dl>
+                    <div>
+                        <dt>Lokasi</dt>
+                        <dd>Kanigoro, Saptosari, Gunungkidul, DI Yogyakarta</dd>
+                    </div>
+                    <div>
+                        <dt>Jam buka</dt>
+                        <dd>Isi jam buka</dd>
+                    </div>
+                    <div>
+                        <dt>Tiket masuk</dt>
+                        <dd>Isi harga tiket</dd>
+                    </div>
+                    <div>
+                        <dt>Waktu terbaik</dt>
+                        <dd>Isi, misalnya sore hari untuk sunset</dd>
+                    </div>
+                </dl>
+                <!-- Ganti link dengan link Google Maps pantainya -->
+                <a class="tombol" href="https://www.google.com/maps/search/Pantai+Kanigoro+Gunungkidul" target="_blank"
+                    rel="noopener">Buka di Google Maps</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>Dibuat oleh [Nama Kamu] dan Manda &middot; Promosi wisata Kanigoro</footer>
+
+    <div id="lb" role="dialog" aria-label="Foto diperbesar"><img alt=""></div>
+
+    <script>
+        const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+        document.querySelectorAll('.galeri img').forEach(i => i.addEventListener('click', () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add('buka') }));
+        lb.addEventListener('click', () => lb.classList.remove('buka'));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('buka') });
+    </script>
+</body>
+
+</html>
