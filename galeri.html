@@ -8,12 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-<!-- Memanggil file tampilan bersama -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- NAVIGASI ANTAR-FILE: kelas 'solid' langsung aktif karena tidak ada Hero gambar penuh -->
+<!-- NAVIGASI ANTAR-FILE -->
 <nav id="nav" class="solid">
   <div class="wrap">
     <a href="index.html" class="brand">Pantai Kanigoro</a>
@@ -26,7 +25,6 @@
   </div>
 </nav>
 
-<!-- Class 'halaman-dalam' memberi jarak aman di bawah menu atas -->
 <main class="halaman-dalam">
   <!-- BAGIAN GALERI FOTO -->
   <section id="foto" style="padding-inline:0">
@@ -34,26 +32,28 @@
       <h2>Foto pantai</h2>
       <p class="sub">Momen dan sudut terbaik di sekitar Pantai Kanigoro.</p>
     </div>
-    <!-- Foto sementara dari folder assets (nanti akan ditarik otomatis dari tab Galeri di Google Sheet) -->
-    <div class="galeri">
-      <figure><img src="assets/foto1.jpg" alt="Foto 1 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 1</figcaption></figure>
-      <figure><img src="assets/foto2.jpg" alt="Foto 2 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 2</figcaption></figure>
-      <figure><img src="assets/foto3.jpg" alt="Foto 3 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 3</figcaption></figure>
-      <figure><img src="assets/foto4.jpg" alt="Foto 4 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 4</figcaption></figure>
-      <figure><img src="assets/foto5.jpg" alt="Foto 5 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 5</figcaption></figure>
+
+    <!-- Wadah foto geser (otomatis terisi dari tab Galeri di Google Sheet, dengan cadangan folder assets) -->
+    <div class="galeri" id="wadah-galeri">
+      <figure><img src="assets/foto1.jpg" alt="Foto 1 Pantai Kanigoro" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Suasana Pantai Kanigoro</figcaption></figure>
+      <figure><img src="assets/foto2.jpg" alt="Foto 2 Pantai Kanigoro" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Tebing dan ombak laut selatan</figcaption></figure>
+      <figure><img src="assets/foto3.jpg" alt="Foto 3 Pantai Kanigoro" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Pesisir Pantai Kanigoro</figcaption></figure>
     </div>
-    <div class="wrap"><p class="petunjuk">Geser ke samping, ketuk foto untuk memperbesar.</p></div>
+
+    <div class="wrap"><p class="petunjuk" id="petunjuk-galeri">Geser ke samping, ketuk foto untuk memperbesar.</p></div>
   </section>
 
   <!-- BAGIAN VIDEO -->
   <section id="video" class="video">
     <div class="wrap">
       <h2>Video</h2>
-      <!-- Video sementara: assets/video.mp4 (nanti bisa diganti embed YouTube dari Google Sheet) -->
-      <video controls playsinline preload="metadata" poster="assets/hero.jpg">
-        <source src="assets/video.mp4" type="video/mp4">
-        Browser kamu tidak mendukung video.
-      </video>
+      <!-- Wadah video (otomatis pakai YouTube jika youtube_url di Sheet diisi, atau cadangan assets/video.mp4) -->
+      <div id="wadah-video">
+        <video controls playsinline preload="metadata" poster="assets/hero.jpg">
+          <source src="assets/video.mp4" type="video/mp4">
+          Browser kamu tidak mendukung video.
+        </video>
+      </div>
     </div>
   </section>
 </main>
@@ -65,24 +65,84 @@
 <!-- LIGHTBOX: kotak hitam untuk memperbesar foto saat diklik -->
 <div id="lb" role="dialog" aria-label="Foto diperbesar"><img alt=""></div>
 
+<!-- Memanggil mesin pembaca Google Sheet -->
+<script src="sheet.js"></script>
 <script>
-// Logika memperbesar foto saat diklik (Lightbox)
 const lb = document.getElementById('lb');
 const lbImg = lb.querySelector('img');
 
-document.querySelectorAll('.galeri img').forEach(foto => {
-  foto.addEventListener('click', () => {
-    lbImg.src = foto.src;
-    lbImg.alt = foto.alt;
-    lb.classList.add('buka');
+// Fungsi memasang klik perbesar (Lightbox) ke setiap foto di galeri
+function aktifkanLightbox() {
+  document.querySelectorAll('.galeri img').forEach(foto => {
+    foto.addEventListener('click', () => {
+      lbImg.src = foto.src;
+      lbImg.alt = foto.alt;
+      lb.classList.add('buka');
+    });
   });
-});
+}
 
-// Tutup foto besar saat area hitam diklik atau tombol Esc ditekan
 lb.addEventListener('click', () => lb.classList.remove('buka'));
 addEventListener('keydown', e => {
   if (e.key === 'Escape') lb.classList.remove('buka');
 });
+
+// 1. Ambil daftar foto dari tab "Galeri" di Google Sheet
+async function muatGaleri() {
+  try {
+    const baris = await ambilDataSheet('Galeri');
+    const fotoTampil = [];
+
+    baris.forEach(kol => {
+      // Kolom A = Tampilkan (TRUE), Kolom B = Link_Foto, Kolom C = Keterangan
+      const tampil = String(kol[0] || '').trim().toUpperCase();
+      const linkAsli = String(kol[1] || '').trim();
+      const keterangan = String(kol[2] || '').trim();
+
+      if (tampil === 'TRUE' && linkAsli) {
+        fotoTampil.push({
+          url: ubahLinkFotoDrive(linkAsli),
+          ket: keterangan || 'Pantai Kanigoro'
+        });
+      }
+    });
+
+    // Jika di Sheet sudah ada foto yang dicentang, ganti foto cadangan dengan data dari Sheet
+    if (fotoTampil.length > 0) {
+      const wadah = document.getElementById('wadah-galeri');
+      wadah.innerHTML = fotoTampil.map(item => `
+        <figure>
+          <img src="${amanHTML(item.url)}" alt="${amanHTML(item.ket)}" loading="lazy" onerror="this.parentElement.remove()">
+          <figcaption>${amanHTML(item.ket)}</figcaption>
+        </figure>
+      `).join('');
+    }
+  } catch (err) {
+    console.warn('Memakai foto galeri cadangan:', err);
+  } finally {
+    aktifkanLightbox();
+  }
+}
+
+// 2. Ambil link YouTube dari tab "Info pantai" (jika sudah diisi)
+async function muatVideo() {
+  try {
+    const info = await ambilInfoPantai();
+    const embedUrl = ubahLinkYoutubeEmbed(info.youtube_url);
+    if (embedUrl) {
+      document.getElementById('wadah-video').innerHTML = `
+        <iframe class="peta" style="margin-top:0" src="${amanHTML(embedUrl)}" title="Video Pantai Kanigoro"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy">
+        </iframe>
+      `;
+    }
+  } catch (err) {
+    console.warn('Memakai video cadangan:', err);
+  }
+}
+
+muatGaleri();
+muatVideo();
 </script>
 </body>
 </html>
