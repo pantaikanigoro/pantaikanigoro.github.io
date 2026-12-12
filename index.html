@@ -3,154 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pantai Kanigoro</title>
+<title>Pantai Kanigoro — Gunungkidul, Yogyakarta</title>
 <meta name="description" content="Foto, video, lokasi, kontak, dan UMKM di Pantai Kanigoro, Gunungkidul.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f8f1e3;--ink:#12303d;--muted:#6b6455;--line:#e6d9bd;--sea:#1f86c4;--card:#fffaf0}
-@media (prefers-color-scheme:dark){:root{--bg:#0f232d;--ink:#eef3f1;--muted:#a3b3b3;--line:#24404a;--sea:#6cc3f0;--card:#152d38}}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-weight:400}
-img,video{max-width:100%;display:block}
-.wrap{width:min(100% - 2.5rem,64rem);margin-inline:auto}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:1rem 0;color:#0b3552;transition:background .3s,color .3s}
-nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
-.foto nav:not(.solid){color:#fff}
-nav .wrap{display:flex;justify-content:space-between;align-items:center}
-nav b{font-weight:800;letter-spacing:-.01em}
-nav ul{display:flex;gap:1.4rem;list-style:none;padding:0;font-size:.9rem}
-nav a{color:inherit;text-decoration:none;opacity:.9}
-nav a:hover{opacity:1}
-@media (max-width:640px){nav ul li:not(:last-child){display:none}}
-
-/* HERO */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-start;color:#0b3552;overflow:hidden;background:#7cc4ee}
-.scene{position:absolute;inset:0;width:100%;height:100%}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.hero.foto{color:#fff}
-.hero.foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(8,40,60,.45),rgba(8,40,60,.1) 50%,rgba(8,40,60,.35))}
-.hero.foto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1;background:linear-gradient(to top,var(--bg),transparent)}
-.hero .wrap{position:relative;z-index:2;padding-block:7rem 4rem}
-.hero small{display:block;font-weight:600;font-size:1.05rem;margin-bottom:1rem}
-.hero h1{font-weight:800;font-size:clamp(3.2rem,13vw,8rem);line-height:.92;letter-spacing:-.045em;animation:muncul 1.4s cubic-bezier(.2,.7,.2,1) both}
-.hero p{margin-top:1.4rem;max-width:26rem;font-weight:400;font-size:1.15rem;animation:muncul 1.4s .25s cubic-bezier(.2,.7,.2,1) both}
-.o1{animation:ombak 18s linear infinite}
-.o2{animation:ombak 26s linear infinite reverse}
-.awan{animation:hanyut 24s ease-in-out infinite alternate}
-.awan.b{animation-duration:32s;animation-direction:alternate-reverse}
-@keyframes ombak{to{transform:translateX(-960px)}}
-@keyframes hanyut{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
-@keyframes muncul{from{opacity:0;transform:translateY(24px)}}
-
-/* SECTION */
-section{padding-block:clamp(4rem,10vw,7rem)}
-h2{font-weight:800;font-size:clamp(1.9rem,5vw,3rem);letter-spacing:-.03em;line-height:1.1;margin-bottom:1.6rem}
-.sub{color:var(--muted);max-width:34rem;margin:-.8rem 0 2rem}
-.narasi .teks{font-weight:300;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.65;max-width:44rem}
-.narasi .teks p+p{margin-top:1.2rem}
-
-/* GALERI: geser samping */
-.galeri{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(1.25rem,calc((100vw - 64rem)/2)) 1rem;scrollbar-width:thin}
-.galeri figure{flex:0 0 min(80vw,26rem);aspect-ratio:4/5;scroll-snap-align:center;position:relative;overflow:hidden;border-radius:1.2rem;
-  background:linear-gradient(160deg,#bfe0e4,#7fb7bf)}
-.galeri img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.galeri figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .8rem;font-size:.85rem;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.55),transparent)}
-.petunjuk{color:var(--muted);font-size:.85rem;margin-top:.4rem}
-
-/* VIDEO */
-.video video{width:100%;aspect-ratio:16/9;border-radius:1.2rem;background:#000;object-fit:cover}
-
-/* UMKM */
-.umkm{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
-.kartu{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1.3rem}
-.kartu .tag{display:inline-block;font-size:.78rem;color:var(--sea);border:1px solid var(--sea);border-radius:2rem;padding:.05rem .7rem}
-.kartu h3{font-weight:600;font-size:1.15rem;margin:.7rem 0 .2rem}
-.kartu p{font-size:.92rem;color:var(--muted);line-height:1.6}
-.kartu a{display:inline-block;margin-top:.9rem;font-size:.9rem;font-weight:600;color:var(--sea);text-decoration:none}
-.catatan{margin-top:1rem;font-size:.85rem;color:var(--muted)}
-
-/* INFO */
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.8rem 2rem}
-.info dt{font-size:.85rem;color:var(--muted)}
-.info dd{font-weight:600;font-size:1.1rem}
-.aksi{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.4rem}
-.tombol{display:inline-block;padding:.85rem 1.5rem;border-radius:3rem;font-weight:600;text-decoration:none;font-size:.95rem;
-  background:var(--ink);color:var(--bg)}
-.tombol.garis{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.peta{margin-top:2rem;border:0;width:100%;aspect-ratio:16/9;border-radius:1.2rem;background:var(--line)}
-
-footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
-
-/* LIGHTBOX */
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
-#lb.buka{display:flex}
-#lb img{max-height:92vh;object-fit:contain;cursor:zoom-out;border-radius:.6rem}
-
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.o1,.o2,.awan,.hero h1,.hero p{animation:none}}
-</style>
+<!-- Memanggil file tampilan bersama -->
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- NAVIGASI ANTAR-FILE -->
 <nav id="nav">
   <div class="wrap">
-    <b>Pantai Kanigoro</b>
+    <a href="index.html" class="brand">Pantai Kanigoro</a>
     <ul>
-      <li><a href="#cerita">Cerita</a></li>
-      <li><a href="#foto">Foto</a></li>
-      <li><a href="#umkm">UMKM</a></li>
-      <li><a href="#info">Info</a></li>
+      <li><a href="index.html" class="aktif">Beranda</a></li>
+      <li><a href="galeri.html">Galeri</a></li>
+      <li><a href="umkm.html">UMKM</a></li>
+      <li><a href="info.html">Info</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="hero" id="hero">
-  <!-- Ilustrasi pantai (digambar dengan kode). Kalau ada foto assets/hero.jpg, foto otomatis menutupi ilustrasi ini -->
-  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fd0"/><stop offset=".55" stop-color="#8fd2f3"/><stop offset="1" stop-color="#e3f4fb"/></linearGradient>
-      <linearGradient id="laut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0e3"/><stop offset="1" stop-color="#2b86c0"/></linearGradient>
-      <path id="w" d="M0 0Q120 -30 240 0T480 0T720 0T960 0T1200 0T1440 0T1680 0T1920 0T2160 0T2400 0T2640 0T2880 0V400H0Z"/>
-    </defs>
-    <rect width="1440" height="900" fill="url(#langit)"/>
-    <circle cx="820" cy="290" r="120" fill="#fff6cf" opacity=".35"/>
-    <circle cx="820" cy="290" r="64" fill="#fff3bf"/>
-    <g fill="#fff" opacity=".92">
-      <g class="awan"><ellipse cx="260" cy="200" rx="95" ry="24"/><ellipse cx="310" cy="184" rx="62" ry="26"/><ellipse cx="215" cy="190" rx="52" ry="20"/></g>
-      <g class="awan b"><ellipse cx="1120" cy="250" rx="80" ry="20"/><ellipse cx="1160" cy="236" rx="50" ry="22"/></g>
-      <g class="awan b"><ellipse cx="600" cy="150" rx="70" ry="17"/><ellipse cx="632" cy="138" rx="40" ry="18"/></g>
-    </g>
-    <rect y="430" width="1440" height="470" fill="url(#laut)"/>
-    <g>
-      <path d="M0 430V300Q70 275 130 292Q200 258 255 300Q300 315 330 430Z" fill="#cdbb9b"/>
-      <path d="M520 430V365Q560 345 600 360Q640 350 675 430Z" fill="#c4b192"/>
-    </g>
-    <g transform="translate(0 520)"><g class="o1"><use href="#w" fill="#8fd3f2" opacity=".55"/></g></g>
-    <g transform="translate(0 600)"><g class="o2"><use href="#w" fill="#bfe8f9" opacity=".7"/></g></g>
-    <path d="M0 700Q300 650 620 690T1440 670V900H0Z" fill="#efd9a8"/>
-    <path d="M0 700Q300 650 620 690T1440 670" fill="none" stroke="#fff" stroke-width="9" opacity=".85" stroke-linecap="round"/>
-    <path d="M0 740Q300 698 620 732T1440 712V900H0Z" fill="#e6cf9b"/>
-    <path d="M0 800Q360 765 720 792T1440 775V900H0Z" style="fill:var(--bg)"/>
-  </svg>
-  <!-- Foto utama (opsional): simpan sebagai assets/hero.jpg -->
-  <img src="assets/hero.jpg" alt="Pemandangan Pantai Kanigoro" onerror="this.remove()" onload="document.getElementById('hero').classList.add('foto');document.body.classList.add('foto')">
-  <div class="wrap">
-    <small>Gunungkidul, Yogyakarta</small>
-    <h1>Pantai<br>Kanigoro</h1>
-    <p>Pasir, karang, dan laut selatan. Lihat fotonya, lalu datang sendiri.</p>
-  </div>
-</header>
-
 <main>
+  <!-- HERO PANTAI -->
+  <header class="hero" id="hero">
+    <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fd0"/><stop offset=".55" stop-color="#8fd2f3"/><stop offset="1" stop-color="#e3f4fb"/></linearGradient>
+        <linearGradient id="laut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0e3"/><stop offset="1" stop-color="#2b86c0"/></linearGradient>
+        <path id="w" d="M0 0Q120 -30 240 0T480 0T720 0T960 0T1200 0T1440 0T1680 0T1920 0T2160 0T2400 0T2640 0T2880 0V400H0Z"/>
+      </defs>
+      <rect width="1440" height="900" fill="url(#langit)"/>
+      <circle cx="820" cy="290" r="120" fill="#fff6cf" opacity=".35"/>
+      <circle cx="820" cy="290" r="64" fill="#fff3bf"/>
+      <g fill="#fff" opacity=".92">
+        <g class="awan"><ellipse cx="260" cy="200" rx="95" ry="24"/><ellipse cx="310" cy="184" rx="62" ry="26"/><ellipse cx="215" cy="190" rx="52" ry="20"/></g>
+        <g class="awan b"><ellipse cx="1120" cy="250" rx="80" ry="20"/><ellipse cx="1160" cy="236" rx="50" ry="22"/></g>
+        <g class="awan b"><ellipse cx="600" cy="150" rx="70" ry="17"/><ellipse cx="632" cy="138" rx="40" ry="18"/></g>
+      </g>
+      <rect y="430" width="1440" height="470" fill="url(#laut)"/>
+      <g>
+        <path d="M0 430V300Q70 275 130 292Q200 258 255 300Q300 315 330 430Z" fill="#cdbb9b"/>
+        <path d="M520 430V365Q560 345 600 360Q640 350 675 430Z" fill="#c4b192"/>
+      </g>
+      <g transform="translate(0 520)"><g class="o1"><use href="#w" fill="#8fd3f2" opacity=".55"/></g></g>
+      <g transform="translate(0 600)"><g class="o2"><use href="#w" fill="#bfe8f9" opacity=".7"/></g></g>
+      <path d="M0 700Q300 650 620 690T1440 670V900H0Z" fill="#efd9a8"/>
+      <path d="M0 700Q300 650 620 690T1440 670" fill="none" stroke="#fff" stroke-width="9" opacity=".85" stroke-linecap="round"/>
+      <path d="M0 740Q300 698 620 732T1440 712V900H0Z" fill="#e6cf9b"/>
+      <path d="M0 800Q360 765 720 792T1440 775V900H0Z" style="fill:var(--bg)"/>
+    </svg>
+    <!-- Foto utama (opsional): simpan sebagai assets/hero.jpg -->
+    <img src="assets/hero.jpg" alt="Pemandangan Pantai Kanigoro" onerror="this.remove()" onload="document.getElementById('hero').classList.add('foto');document.body.classList.add('foto')">
+    <div class="wrap">
+      <small>Gunungkidul, Yogyakarta</small>
+      <h1>Pantai<br>Kanigoro</h1>
+      <p>Pasir, karang, dan laut selatan. Lihat fotonya, lalu datang sendiri.</p>
+    </div>
+  </header>
+
+  <!-- CERITA PANTAI -->
   <section id="cerita" class="narasi">
     <div class="wrap">
       <h2>Cerita pantainya</h2>
-      <!-- EDIT narasi ini -->
       <div class="teks">
         <p>Tulis paragraf pertama di sini: suasana saat pertama sampai, suara ombak, dan warna air.</p>
         <p>Paragraf kedua: apa yang bisa dilakukan pengunjung, misalnya jalan di tepi pantai, foto sunset, atau makan di warung sekitar.</p>
@@ -158,82 +75,18 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)
       </div>
     </div>
   </section>
-
-  <section id="foto" style="padding-inline:0">
-    <div class="wrap"><h2>Foto</h2></div>
-    <!-- Foto: assets/foto1.jpg dst. Tambah atau kurangi blok figure sesuai jumlah foto -->
-    <div class="galeri">
-      <figure><img src="assets/foto1.jpg" alt="Foto 1 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 1</figcaption></figure>
-      <figure><img src="assets/foto2.jpg" alt="Foto 2 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 2</figcaption></figure>
-      <figure><img src="assets/foto3.jpg" alt="Foto 3 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 3</figcaption></figure>
-      <figure><img src="assets/foto4.jpg" alt="Foto 4 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 4</figcaption></figure>
-      <figure><img src="assets/foto5.jpg" alt="Foto 5 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 5</figcaption></figure>
-    </div>
-    <div class="wrap"><p class="petunjuk">Geser ke samping, ketuk foto untuk memperbesar.</p></div>
-  </section>
-
-  <section id="video" class="video">
-    <div class="wrap">
-      <h2>Video</h2>
-      <!-- Video: assets/video.mp4 (di bawah 25 MB) -->
-      <video controls playsinline preload="metadata" poster="assets/hero.jpg">
-        <source src="assets/video.mp4" type="video/mp4">
-        Browser kamu tidak mendukung video.
-      </video>
-    </div>
-  </section>
-
-  <section id="umkm">
-    <div class="wrap">
-      <h2>UMKM di pantai</h2>
-      <p class="sub">Warung, jajanan, dan layanan dari warga sekitar. Hubungi langsung lewat WhatsApp.</p>
-      <!-- Contoh tampilan. Nanti diisi otomatis dari Google Sheet -->
-      <div class="umkm">
-        <article class="kartu"><span class="tag">Makanan</span><h3>Nama usaha</h3><p>Menu andalan dan kisaran harga.</p><a href="#">Hubungi via WhatsApp</a></article>
-        <article class="kartu"><span class="tag">Minuman</span><h3>Nama usaha</h3><p>Menu andalan dan kisaran harga.</p><a href="#">Hubungi via WhatsApp</a></article>
-        <article class="kartu"><span class="tag">Oleh-oleh</span><h3>Nama usaha</h3><p>Produk andalan dan kisaran harga.</p><a href="#">Hubungi via WhatsApp</a></article>
-      </div>
-      <p class="catatan">Contoh tampilan. Data UMKM yang asli menyusul.</p>
-    </div>
-  </section>
-
-  <section id="info">
-    <div class="wrap">
-      <h2>Info kunjungan</h2>
-      <!-- EDIT data berikut -->
-      <dl class="info">
-        <div><dt>Lokasi</dt><dd>Kanigoro, Saptosari, Gunungkidul</dd></div>
-        <div><dt>Jam buka</dt><dd>Isi jam buka</dd></div>
-        <div><dt>Tiket masuk</dt><dd>Isi harga tiket</dd></div>
-        <div><dt>Waktu terbaik</dt><dd>Isi, misalnya sore hari</dd></div>
-      </dl>
-      <div class="aksi">
-        <a class="tombol" href="https://www.google.com/maps/search/Pantai+Kanigoro+Gunungkidul" target="_blank" rel="noopener">Petunjuk arah</a>
-        <!-- Ganti 62xxxxxxxxxx dengan nomor WA pengelola (format 62, tanpa 0 di depan) -->
-        <a class="tombol garis" href="https://wa.me/62xxxxxxxxxx" target="_blank" rel="noopener">WhatsApp pengelola</a>
-        <!-- Ganti dengan akun Instagram pantai -->
-        <a class="tombol garis" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-      <!-- Peta tersemat: di Google Maps pilih Bagikan > Sematkan peta, salin link src ke sini -->
-      <!-- <iframe class="peta" src="LINK_EMBED" loading="lazy" title="Peta Pantai Kanigoro"></iframe> -->
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh [Nama Kamu] dan Manda, KKN Kelompok 7</div>
+  <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
 </footer>
 
-<div id="lb" role="dialog" aria-label="Foto diperbesar"><img alt=""></div>
-
 <script>
-const nav=document.getElementById('nav');
-const cek=()=>nav.classList.toggle('solid',scrollY>40);
-addEventListener('scroll',cek,{passive:true});cek();
-const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
-document.querySelectorAll('.galeri img').forEach(i=>i.addEventListener('click',()=>{lbImg.src=i.src;lbImg.alt=i.alt;lb.classList.add('buka')}));
-lb.addEventListener('click',()=>lb.classList.remove('buka'));
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('buka')});
+// Mengubah navbar jadi solid saat halaman di-scroll ke bawah
+const nav = document.getElementById('nav');
+const cek = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', cek, { passive: true });
+cek();
 </script>
 </body>
 </html>
