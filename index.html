@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pantai Kanigoro — Gunungkidul, Yogyakarta</title>
-<meta name="description" content="Foto, video, lokasi, kontak, dan UMKM di Pantai Kanigoro, Gunungkidul.">
+<title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
+<meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, dan UMKM di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <!-- NAVIGASI ANTAR-FILE -->
 <nav id="nav">
   <div class="wrap">
-    <a href="index.html" class="brand">Pantai Kanigoro</a>
+    <a href="index.html" class="brand">Wisata Pantai Kanigoro</a>
     <ul>
       <li><a href="index.html" class="aktif">Beranda</a></li>
       <li><a href="galeri.html">Galeri</a></li>
@@ -26,7 +26,7 @@
 </nav>
 
 <main>
-  <!-- HERO PANTAI -->
+  <!-- HERO PORTAL WISATA PANTAI KALURAHAN KANIGORO -->
   <header class="hero" id="hero">
     <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
@@ -54,24 +54,38 @@
       <path d="M0 740Q300 698 620 732T1440 712V900H0Z" fill="#e6cf9b"/>
       <path d="M0 800Q360 765 720 792T1440 775V900H0Z" style="fill:var(--bg)"/>
     </svg>
-    <!-- Foto utama (opsional): simpan sebagai assets/hero.jpg -->
-    <img src="assets/hero.jpg" alt="Pemandangan Pantai Kanigoro" onerror="this.remove()" onload="document.getElementById('hero').classList.add('foto');document.body.classList.add('foto')">
+    <!-- Foto sampul utama (opsional): simpan sebagai assets/hero.jpg -->
+    <img src="assets/hero.jpg" alt="Pesisir Kalurahan Kanigoro" onerror="this.remove()" onload="document.getElementById('hero').classList.add('foto');document.body.classList.add('foto')">
     <div class="wrap">
-      <small>Gunungkidul, Yogyakarta</small>
-      <h1>Pantai<br>Kanigoro</h1>
-      <p>Pasir, karang, dan laut selatan. Lihat fotonya, lalu datang sendiri.</p>
+      <small>Saptosari &middot; Gunungkidul, Yogyakarta</small>
+      <h1>Wisata Pantai<br>Kalurahan Kanigoro</h1>
+      <p>Jelajahi deretan pantai eksotis, teluk nelayan, tebing karang, dan kuliner warga di pesisir Kanigoro.</p>
     </div>
   </header>
 
-  <!-- CERITA PANTAI (otomatis terisi dari tab "Info pantai" kunci narasi_1, narasi_2, narasi_3) -->
-  <section id="cerita" class="narasi">
+  <!-- TENTANG PESISIR KANIGORO -->
+  <section id="tentang" class="narasi">
     <div class="wrap">
-      <h2>Cerita pantainya</h2>
-      <div class="teks" id="wadah-narasi">
-        <!-- Teks cadangan (fallback) jika Google Sheet belum diisi atau gagal dimuat -->
-        <p>Pantai Kanigoro di Kalurahan Kanigoro, Saptosari, menghadirkan ketenangan pesisir selatan Gunungkidul dengan perpaduan tebing karang yang kokoh, pasir yang bersih, dan deburan ombak Samudra Hindia yang menyegarkan.</p>
-        <p>Pengunjung dapat menyusuri garis pantai yang asri, menikmati pemandangan matahari terbenam dari tepi karang, hingga mencicipi hidangan laut dan jajanan hangat di warung-warung warga sekitar.</p>
-        <p>Suasananya yang masih alami dan keramahan masyarakat lokal menjadikan Pantai Kanigoro tempat singgah yang pas untuk melepas penat jauh dari keramaian.</p>
+      <h2>Pesisir Kanigoro</h2>
+      <div class="teks">
+        <p>Kalurahan Kanigoro di Kapanewon Saptosari menyimpan gugusan pantai selatan Gunungkidul dengan karakter yang beragam—mulai dari teluk nelayan yang tenang, pantai pasir putih yang landai, hingga tebing-tebing karang alami yang menghadap langsung ke Samudra Hindia.</p>
+        <p>Pilih salah satu pantai di bawah ini untuk melihat cerita lengkap, galeri foto, tarif tiket dan parkir, petunjuk arah, serta kontak pengelola dan UMKM warga setempat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAFTAR PANTAI DI KALURAHAN KANIGORO (otomatis terisi dari tab "Daftar Pantai") -->
+  <section id="daftar-pantai" style="padding-top:0">
+    <div class="wrap">
+      <h2>Destinasi pantai</h2>
+      <p class="sub" id="sub-pantai">Memuat daftar pantai wisata di Kalurahan Kanigoro...</p>
+
+      <div class="pantai-grid" id="wadah-pantai">
+        <article class="kartu">
+          <span class="tag">Memuat...</span>
+          <h3>Mengambil data pantai</h3>
+          <p>Mohon tunggu sebentar.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -81,32 +95,67 @@
   <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
 </footer>
 
-<!-- Memanggil mesin pembaca Google Sheet -->
 <script src="sheet.js"></script>
 <script>
-// 1. Ubah navbar jadi solid saat di-scroll ke bawah
+// 1. Navbar solid saat di-scroll
 const nav = document.getElementById('nav');
 const cek = () => nav.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', cek, { passive: true });
 cek();
 
-// 2. Ambil narasi_1, narasi_2, narasi_3 dari tab "Info pantai" di Google Sheet
-async function muatNarasi() {
-  try {
-    const info = await ambilInfoPantai();
-    const daftarParagraf = [info.narasi_1, info.narasi_2, info.narasi_3].filter(Boolean);
+// 2. Muat daftar seluruh pantai dari tab "Daftar Pantai"
+async function muatBerandaPantai() {
+  const wadah = document.getElementById('wadah-pantai');
+  const sub = document.getElementById('sub-pantai');
 
-    // Jika minimal ada 1 paragraf yang sudah diisi di Google Sheet, ganti teks cadangan
-    if (daftarParagraf.length > 0) {
-      const wadah = document.getElementById('wadah-narasi');
-      wadah.innerHTML = daftarParagraf.map(teks => `<p>${amanHTML(teks)}</p>`).join('');
+  try {
+    const daftar = await ambilDaftarPantai();
+
+    if (daftar.length === 0) {
+      sub.textContent = 'Daftar pantai wisata Kalurahan Kanigoro sedang diperbarui.';
+      wadah.innerHTML = `
+        <article class="kartu">
+          <span class="tag">Segera Hadir</span>
+          <h3>Pendataan Pantai Berlangsung</h3>
+          <p>Informasi lengkap masing-masing pantai di Kalurahan Kanigoro akan segera tampil di halaman ini.</p>
+        </article>
+      `;
+      return;
     }
+
+    sub.textContent = `Menampilkan ${daftar.length} destinasi pantai wisata yang dapat dikunjungi di Kalurahan Kanigoro.`;
+
+    wadah.innerHTML = daftar.map(p => {
+      // Gunakan foto dari Google Drive jika ada, atau gradien laut biru jika belum ada foto
+      const bagianSampul = p.fotoUtama
+        ? `<img class="kartu-pantai-sampul" src="${amanHTML(p.fotoUtama)}" alt="${amanHTML(p.nama)}" loading="lazy" onerror="this.outerHTML='<div class=\\'kartu-pantai-sampul\\'></div>'">`
+        : `<div class="kartu-pantai-sampul"></div>`;
+
+      return `
+        <a class="kartu-pantai" href="pantai.html?id=${encodeURIComponent(p.id)}">
+          ${bagianSampul}
+          <div class="kartu-pantai-isi">
+            <h3>${amanHTML(p.nama)}</h3>
+            <p>${amanHTML(p.tagline || 'Destinasi wisata pesisir di Kalurahan Kanigoro, Saptosari.')}</p>
+            <span class="tautan">Lihat detail, foto &amp; info &rarr;</span>
+          </div>
+        </a>
+      `;
+    }).join('');
   } catch (err) {
-    // Jika gagal membaca Sheet, biarkan teks cadangan tetap tampil tanpa error
-    console.warn('Memakai narasi cadangan:', err);
+    console.warn('Gagal memuat daftar pantai:', err);
+    sub.textContent = 'Informasi pantai belum dapat dimuat saat ini.';
+    wadah.innerHTML = `
+      <article class="kartu">
+        <span class="tag">Info</span>
+        <h3>Gagal memuat data</h3>
+        <p>Silakan periksa koneksi internet Anda lalu muat ulang halaman ini.</p>
+      </article>
+    `;
   }
 }
-muatNarasi();
+
+muatBerandaPantai();
 </script>
 </body>
 </html>

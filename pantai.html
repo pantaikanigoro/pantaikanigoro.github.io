@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Pantai — Wisata Pantai Kalurahan Kanigoro</title>
+<meta name="description" content="Informasi lengkap, galeri foto, tarif tiket, kontak pengelola, dan UMKM di pantai Kalurahan Kanigoro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVIGASI ANTAR-FILE -->
+<nav id="nav" class="solid">
+  <div class="wrap">
+    <a href="index.html" class="brand">Wisata Pantai Kanigoro</a>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="galeri.html">Galeri</a></li>
+      <li><a href="umkm.html">UMKM</a></li>
+      <li><a href="info.html">Info</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="halaman-dalam">
+  <!-- HEADER & NARASI PANTAI -->
+  <section style="padding-bottom:2rem">
+    <div class="wrap">
+      <a href="index.html" class="kembali">&larr; Kembali ke daftar semua pantai</a>
+      <h2 id="judul-pantai">Memuat data pantai...</h2>
+      <p class="sub" id="tagline-pantai"></p>
+
+      <!-- Foto utama pantai jika ada -->
+      <div id="wadah-sampul" style="margin-bottom:2rem"></div>
+
+      <!-- Cerita / narasi pantai -->
+      <div class="teks" id="wadah-narasi"></div>
+    </div>
+  </section>
+
+  <!-- GALERI FOTO KHUSUS PANTAI INI -->
+  <section id="bagian-galeri" style="padding-inline:0; padding-top:1rem; display:none">
+    <div class="wrap">
+      <h2>Galeri foto</h2>
+      <p class="sub">Suasana dan sudut menarik di sekitar pantai ini.</p>
+    </div>
+    <div class="galeri" id="wadah-galeri"></div>
+    <div class="wrap"><p class="petunjuk">Geser ke samping, ketuk foto untuk memperbesar.</p></div>
+  </section>
+
+  <!-- INFO KUNJUNGAN & KONTAK PENGELOLA PANTAI INI -->
+  <section id="bagian-info" style="padding-top:2rem; display:none">
+    <div class="wrap">
+      <h2>Info kunjungan &amp; pengelola</h2>
+      <dl class="info" id="daftar-info"></dl>
+
+      <div class="aksi">
+        <a class="tombol" id="btn-maps" href="#" target="_blank" rel="noopener">Petunjuk arah</a>
+        <a class="tombol garis" id="btn-wa" href="#" target="_blank" rel="noopener" style="display:none">WhatsApp pengelola</a>
+        <a class="tombol garis" id="btn-ig" href="#" target="_blank" rel="noopener" style="display:none">Instagram</a>
+      </div>
+
+      <div id="wadah-peta"></div>
+    </div>
+  </section>
+
+  <!-- UMKM DI SEKITAR PANTAI INI -->
+  <section id="bagian-umkm" style="padding-top:2rem; display:none">
+    <div class="wrap">
+      <h2>UMKM di pantai ini</h2>
+      <p class="sub">Warung dan layanan warga yang tersedia di area pantai ini.</p>
+      <div class="umkm" id="wadah-umkm"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lb" role="dialog" aria-label="Foto diperbesar"><img alt=""></div>
+
+<script src="sheet.js"></script>
+<script>
+const lb = document.getElementById('lb');
+const lbImg = lb.querySelector('img');
+lb.addEventListener('click', () => lb.classList.remove('buka'));
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('buka'); });
+
+async function muatDetailPantai() {
+  const params = new URLSearchParams(window.location.search);
+  const idDicari = (params.get('id') || '').trim().toLowerCase();
+
+  try {
+    const daftarPantai = await ambilDaftarPantai();
+    // Cari pantai berdasarkan parameter ?id=..., atau ambil pantai pertama jika dibuka tanpa parameter
+    const pantai = idDicari
+      ? daftarPantai.find(p => p.id === idDicari)
+      : daftarPantai[0];
+
+    if (!pantai) {
+      document.getElementById('judul-pantai').textContent = 'Pantai tidak ditemukan';
+      document.getElementById('tagline-pantai').textContent = 'Data pantai yang Anda cari tidak tersedia atau belum dipublikasikan.';
+      return;
+    }
+
+    // 1. Judul, Tagline, Foto Sampul, dan Narasi
+    document.title = `${pantai.nama} — Wisata Pantai Kalurahan Kanigoro`;
+    document.getElementById('judul-pantai').textContent = pantai.nama;
+    document.getElementById('tagline-pantai').textContent = pantai.tagline || 'Kalurahan Kanigoro, Saptosari, Gunungkidul';
+
+    if (pantai.fotoUtama) {
+      document.getElementById('wadah-sampul').innerHTML = `
+        <img src="${amanHTML(pantai.fotoUtama)}" alt="${amanHTML(pantai.nama)}"
+          style="width:100%;max-height:460px;object-fit:cover;border-radius:1.2rem;border:1px solid var(--line)"
+          onerror="this.remove()">
+      `;
+    }
+
+    if (pantai.narasi) {
+      const paragraf = pantai.narasi.split(/\n+/).filter(Boolean);
+      document.getElementById('wadah-narasi').innerHTML = paragraf.map(t => `<p>${amanHTML(t)}</p>`).join('');
+    }
+
+    // 2. Info Kunjungan, Tombol WA/IG Pengelola Pantai, & Peta
+    document.getElementById('bagian-info').style.display = 'block';
+    const itemInfo = [
+      { label: 'Lokasi', nilai: `${pantai.nama}, Kalurahan Kanigoro, Saptosari` },
+      { label: 'Jam buka', nilai: pantai.jamBuka || 'Setiap hari (24 Jam)' },
+      { label: 'Tiket masuk', nilai: pantai.tiketMasuk || 'Menyesuaikan retribusi kawasan' },
+      { label: 'Parkir', nilai: pantai.parkir || 'Tersedia area parkir' },
+      { label: 'Fasilitas', nilai: pantai.fasilitas || 'Area parkir, toilet, mushola, warung' },
+      { label: 'Waktu terbaik', nilai: pantai.waktuTerbaik || 'Pagi & sore hari' }
+    ];
+    document.getElementById('daftar-info').innerHTML = itemInfo.map(i => `
+      <div><dt>${amanHTML(i.label)}</dt><dd>${amanHTML(i.nilai)}</dd></div>
+    `).join('');
+
+    const btnMaps = document.getElementById('btn-maps');
+    btnMaps.href = pantai.mapsLink || `https://www.google.com/maps/search/${encodeURIComponent(pantai.nama + ' Gunungkidul')}`;
+
+    const waBersih = rapikanNomorWA(pantai.waPengelola);
+    if (waBersih) {
+      const btnWa = document.getElementById('btn-wa');
+      const pesan = encodeURIComponent(`Halo pengelola ${pantai.nama}, saya ingin bertanya informasi kunjungan.`);
+      btnWa.href = `https://wa.me/${waBersih}?text=${pesan}`;
+      btnWa.style.display = 'inline-block';
+    }
+
+    if (pantai.instagram) {
+      const btnIg = document.getElementById('btn-ig');
+      btnIg.href = pantai.instagram.startsWith('http') ? pantai.instagram : `https://instagram.com/${pantai.instagram.replace('@', '')}`;
+      btnIg.style.display = 'inline-block';
+    }
+
+    if (pantai.mapsEmbed) {
+      let srcPeta = pantai.mapsEmbed;
+      const cocokSrc = srcPeta.match(/src=["']([^"']+)["']/);
+      if (cocokSrc) srcPeta = cocokSrc[1];
+      if (srcPeta.startsWith('https://')) {
+        document.getElementById('wadah-peta').innerHTML = `
+          <iframe class="peta" src="${amanHTML(srcPeta)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta ${amanHTML(pantai.nama)}"></iframe>
+        `;
+      }
+    }
+
+    // 3. Galeri Foto Khusus Pantai Ini (dari tab "Galeri")
+    const semuaGaleri = await ambilGaleriPantai();
+    const galeriPantaiIni = semuaGaleri.filter(g => g.pantai.toLowerCase() === pantai.nama.toLowerCase());
+    if (galeriPantaiIni.length > 0) {
+      document.getElementById('bagian-galeri').style.display = 'block';
+      const wadahGaleri = document.getElementById('wadah-galeri');
+      wadahGaleri.innerHTML = galeriPantaiIni.map(g => `
+        <figure>
+          <img src="${amanHTML(g.url)}" alt="${amanHTML(g.ket)}" loading="lazy" onerror="this.parentElement.remove()">
+          <figcaption>${amanHTML(g.ket)}</figcaption>
+        </figure>
+      `).join('');
+      wadahGaleri.querySelectorAll('img').forEach(foto => {
+        foto.addEventListener('click', () => {
+          lbImg.src = foto.src;
+          lbImg.alt = foto.alt;
+          lb.classList.add('buka');
+        });
+      });
+    }
+
+    // 4. UMKM Khusus Pantai Ini (dari tab "Publik")
+    const semuaUmkm = await ambilDaftarUMKM();
+    const umkmPantaiIni = semuaUmkm.filter(u => u.pantai.toLowerCase() === pantai.nama.toLowerCase());
+    if (umkmPantaiIni.length > 0) {
+      document.getElementById('bagian-umkm').style.display = 'block';
+      document.getElementById('wadah-umkm').innerHTML = umkmPantaiIni.map(u => {
+        const waUmkm = rapikanNomorWA(u.wa);
+        const linkWa = waUmkm ? `https://wa.me/${waUmkm}?text=${encodeURIComponent(`Halo ${u.nama}, saya melihat info usaha Anda di website Wisata Pantai Kalurahan Kanigoro.`)}` : '';
+        const fotoUmkm = u.foto ? `<img class="kartu-foto" src="${amanHTML(u.foto)}" alt="${amanHTML(u.nama)}" loading="lazy" onerror="this.remove()">` : '';
+        return `
+          <article class="kartu">
+            ${fotoUmkm}
+            <span class="tag">${amanHTML(u.kategori || 'UMKM')}</span>
+            <h3>${amanHTML(u.nama)}</h3>
+            <p>${amanHTML(u.menu).replace(/\n/g, '<br>')}</p>
+            ${linkWa ? `<a href="${linkWa}" target="_blank" rel="noopener">Hubungi via WhatsApp &rarr;</a>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+  } catch (err) {
+    console.warn('Error memuat detail pantai:', err);
+    document.getElementById('judul-pantai').textContent = 'Gagal memuat detail pantai';
+  }
+}
+
+muatDetailPantai();
+</script>
+</body>
+</html>
