@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-<!-- Memanggil file tampilan bersama -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,29 +32,19 @@
       <h2>UMKM di pantai</h2>
       <p class="sub">Warung, jajanan, dan layanan dari warga sekitar. Hubungi langsung lewat WhatsApp.</p>
 
-      <!-- Wadah kartu UMKM (sementara berisi contoh tampilan, nanti otomatis diisi dari Google Sheet tab Publik) -->
+      <!-- Tombol filter kategori (otomatis dibuat jika data UMKM sudah tersedia) -->
+      <div class="filter-bar" id="filter-umkm" style="display:none"></div>
+
+      <!-- Wadah kartu UMKM -->
       <div class="umkm" id="daftar-umkm">
         <article class="kartu">
-          <span class="tag">Makanan</span>
-          <h3>Nama usaha</h3>
-          <p>Menu andalan dan kisaran harga.</p>
-          <a href="#">Hubungi via WhatsApp</a>
-        </article>
-        <article class="kartu">
-          <span class="tag">Minuman</span>
-          <h3>Nama usaha</h3>
-          <p>Menu andalan dan kisaran harga.</p>
-          <a href="#">Hubungi via WhatsApp</a>
-        </article>
-        <article class="kartu">
-          <span class="tag">Oleh-oleh</span>
-          <h3>Nama usaha</h3>
-          <p>Produk andalan dan kisaran harga.</p>
-          <a href="#">Hubungi via WhatsApp</a>
+          <span class="tag">Memuat...</span>
+          <h3>Sedang mengambil data UMKM</h3>
+          <p>Mohon tunggu sebentar.</p>
         </article>
       </div>
 
-      <p class="catatan" id="catatan-umkm">Contoh tampilan. Data UMKM yang asli menyusul.</p>
+      <p class="catatan" id="catatan-umkm"></p>
     </div>
   </section>
 </main>
@@ -64,5 +53,151 @@
   <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
 </footer>
 
+<!-- Memanggil mesin pembaca Google Sheet -->
+<script src="sheet.js"></script>
+<script>
+let semuaUmkm = [];
+
+// Ikon kategori sederhana jika UMKM tidak mengunggah foto
+function ikonKategori(kategori) {
+  const kat = (kategori || '').toLowerCase();
+  if (kat.includes('makan')) return '🍽️';
+  if (kat.includes('minum')) return '🥥';
+  if (kat.includes('oleh')) return '🛍️';
+  if (kat.includes('jasa') || kat.includes('sewa')) return '⛱️';
+  return '🏪';
+}
+
+// Merapikan format nomor WA (jika diawali 0 diubah menjadi 62)
+function rapikanNomorWA(nomor) {
+  let bersih = String(nomor || '').replace(/[^0-9]/g, '');
+  if (bersih.startsWith('0')) bersih = '62' + bersih.slice(1);
+  return bersih;
+}
+
+// Menampilkan kartu UMKM ke layar sesuai kategori yang dipilih
+function tampilkanKartu(kategoriDipilih = 'Semua') {
+  const wadah = document.getElementById('daftar-umkm');
+  const hasilFilter = kategoriDipilih === 'Semua'
+    ? semuaUmkm
+    : semuaUmkm.filter(item => item.kategori.toLowerCase() === kategoriDipilih.toLowerCase());
+
+  if (hasilFilter.length === 0) {
+    wadah.innerHTML = `
+      <article class="kartu">
+        <span class="tag">Info</span>
+        <h3>Belum ada data pada kategori ini</h3>
+        <p>Silakan pilih kategori lain untuk melihat UMKM warga sekitar Pantai Kanigoro.</p>
+      </article>
+    `;
+    return;
+  }
+
+  wadah.innerHTML = hasilFilter.map(item => {
+    const waBersih = rapikanNomorWA(item.wa);
+    const pesanWA = encodeURIComponent(`Halo ${item.nama}, saya melihat info usaha Anda di website Pantai Kanigoro.`);
+    const linkWA = waBersih ? `https://wa.me/${waBersih}?text=${pesanWA}` : '';
+
+    // Jika ada foto Drive tampilkan gambar, jika kosong atau gagal muat tampilkan ikon kategori
+    const bagianFoto = item.foto
+      ? `<img class="kartu-foto" src="${amanHTML(item.foto)}" alt="${amanHTML(item.nama)}" loading="lazy" onerror="this.remove()">`
+      : '';
+
+    return `
+      <article class="kartu">
+        ${bagianFoto}
+        <span class="tag">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}</span>
+        <h3>${amanHTML(item.nama)}</h3>
+        <p>${amanHTML(item.menu).replace(/\n/g, '<br>')}</p>
+        ${linkWA ? `<a href="${linkWA}" target="_blank" rel="noopener">Hubungi via WhatsApp &rarr;</a>` : ''}
+      </article>
+    `;
+  }).join('');
+}
+
+// Membuat tombol-tombol filter kategori secara otomatis
+function buatTombolFilter() {
+  const wadahFilter = document.getElementById('filter-umkm');
+  const daftarKategori = ['Semua', ...new Set(semuaUmkm.map(u => u.kategori).filter(Boolean))];
+
+  if (daftarKategori.length <= 2) {
+    wadahFilter.style.display = 'none';
+    return;
+  }
+
+  wadahFilter.style.display = 'flex';
+  wadahFilter.innerHTML = daftarKategori.map((kat, idx) => `
+    <button type="button" class="filter-btn ${idx === 0 ? 'aktif' : ''}" data-kat="${amanHTML(kat)}">
+      ${amanHTML(kat)}
+    </button>
+  `).join('');
+
+  wadahFilter.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      wadahFilter.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('aktif'));
+      btn.classList.add('aktif');
+      tampilkanKartu(btn.dataset.kat);
+    });
+  });
+}
+
+// Mengambil data dari tab "Publik" di Google Sheet
+async function muatUMKM() {
+  const wadah = document.getElementById('daftar-umkm');
+  const catatan = document.getElementById('catatan-umkm');
+
+  try {
+    const baris = await ambilDataSheet('Publik');
+
+    semuaUmkm = baris
+      // Lewati baris header jika terbaca
+      .filter(kol => {
+        const nama = String(kol[0] || '').trim().toLowerCase();
+        return nama && !nama.includes('nama usaha') && nama !== '#n/a';
+      })
+      .map(kol => ({
+        nama: String(kol[0] || '').trim(),
+        kategori: String(kol[1] || 'UMKM').trim(),
+        menu: String(kol[2] || '').trim(),
+        wa: String(kol[3] || '').trim(),
+        foto: ubahLinkFotoDrive(kol[4])
+      }));
+
+    if (semuaUmkm.length === 0) {
+      wadah.innerHTML = `
+        <article class="kartu">
+          <span class="tag">Segera Hadir</span>
+          <h3>Data UMKM sedang didata</h3>
+          <p>Daftar warung dan layanan warga di sekitar Pantai Kanigoro akan segera tampil di sini.</p>
+        </article>
+      `;
+      catatan.textContent = 'Belum ada UMKM yang dipublikasikan.';
+      return;
+    }
+
+    buatTombolFilter();
+    tampilkanKartu('Semua');
+    catatan.textContent = `Menampilkan ${semuaUmkm.length} UMKM terverifikasi di sekitar Pantai Kanigoro.`;
+  } catch (err) {
+    console.warn('Gagal memuat data UMKM:', err);
+    // Tampilan cadangan (fallback) saat internet/Sheet bermasalah
+    wadah.innerHTML = `
+      <article class="kartu">
+        <span class="tag">Makanan & Minuman</span>
+        <h3>Warung Warga Pantai Kanigoro</h3>
+        <p>Tersedia aneka hidangan laut segar, nasi goreng, kelapa muda, dan minuman hangat langsung di area pantai.</p>
+      </article>
+      <article class="kartu">
+        <span class="tag">Jasa & Sewa</span>
+        <h3>Layanan Wisata Pantai</h3>
+        <p>Tersedia area parkir, gazebo, tikar santai, dan toilet umum di sekitar kawasan pantai.</p>
+      </article>
+    `;
+    catatan.textContent = 'Info daftar lengkap UMKM sedang tidak dapat dimuat. Silakan coba muat ulang halaman.';
+  }
+}
+
+muatUMKM();
+</script>
 </body>
 </html>
