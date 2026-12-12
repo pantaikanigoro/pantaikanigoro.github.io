@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Info Kunjungan — Pantai Kanigoro</title>
+<meta name="description" content="Jam buka, tiket masuk, parkir, fasilitas, kontak pengelola, dan peta lokasi Pantai Kanigoro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<!-- Memanggil file tampilan bersama -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVIGASI ANTAR-FILE -->
+<nav id="nav" class="solid">
+  <div class="wrap">
+    <a href="index.html" class="brand">Pantai Kanigoro</a>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="galeri.html">Galeri</a></li>
+      <li><a href="umkm.html">UMKM</a></li>
+      <li><a href="info.html" class="aktif">Info</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HALAMAN INFO KUNJUNGAN -->
+<main class="halaman-dalam">
+  <section id="info">
+    <div class="wrap">
+      <h2>Info kunjungan</h2>
+      <p class="sub">Panduan sebelum berangkat ke Pantai Kanigoro, Saptosari, Gunungkidul.</p>
+
+      <!-- Daftar info kunjungan (nanti otomatis diisi dari tab Info Pantai di Google Sheet) -->
+      <dl class="info">
+        <div><dt>Lokasi</dt><dd>Kanigoro, Saptosari, Gunungkidul</dd></div>
+        <div><dt>Jam buka</dt><dd id="info-jam">Isi jam buka</dd></div>
+        <div><dt>Tiket masuk</dt><dd id="info-tiket">Isi harga tiket</dd></div>
+        <div><dt>Parkir</dt><dd id="info-parkir">Isi tarif parkir</dd></div>
+        <div><dt>Fasilitas</dt><dd id="info-fasilitas">Isi fasilitas tersedia</dd></div>
+        <div><dt>Waktu terbaik</dt><dd id="info-waktu">Isi, misalnya sore hari</dd></div>
+      </dl>
+
+      <!-- Tombol aksi cepat -->
+      <div class="aksi">
+        <a class="tombol" id="btn-maps" href="https://www.google.com/maps/search/Pantai+Kanigoro+Gunungkidul" target="_blank" rel="noopener">Petunjuk arah</a>
+        <!-- Ganti 62xxxxxxxxxx dengan nomor WA pengelola (format 62, tanpa 0 di depan) -->
+        <a class="tombol garis" id="btn-wa" href="https://wa.me/62xxxxxxxxxx" target="_blank" rel="noopener">WhatsApp pengelola</a>
+        <!-- Ganti dengan akun Instagram pantai -->
+        <a class="tombol garis" id="btn-ig" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+
+      <!-- Peta tersemat: nanti otomatis muncul jika kolom maps_embed di Google Sheet diisi -->
+      <!-- <iframe class="peta" id="peta-embed" src="LINK_EMBED" loading="lazy" title="Peta Pantai Kanigoro"></iframe> -->
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
+</footer>
+
+</body>
+</html>
