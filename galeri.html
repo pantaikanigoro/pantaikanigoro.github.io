@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri Foto & Video — Pantai Kanigoro</title>
+<meta name="description" content="Kumpulan foto dan video suasana Pantai Kanigoro, Gunungkidul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<!-- Memanggil file tampilan bersama -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVIGASI ANTAR-FILE: kelas 'solid' langsung aktif karena tidak ada Hero gambar penuh -->
+<nav id="nav" class="solid">
+  <div class="wrap">
+    <a href="index.html" class="brand">Pantai Kanigoro</a>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="galeri.html" class="aktif">Galeri</a></li>
+      <li><a href="umkm.html">UMKM</a></li>
+      <li><a href="info.html">Info</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Class 'halaman-dalam' memberi jarak aman di bawah menu atas -->
+<main class="halaman-dalam">
+  <!-- BAGIAN GALERI FOTO -->
+  <section id="foto" style="padding-inline:0">
+    <div class="wrap">
+      <h2>Foto pantai</h2>
+      <p class="sub">Momen dan sudut terbaik di sekitar Pantai Kanigoro.</p>
+    </div>
+    <!-- Foto sementara dari folder assets (nanti akan ditarik otomatis dari tab Galeri di Google Sheet) -->
+    <div class="galeri">
+      <figure><img src="assets/foto1.jpg" alt="Foto 1 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 1</figcaption></figure>
+      <figure><img src="assets/foto2.jpg" alt="Foto 2 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 2</figcaption></figure>
+      <figure><img src="assets/foto3.jpg" alt="Foto 3 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 3</figcaption></figure>
+      <figure><img src="assets/foto4.jpg" alt="Foto 4 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 4</figcaption></figure>
+      <figure><img src="assets/foto5.jpg" alt="Foto 5 Pantai Kanigoro" loading="lazy" onerror="this.remove()"><figcaption>Keterangan foto 5</figcaption></figure>
+    </div>
+    <div class="wrap"><p class="petunjuk">Geser ke samping, ketuk foto untuk memperbesar.</p></div>
+  </section>
+
+  <!-- BAGIAN VIDEO -->
+  <section id="video" class="video">
+    <div class="wrap">
+      <h2>Video</h2>
+      <!-- Video sementara: assets/video.mp4 (nanti bisa diganti embed YouTube dari Google Sheet) -->
+      <video controls playsinline preload="metadata" poster="assets/hero.jpg">
+        <source src="assets/video.mp4" type="video/mp4">
+        Browser kamu tidak mendukung video.
+      </video>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
+</footer>
+
+<!-- LIGHTBOX: kotak hitam untuk memperbesar foto saat diklik -->
+<div id="lb" role="dialog" aria-label="Foto diperbesar"><img alt=""></div>
+
+<script>
+// Logika memperbesar foto saat diklik (Lightbox)
+const lb = document.getElementById('lb');
+const lbImg = lb.querySelector('img');
+
+document.querySelectorAll('.galeri img').forEach(foto => {
+  foto.addEventListener('click', () => {
+    lbImg.src = foto.src;
+    lbImg.alt = foto.alt;
+    lb.classList.add('buka');
+  });
+});
+
+// Tutup foto besar saat area hitam diklik atau tombol Esc ditekan
+lb.addEventListener('click', () => lb.classList.remove('buka'));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') lb.classList.remove('buka');
+});
+</script>
+</body>
+</html>
