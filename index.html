@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-<!-- Memanggil file tampilan bersama -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -64,14 +63,15 @@
     </div>
   </header>
 
-  <!-- CERITA PANTAI -->
+  <!-- CERITA PANTAI (otomatis terisi dari tab "Info pantai" kunci narasi_1, narasi_2, narasi_3) -->
   <section id="cerita" class="narasi">
     <div class="wrap">
       <h2>Cerita pantainya</h2>
-      <div class="teks">
-        <p>Tulis paragraf pertama di sini: suasana saat pertama sampai, suara ombak, dan warna air.</p>
-        <p>Paragraf kedua: apa yang bisa dilakukan pengunjung, misalnya jalan di tepi pantai, foto sunset, atau makan di warung sekitar.</p>
-        <p>Paragraf ketiga: apa yang membuat pantai ini berbeda dari pantai lain di Gunungkidul.</p>
+      <div class="teks" id="wadah-narasi">
+        <!-- Teks cadangan (fallback) jika Google Sheet belum diisi atau gagal dimuat -->
+        <p>Pantai Kanigoro di Kalurahan Kanigoro, Saptosari, menghadirkan ketenangan pesisir selatan Gunungkidul dengan perpaduan tebing karang yang kokoh, pasir yang bersih, dan deburan ombak Samudra Hindia yang menyegarkan.</p>
+        <p>Pengunjung dapat menyusuri garis pantai yang asri, menikmati pemandangan matahari terbenam dari tepi karang, hingga mencicipi hidangan laut dan jajanan hangat di warung-warung warga sekitar.</p>
+        <p>Suasananya yang masih alami dan keramahan masyarakat lokal menjadikan Pantai Kanigoro tempat singgah yang pas untuk melepas penat jauh dari keramaian.</p>
       </div>
     </div>
   </section>
@@ -81,12 +81,32 @@
   <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
 </footer>
 
+<!-- Memanggil mesin pembaca Google Sheet -->
+<script src="sheet.js"></script>
 <script>
-// Mengubah navbar jadi solid saat halaman di-scroll ke bawah
+// 1. Ubah navbar jadi solid saat di-scroll ke bawah
 const nav = document.getElementById('nav');
 const cek = () => nav.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', cek, { passive: true });
 cek();
+
+// 2. Ambil narasi_1, narasi_2, narasi_3 dari tab "Info pantai" di Google Sheet
+async function muatNarasi() {
+  try {
+    const info = await ambilInfoPantai();
+    const daftarParagraf = [info.narasi_1, info.narasi_2, info.narasi_3].filter(Boolean);
+
+    // Jika minimal ada 1 paragraf yang sudah diisi di Google Sheet, ganti teks cadangan
+    if (daftarParagraf.length > 0) {
+      const wadah = document.getElementById('wadah-narasi');
+      wadah.innerHTML = daftarParagraf.map(teks => `<p>${amanHTML(teks)}</p>`).join('');
+    }
+  } catch (err) {
+    // Jika gagal membaca Sheet, biarkan teks cadangan tetap tampil tanpa error
+    console.warn('Memakai narasi cadangan:', err);
+  }
+}
+muatNarasi();
 </script>
 </body>
 </html>
