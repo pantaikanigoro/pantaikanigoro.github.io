@@ -6,31 +6,26 @@ const SHEET_ID = '1x8aR236Ml0bMj7fXQHRWcfK1C1lpw0uu5J7Kvhk6Bug';
  * Mengembalikan array berisi baris-baris data (array of arrays).
  */
 async function ambilDataSheet(namaTab) {
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(namaTab)}`;
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(namaTab)}`;
   const respon = await fetch(url);
   if (!respon.ok) throw new Error('Gagal terhubung ke Google Sheet');
 
   const teks = await respon.text();
-  // Bersihkan pembungkus "google.visualization.Query.setResponse(...)" agar jadi JSON murni
   const jsonTeks = teks.substring(teks.indexOf('{'), teks.lastIndexOf('}') + 1);
   const data = JSON.parse(jsonTeks);
 
-  if (data.status === 'error') throw new Error('Tab tidak ditemukan atau error di Sheet');
+  if (data.status === 'error') throw new Error(`Tab "${namaTab}" tidak ditemukan atau error di Sheet`);
 
   const hasil = [];
-  // Jika Google Sheet mengirim label header terpisah, masukkan sebagai baris pertama
   if (data.table.cols && data.table.cols.some(kol => kol.label)) {
     hasil.push(data.table.cols.map(kol => (kol.label || '').trim()));
   }
 
-  // Ambil seluruh isi baris
   data.table.rows.forEach(baris => {
     const selBaris = (baris.c || []).map(sel => {
       if (!sel || sel.v === null || sel.v === undefined) return '';
-      // Gunakan nilai terformat (f) jika ada, atau nilai asli (v)
       return sel.f !== undefined ? sel.f : sel.v;
     });
-    // Abaikan baris yang kosong melompong
     if (selBaris.some(isi => String(isi).trim() !== '')) {
       hasil.push(selBaris);
     }
@@ -40,25 +35,92 @@ async function ambilDataSheet(namaTab) {
 }
 
 /**
- * Mengambil data tab "Info pantai" dan mengubahnya menjadi objek { kunci: isi }
- * Contoh pemakaian: info.jam_buka, info.tiket_masuk, dll.
+ * Mengambil daftar seluruh pantai yang dicentang (Tampilkan = TRUE) dari tab "Daftar Pantai".
+ * Urutan kolom: A=Tampilkan, B=ID_Pantai, C=Nama_Pantai, D=Tagline, E=Jam_Buka, F=Tiket_Masuk,
+ * G=Parkir, H=Fasilitas, I=Waktu_Terbaik, J=WA_Pengelola, K=Instagram, L=Maps_Link,
+ * M=Maps_Embed, N=Foto_Utama, O=Narasi
  */
-async function ambilInfoPantai() {
-  const baris = await ambilDataSheet('Info pantai');
-  const info = {};
+async function ambilDaftarPantai() {
+  const baris = await ambilDataSheet('Daftar Pantai');
+  const daftar = [];
+
   baris.forEach(kol => {
-    const kunci = String(kol[0] || '').trim().toLowerCase();
-    const isi = String(kol[1] || '').trim();
-    if (kunci && kunci !== 'kunci' && isi) {
-      info[kunci] = isi;
+    const tampil = String(kol[0] || '').trim().toUpperCase();
+    const id = String(kol[1] || '').trim().toLowerCase().replace(/\s+/g, '-');
+    const nama = String(kol[2] || '').trim();
+
+    if (tampil === 'TRUE' && id && nama) {
+      daftar.push({
+        id: id,
+        nama: nama,
+        tagline: String(kol[3] || '').trim(),
+        jamBuka: String(kol[4] || '').trim(),
+        tiketMasuk: String(kol[5] || '').trim(),
+        parkir: String(kol[6] || '').trim(),
+        fasilitas: String(kol[7] || '').trim(),
+        waktuTerbaik: String(kol[8] || '').trim(),
+        waPengelola: String(kol[9] || '').trim(),
+        instagram: String(kol[10] || '').trim(),
+        mapsLink: String(kol[11] || '').trim(),
+        mapsEmbed: String(kol[12] || '').trim(),
+        fotoUtama: ubahLinkFotoDrive(kol[13]),
+        narasi: String(kol[14] || '').trim()
+      });
     }
   });
-  return info;
+
+  return daftar;
 }
 
 /**
- * Mengubah link berbagi Google Drive menjadi link gambar langsung agar bisa tampil di tag <img>.
- * Mendukung format "/file/d/ID/view" maupun "?id=ID".
+ * Mengambil foto dari tab "Galeri" yang dicentang (Tampilkan = TRUE).
+ * Urutan kolom: A=Tampilkan, B=Nama_Pantai, C=Link_Foto, D=Keterangan
+ */
+async function ambilGaleriPantai() {
+  const baris = await ambilDataSheet('Galeri');
+  const daftar = [];
+
+  baris.forEach(kol => {
+    const tampil = String(kol[0] || '').trim().toUpperCase();
+    const pantai = String(kol[1] || '').trim();
+    const foto = ubahLinkFotoDrive(kol[2]);
+    const ket = String(kol[3] || '').trim();
+
+    if (tampil === 'TRUE' && foto) {
+      daftar.push({
+        pantai: pantai || 'Kanigoro',
+        url: foto,
+        ket: ket || pantai || 'Wisata Pantai Kanigoro'
+      });
+    }
+  });
+
+  return daftar;
+}
+
+/**
+ * Mengambil data UMKM dari tab "Publik".
+ * Urutan kolom: A=Nama_Usaha, B=Kategori, C=Menu, D=WA, E=Foto, F=Lokasi_Pantai
+ */
+async function ambilDaftarUMKM() {
+  const baris = await ambilDataSheet('Publik');
+  return baris
+    .filter(kol => {
+      const nama = String(kol[0] || '').trim().toLowerCase();
+      return nama && !nama.includes('nama usaha') && nama !== '#n/a';
+    })
+    .map(kol => ({
+      nama: String(kol[0] || '').trim(),
+      kategori: String(kol[1] || 'UMKM').trim(),
+      menu: String(kol[2] || '').trim(),
+      wa: String(kol[3] || '').trim(),
+      foto: ubahLinkFotoDrive(kol[4]),
+      pantai: String(kol[5] || '').trim()
+    }));
+}
+
+/**
+ * Mengubah link berbagi Google Drive menjadi link gambar langsung agar tampil di tag <img>.
  */
 function ubahLinkFotoDrive(url) {
   if (!url) return '';
@@ -71,16 +133,16 @@ function ubahLinkFotoDrive(url) {
 }
 
 /**
- * Mengubah link YouTube biasa (watch?v=... atau youtu.be/...) menjadi link embed iframe.
+ * Merapikan format nomor WhatsApp (mengubah awalan 0 menjadi 62).
  */
-function ubahLinkYoutubeEmbed(url) {
-  if (!url) return '';
-  const cocok = String(url).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
-  return cocok ? `https://www.youtube.com/embed/${cocok[1]}` : '';
+function rapikanNomorWA(nomor) {
+  let bersih = String(nomor || '').replace(/[^0-9]/g, '');
+  if (bersih.startsWith('0')) bersih = '62' + bersih.slice(1);
+  return bersih;
 }
 
 /**
- * Mengamankan teks dari Sheet sebelum dipasang ke HTML (mencegah karakter aneh merusak tampilan).
+ * Mengamankan teks dari Sheet sebelum dipasang ke HTML.
  */
 function amanHTML(teks) {
   const div = document.createElement('div');

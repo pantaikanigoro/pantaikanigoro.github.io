@@ -201,6 +201,46 @@ h2 { font-weight: 800; font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: -.03
   background: var(--line);
 }
 
+/* ==================== KARTU DAFTAR PANTAI & DETAIL ==================== */
+.pantai-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+.kartu-pantai {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.kartu-pantai:hover { transform: translateY(-4px); border-color: var(--sea); }
+.kartu-pantai-sampul {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  background: linear-gradient(135deg, #2f8fd0 0%, #8fd2f3 60%, #efd9a8 100%);
+  display: block;
+}
+.kartu-pantai-isi { padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+.kartu-pantai-isi h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: -.015em; }
+.kartu-pantai-isi p { color: var(--muted); font-size: .92rem; line-height: 1.55; flex: 1; }
+.kartu-pantai-isi .tautan { margin-top: .5rem; font-weight: 600; font-size: .9rem; color: var(--sea); }
+
+.kembali {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.kembali:hover { color: var(--ink); }
+
 /* ==================== FOOTER & LIGHTBOX ==================== */
 footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
 #lb { position: fixed; inset: 0; background: rgba(0, 0, 0, .93); display: none; align-items: center; justify-content: center; z-index: 50; padding: 1rem; }
