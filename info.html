@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Info Kunjungan — Pantai Kanigoro</title>
-<meta name="description" content="Jam buka, tiket masuk, parkir, fasilitas, kontak pengelola, dan peta lokasi Pantai Kanigoro.">
+<title>Info Kunjungan &amp; Kontak — Wisata Pantai Kalurahan Kanigoro</title>
+<meta name="description" content="Panduan kunjungan, kontak pengelola tiap pantai, dan peta kawasan pesisir Kalurahan Kanigoro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -12,10 +12,9 @@
 </head>
 <body>
 
-<!-- NAVIGASI ANTAR-FILE -->
 <nav id="nav" class="solid">
   <div class="wrap">
-    <a href="index.html" class="brand">Pantai Kanigoro</a>
+    <a href="index.html" class="brand">Wisata Pantai Kanigoro</a>
     <ul>
       <li><a href="index.html">Beranda</a></li>
       <li><a href="galeri.html">Galeri</a></li>
@@ -25,33 +24,31 @@
   </div>
 </nav>
 
-<!-- HALAMAN INFO KUNJUNGAN -->
 <main class="halaman-dalam">
   <section id="info">
     <div class="wrap">
-      <h2>Info kunjungan</h2>
-      <p class="sub">Panduan sebelum berangkat ke Pantai Kanigoro, Saptosari, Gunungkidul.</p>
+      <h2>Info kawasan &amp; kontak</h2>
+      <p class="sub">Panduan umum menuju pesisir Kalurahan Kanigoro serta kontak pengelola masing-masing pantai.</p>
 
-      <!-- Daftar info kunjungan (otomatis diisi dari tab "Info pantai" di Google Sheet) -->
+      <!-- Info umum wilayah -->
       <dl class="info">
-        <div><dt>Lokasi</dt><dd>Kanigoro, Saptosari, Gunungkidul</dd></div>
-        <div><dt>Jam buka</dt><dd id="info-jam">Setiap hari (24 Jam)</dd></div>
-        <div><dt>Tiket masuk</dt><dd id="info-tiket">Menyesuaikan retribusi kawasan</dd></div>
-        <div><dt>Parkir</dt><dd id="info-parkir">Tersedia area parkir kendaraan</dd></div>
-        <div><dt>Fasilitas</dt><dd id="info-fasilitas">Area parkir, toilet, mushola, gazebo, warung</dd></div>
-        <div><dt>Waktu terbaik</dt><dd id="info-waktu">Pagi &amp; sore hari</dd></div>
+        <div><dt>Wilayah</dt><dd>Kalurahan Kanigoro, Kapanewon Saptosari, Gunungkidul</dd></div>
+        <div><dt>Akses kendaraan</dt><dd>Dapat dijangkau sepeda motor, mobil pribadi, hingga minibus wisata</dd></div>
+        <div><dt>Waktu terbaik</dt><dd>Pagi (06.00&ndash;09.00) &amp; sore menjelang matahari terbenam (15.30&ndash;18.00)</dd></div>
+        <div><dt>Imbauan wisata</dt><dd>Patuhi rambu keselamatan ombak laut selatan &amp; jaga kebersihan pantai</dd></div>
       </dl>
 
-      <!-- Tombol aksi cepat -->
       <div class="aksi">
-        <a class="tombol" id="btn-maps" href="https://www.google.com/maps/search/Pantai+Kanigoro+Gunungkidul" target="_blank" rel="noopener">Petunjuk arah</a>
-        <!-- Tombol WA & Instagram disembunyikan dulu sampai datanya diisi di tab "Info pantai" -->
-        <a class="tombol garis" id="btn-wa" href="#" target="_blank" rel="noopener" style="display:none">WhatsApp pengelola</a>
-        <a class="tombol garis" id="btn-ig" href="#" target="_blank" rel="noopener" style="display:none">Instagram</a>
+        <a class="tombol" href="https://www.google.com/maps/search/Kalurahan+Kanigoro+Saptosari+Gunungkidul" target="_blank" rel="noopener">Peta Kalurahan Kanigoro</a>
+        <a class="tombol garis" href="index.html">Lihat semua pantai</a>
       </div>
 
-      <!-- Wadah peta tersemat (muncul otomatis jika maps_embed di Sheet diisi) -->
-      <div id="wadah-peta"></div>
+      <!-- Direktori kontak & tarif tiap pantai (otomatis dari tab "Daftar Pantai") -->
+      <div style="margin-top:3.5rem">
+        <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:.4rem">Kontak pengelola &amp; tarif per pantai</h3>
+        <p class="sub" id="sub-direktori">Memuat daftar pengelola pantai...</p>
+        <div class="umkm" id="wadah-direktori"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -60,67 +57,51 @@
   <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
 </footer>
 
-<!-- Memanggil mesin pembaca Google Sheet -->
 <script src="sheet.js"></script>
 <script>
-// Merapikan nomor WA (jika diawali 0 diubah menjadi 62)
-function rapikanNomorWA(nomor) {
-  let bersih = String(nomor || '').replace(/[^0-9]/g, '');
-  if (bersih.startsWith('0')) bersih = '62' + bersih.slice(1);
-  return bersih;
-}
+async function muatDirektoriPantai() {
+  const wadah = document.getElementById('wadah-direktori');
+  const sub = document.getElementById('sub-direktori');
 
-// Mengambil data dari tab "Info pantai"
-async function muatInfo() {
   try {
-    const info = await ambilInfoPantai();
-
-    // 1. Isi daftar teks info kunjungan jika tersedia di Sheet
-    if (info.jam_buka) document.getElementById('info-jam').textContent = info.jam_buka;
-    if (info.tiket_masuk) document.getElementById('info-tiket').textContent = info.tiket_masuk;
-    if (info.parkir) document.getElementById('info-parkir').textContent = info.parkir;
-    if (info.fasilitas) document.getElementById('info-fasilitas').textContent = info.fasilitas;
-    if (info.waktu_terbaik) document.getElementById('info-waktu').textContent = info.waktu_terbaik;
-
-    // 2. Perbarui link Google Maps
-    if (info.maps_link) {
-      document.getElementById('btn-maps').href = info.maps_link;
+    const daftar = await ambilDaftarPantai();
+    if (daftar.length === 0) {
+      sub.textContent = 'Data kontak pengelola masing-masing pantai sedang diperbarui.';
+      return;
     }
 
-    // 3. Tampilkan tombol WhatsApp pengelola jika nomor sudah diisi
-    const waPengelola = rapikanNomorWA(info.wa_pengelola);
-    if (waPengelola) {
-      const btnWa = document.getElementById('btn-wa');
-      const pesan = encodeURIComponent('Halo pengelola Pantai Kanigoro, saya ingin bertanya informasi kunjungan.');
-      btnWa.href = `https://wa.me/${waPengelola}?text=${pesan}`;
-      btnWa.style.display = 'inline-block';
-    }
+    sub.textContent = 'Hubungi pengelola masing-masing pantai atau buka titik lokasinya di Google Maps.';
+    wadah.innerHTML = daftar.map(p => {
+      const waBersih = rapikanNomorWA(p.waPengelola);
+      const linkWa = waBersih
+        ? `https://wa.me/${waBersih}?text=${encodeURIComponent(`Halo pengelola ${p.nama}, saya ingin bertanya informasi kunjungan.`)}`
+        : '';
+      const linkMaps = p.mapsLink || `https://www.google.com/maps/search/${encodeURIComponent(p.nama + ' Gunungkidul')}`;
 
-    // 4. Tampilkan tombol Instagram jika link sudah diisi
-    if (info.instagram) {
-      const btnIg = document.getElementById('btn-ig');
-      btnIg.href = info.instagram.startsWith('http') ? info.instagram : `https://instagram.com/${info.instagram.replace('@', '')}`;
-      btnIg.style.display = 'inline-block';
-    }
-
-    // 5. Tampilkan peta tersemat jika maps_embed diisi (mendukung link src langsung maupun tempelan tag <iframe> penuh)
-    if (info.maps_embed) {
-      let srcPeta = info.maps_embed;
-      const cocokSrc = srcPeta.match(/src=["']([^"']+)["']/);
-      if (cocokSrc) srcPeta = cocokSrc[1];
-
-      if (srcPeta.startsWith('https://')) {
-        document.getElementById('wadah-peta').innerHTML = `
-          <iframe class="peta" src="${amanHTML(srcPeta)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi Pantai Kanigoro"></iframe>
-        `;
-      }
-    }
+      return `
+        <article class="kartu">
+          <span class="tag">${amanHTML(p.tiketMasuk || 'Wisata Pantai')}</span>
+          <h3><a href="pantai.html?id=${encodeURIComponent(p.id)}" style="color:inherit;text-decoration:none">${amanHTML(p.nama)}</a></h3>
+          <p>
+            <strong>Jam buka:</strong> ${amanHTML(p.jamBuka || '24 Jam')}<br>
+            <strong>Parkir:</strong> ${amanHTML(p.parkir || 'Tersedia')}<br>
+            <strong>Fasilitas:</strong> ${amanHTML(p.fasilitas || '-')}
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:auto">
+            <a href="${amanHTML(linkMaps)}" target="_blank" rel="noopener">Maps &rarr;</a>
+            ${linkWa ? `<a href="${amanHTML(linkWa)}" target="_blank" rel="noopener">WhatsApp Pengelola &rarr;</a>` : ''}
+            <a href="pantai.html?id=${encodeURIComponent(p.id)}">Detail Pantai &rarr;</a>
+          </div>
+        </article>
+      `;
+    }).join('');
   } catch (err) {
-    console.warn('Memakai data info kunjungan cadangan:', err);
+    console.warn('Gagal memuat direktori pantai:', err);
+    sub.textContent = 'Informasi kontak belum dapat dimuat saat ini.';
   }
 }
 
-muatInfo();
+muatDirektoriPantai();
 </script>
 </body>
 </html>
