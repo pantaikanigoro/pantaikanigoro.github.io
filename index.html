@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
 <meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, dan UMKM di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -63,8 +63,12 @@
   </section>
 </main>
 
+<!-- FOOTER DENGAN FOTO LATAR PANTAI -->
 <footer>
-  <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
+  <div class="wrap">
+    <div class="footer-brand">Pantai Kanigoro</div>
+    <p>Kalurahan Kanigoro, Saptosari, Gunungkidul &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</p>
+  </div>
 </footer>
 
 <script src="sheet.js"></script>
@@ -92,13 +96,15 @@ async function muatBerandaPantai() {
     sub.textContent = `Menampilkan ${daftar.length} destinasi pantai wisata yang dapat dikunjungi di Kalurahan Kanigoro.`;
 
     wadah.innerHTML = daftar.map(p => {
-      const bagianSampul = p.fotoUtama
-        ? `<img class="kartu-pantai-sampul" src="${amanHTML(p.fotoUtama)}" alt="${amanHTML(p.nama)}" loading="lazy" onerror="this.outerHTML='<div class=\\'kartu-pantai-sampul\\'></div>'">`
-        : `<div class="kartu-pantai-sampul"></div>`;
+      const fotoIsi = p.fotoUtama
+        ? `<img class="kartu-pantai-sampul" src="${amanHTML(p.fotoUtama)}" alt="${amanHTML(p.nama)}" loading="lazy" onerror="this.remove()">`
+        : '';
 
       return `
         <a class="kartu-pantai" href="pantai.html?id=${encodeURIComponent(p.id)}">
-          ${bagianSampul}
+          <div class="kartu-pantai-sampul-wrap">
+            ${fotoIsi}
+          </div>
           <div class="kartu-pantai-isi">
             <h3>${amanHTML(p.nama)}</h3>
             <p>${amanHTML(p.tagline || 'Destinasi wisata pesisir di Kalurahan Kanigoro, Saptosari.')}</p>
