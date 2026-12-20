@@ -1,10 +1,10 @@
 /* ==================== IMPORT FONT PRO ==================== */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* ==================== VARIABEL WARNA COASTAL EDITORIAL ==================== */
+/* ==================== VARIABEL WARNA COASTAL MODERN ==================== */
 :root {
-  --bg: #f9f4e1;          /* Warm cream — hangat, cerah, dan lembut */
-  --bg-soft: #f2ebd2;     /* Cream sedikit lebih dalam untuk variasi */
+  --bg: #f4f8fb;          /* Putih kebiruan sejuk — menyatu dengan langit & laut */
+  --bg-soft: #e8f1f8;     /* Variasi biru sangat lembut */
   --card: #ffffff;        /* Putih bersih untuk kartu agar rapi & ringan */
   --ink: #1e293b;         /* Slate gelap untuk teks utama (nyaman dibaca) */
   --muted: #5a6b7c;       /* Abu kebiruan lembut untuk teks pendukung */
@@ -37,7 +37,7 @@ nav {
   border-bottom: 1px solid transparent;
 }
 nav.solid {
-  background: rgba(249, 244, 225, 0.88);
+  background: rgba(244, 248, 251, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   padding: .85rem 0;
@@ -105,7 +105,7 @@ nav.solid a.aktif { color: #fff; background: var(--slate-blue); box-shadow: none
   object-position: center 42%;
   z-index: 1;
 }
-/* Gradien tipis lembut — tidak membuat foto jadi gelap/mendung */
+/* Gradien tipis lembut — transisi bawah menyatu mulus ke #f4f8fb */
 .hero.foto::after {
   content: '';
   position: absolute;
@@ -113,7 +113,7 @@ nav.solid a.aktif { color: #fff; background: var(--slate-blue); box-shadow: none
   z-index: 2;
   background:
     linear-gradient(90deg, rgba(16, 42, 67, 0.48) 0%, rgba(16, 42, 67, 0.18) 52%, transparent 100%),
-    linear-gradient(180deg, rgba(16, 42, 67, 0.22) 0%, transparent 32%, transparent 72%, rgba(249, 244, 225, 0.98) 100%);
+    linear-gradient(180deg, rgba(16, 42, 67, 0.22) 0%, transparent 32%, transparent 72%, rgba(244, 248, 251, 1) 100%);
 }
 .hero.foto .scene { opacity: 0; }
 .hero .wrap { position: relative; z-index: 3; }
@@ -230,7 +230,7 @@ h2 {
   box-shadow: none;
 }
 .hero .tombol.garis:hover { background: rgba(255, 255, 255, 0.36); }
-/* Tombol sekunder di atas latar cream */
+/* Tombol sekunder di atas latar terang */
 .tombol.garis {
   background: transparent;
   color: var(--slate-blue);
