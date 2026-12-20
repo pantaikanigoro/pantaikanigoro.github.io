@@ -13,37 +13,41 @@
   --slate-blue: #517FA4;  /* Warna utama tombol & aksen */
 }
 
-/* Reset dasar */
+/* Reset dasar & cegah layar meluber ke samping di HP */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
 body {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--ink);
   line-height: 1.65;
+  max-width: 100%;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 .wrap { width: min(1140px, 90%); margin-inline: auto; }
 
-/* ==================== HERO FULL-SCREEN BERSIH ==================== */
+/* ==================== HERO FULL-SCREEN (PAS DI LAPTOP & HP) ==================== */
 .hero {
   position: relative;
-  min-height: 82vh;
+  width: 100%;
+  min-height: 85vh;
+  min-height: 100svh;     /* Pas 1 layar penuh di browser HP (Chrome/Safari) */
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  padding: 3rem 0;
+  padding: 2.5rem 0;
 }
 .hero > img {
   position: absolute;
   inset: 0;
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center center;
   z-index: 1;
 }
 /* Overlay gelap tipis merata agar tulisan putih terbaca jelas */
@@ -60,23 +64,24 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 90%;
 }
 
 /* Judul script elegan di tengah */
 .hero h1 {
   font-family: 'Allura', cursive;
-  font-size: clamp(3.8rem, 9.5vw, 7.2rem);
+  font-size: clamp(3.1rem, 11vw, 7.2rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.08;
   color: #ffffff;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   margin-bottom: .35rem;
 }
 /* Subjudul huruf kapital berjarak lebar */
 .hero small {
-  font-size: clamp(.75rem, 1.4vw, .92rem);
+  font-size: clamp(.68rem, 2.2vw, .92rem);
   font-weight: 500;
-  letter-spacing: .28em;
+  letter-spacing: .2em;
   text-transform: uppercase;
   color: #ffffff;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
@@ -97,19 +102,24 @@ nav {
   z-index: 100;
   background: linear-gradient(90deg, #1d3b53 0%, #2c5778 55%, #3b6f93 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 1rem 0;
+  padding: .9rem 0;
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
 }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+}
 nav .brand {
   font-family: 'Allura', cursive;
-  font-size: 2.15rem;
+  font-size: 2.1rem;
   line-height: 1;
   color: #ffffff;
   text-decoration: none;
   white-space: nowrap;
-  text-transform: none;      /* Agar font script tetap sambung & tidak kapital semua */
-  letter-spacing: 0;         /* Hilangkan spasi renggang antar huruf script */
+  text-transform: none;
+  letter-spacing: 0;
   border-bottom: none;
   padding: 0;
 }
@@ -117,7 +127,14 @@ nav .brand:hover {
   color: #d6ecf8;
   border-bottom: none;
 }
-nav ul { display: flex; list-style: none; gap: 1.6rem; align-items: center; }
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 nav ul a {
   color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
@@ -128,6 +145,7 @@ nav ul a {
   padding: .35rem 0;
   border-bottom: 2px solid transparent;
   transition: color .2s ease, border-color .2s ease;
+  white-space: nowrap;
 }
 nav ul a:hover, nav ul a.aktif {
   color: #ffffff;
@@ -140,7 +158,7 @@ section { padding: 4.5rem 0; }
 
 h2 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -.01em;
   color: #1d3b53;
@@ -195,10 +213,10 @@ h2 {
 }
 .tombol.garis:hover { background: var(--bg-soft); }
 
-/* ==================== KARTU DAFTAR PANTAI (BEREFEK & BEDA WARNA ESTETIK) ==================== */
+/* ==================== KARTU DAFTAR PANTAI ==================== */
 .pantai-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 1.75rem;
 }
 .kartu-pantai {
@@ -217,14 +235,12 @@ h2 {
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, border-color .3s ease;
 }
-
-/* Variasi palet warna pastel estetik yang lebih jelas & hidup */
-.kartu-pantai:nth-child(6n+1) { --kartu-bg: #e6f2fa; --kartu-aksen: #3b7ea1; } /* Sky Blue */
-.kartu-pantai:nth-child(6n+2) { --kartu-bg: #e3f3ee; --kartu-aksen: #2e806b; } /* Coastal Sage */
-.kartu-pantai:nth-child(6n+3) { --kartu-bg: #f8efde; --kartu-aksen: #a8793e; } /* Warm Sand */
-.kartu-pantai:nth-child(6n+4) { --kartu-bg: #ebe9f8; --kartu-aksen: #5d5699; } /* Soft Periwinkle */
-.kartu-pantai:nth-child(6n+5) { --kartu-bg: #f8e9e5; --kartu-aksen: #b05c4d; } /* Soft Terracotta */
-.kartu-pantai:nth-child(6n+6) { --kartu-bg: #e2eff4; --kartu-aksen: #3a647a; } /* Deep Sea Mist */
+.kartu-pantai:nth-child(6n+1) { --kartu-bg: #e6f2fa; --kartu-aksen: #3b7ea1; }
+.kartu-pantai:nth-child(6n+2) { --kartu-bg: #e3f3ee; --kartu-aksen: #2e806b; }
+.kartu-pantai:nth-child(6n+3) { --kartu-bg: #f8efde; --kartu-aksen: #a8793e; }
+.kartu-pantai:nth-child(6n+4) { --kartu-bg: #ebe9f8; --kartu-aksen: #5d5699; }
+.kartu-pantai:nth-child(6n+5) { --kartu-bg: #f8e9e5; --kartu-aksen: #b05c4d; }
+.kartu-pantai:nth-child(6n+6) { --kartu-bg: #e2eff4; --kartu-aksen: #3a647a; }
 
 .kartu-pantai:hover {
   transform: translateY(-8px);
@@ -300,7 +316,7 @@ h2 {
   scroll-snap-type: x mandatory;
 }
 .galeri figure {
-  flex: 0 0 min(300px, 78vw);
+  flex: 0 0 min(290px, 78vw);
   scroll-snap-align: start;
   background: var(--card);
   border: 1px solid var(--line);
@@ -315,10 +331,10 @@ h2 {
 .galeri figcaption strong { color: var(--ink); }
 .petunjuk { font-size: .84rem; color: var(--muted); margin-top: .4rem; }
 
-/* ==================== KARTU UMKM & STATUS (BERWARNA JELAS, TIDAK PUTIH) ==================== */
+/* ==================== KARTU UMKM & STATUS ==================== */
 .umkm {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
   gap: 1.35rem;
 }
 .kartu {
@@ -326,7 +342,7 @@ h2 {
   border: 1px solid var(--line);
   border-top: 4px solid var(--slate-blue);
   border-radius: 1.15rem;
-  padding: 1.6rem;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: .65rem;
@@ -376,7 +392,7 @@ h2 {
 /* ==================== INFO KUNJUNGAN & PETA ==================== */
 .info {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 1.15rem;
   margin-top: 1rem;
 }
@@ -429,12 +445,17 @@ footer p {
 #lb.buka { display: grid; }
 #lb img { max-width: 92vw; max-height: 88vh; border-radius: .75rem; }
 
-/* ==================== RESPONSIF HP ==================== */
-@media (max-width: 640px) {
-  .hero { min-height: 75vh; }
-  nav .brand { font-size: 1.65rem; }
-  nav ul { gap: .9rem; }
-  nav ul a { font-size: .68rem; letter-spacing: .08em; }
-  section { padding: 3.5rem 0; }
-  footer { padding: 3.5rem 0 2.5rem; }
+/* ==================== RESPONSIF HP (ANTI KEPOTONG) ==================== */
+@media (max-width: 720px) {
+  .hero { min-height: 100svh; }
+  nav { padding: .75rem 0; }
+  nav .wrap {
+    flex-direction: column;
+    gap: .55rem;
+  }
+  nav .brand { font-size: 1.75rem; }
+  nav ul { gap: 1.1rem; }
+  nav ul a { font-size: .72rem; letter-spacing: .08em; }
+  section { padding: 3.2rem 0; }
+  footer { padding: 3.2rem 0 2.4rem; }
 }
