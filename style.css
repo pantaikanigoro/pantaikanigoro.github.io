@@ -3,8 +3,8 @@
 
 /* ==================== VARIABEL WARNA ==================== */
 :root {
-  --bg: #ffffff;          /* Putih bersih */
-  --bg-soft: #eef5fa;     /* Biru sangat lembut */
+  --bg: #f4f8fb;          /* Biru es sangat lembut — senada dengan langit & laut */
+  --bg-soft: #e8f1f8;     /* Variasi biru lembut */
   --card: #e6f2fa;        /* Latar kartu biru pastel lembut — biar kontras & kelihatan jelas */
   --ink: #1e293b;         /* Teks utama */
   --muted: #4b6175;       /* Teks pendukung */
@@ -90,28 +90,36 @@ body {
   margin-top: 2rem;
 }
 
-/* ==================== NAVBAR PUTIH SOLID (STICKY) ==================== */
+/* ==================== NAVBAR BIRU LAUT ELEGAN (STICKY) ==================== */
 nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #ffffff;
-  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, #1d3b53 0%, #2c5778 55%, #3b6f93 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   padding: 1rem 0;
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
 }
 nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 nav .brand {
   font-family: 'Allura', cursive;
-  font-size: 2rem;
+  font-size: 2.15rem;
   line-height: 1;
-  color: var(--ink);
+  color: #ffffff;
   text-decoration: none;
   white-space: nowrap;
+  text-transform: none;      /* Agar font script tetap sambung & tidak kapital semua */
+  letter-spacing: 0;         /* Hilangkan spasi renggang antar huruf script */
+  border-bottom: none;
+  padding: 0;
+}
+nav .brand:hover {
+  color: #d6ecf8;
+  border-bottom: none;
 }
 nav ul { display: flex; list-style: none; gap: 1.6rem; align-items: center; }
-nav a {
-  color: var(--ink);
+nav ul a {
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
   font-size: .78rem;
   font-weight: 500;
@@ -121,21 +129,21 @@ nav a {
   border-bottom: 2px solid transparent;
   transition: color .2s ease, border-color .2s ease;
 }
-nav a:hover, nav a.aktif {
-  color: var(--slate-blue);
-  border-bottom-color: var(--slate-blue);
+nav ul a:hover, nav ul a.aktif {
+  color: #ffffff;
+  border-bottom-color: var(--sea);
 }
 
 /* ==================== SECTION & TIPOGRAFI UMUM ==================== */
 section { padding: 4.5rem 0; }
-.halaman-dalam { padding-top: 2rem; min-height: 82vh; }
+.halaman-dalam { padding-top: 2.5rem; min-height: 82vh; }
 
 h2 {
   font-family: 'Playfair Display', serif;
   font-size: clamp(1.9rem, 3.2vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -.01em;
-  color: var(--ink);
+  color: #1d3b53;
   margin-bottom: .5rem;
 }
 .sub {
@@ -172,7 +180,7 @@ h2 {
   border: 1px solid var(--slate-blue);
   transition: transform .2s ease, background .2s ease;
 }
-.tombol:hover { transform: translateY(-2px); background: #416887; }
+.tombol:hover { transform: translateY(-2px); background: #3b6f93; }
 .hero .tombol.garis {
   background: rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(6px);
@@ -351,7 +359,7 @@ h2 {
 /* ==================== FILTER BAR ==================== */
 .filter-bar { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.6rem; }
 .filter-btn {
-  background: var(--bg-soft);
+  background: #ffffff;
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -373,10 +381,12 @@ h2 {
   margin-top: 1rem;
 }
 .info > div {
-  background: var(--card);
+  background: #ffffff;
   border: 1px solid var(--line);
+  border-top: 3px solid var(--slate-blue);
   border-radius: .85rem;
   padding: 1.15rem 1.3rem;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
 }
 .info dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--slate-blue); font-weight: 600; margin-bottom: .3rem; }
 .info dd { font-size: .95rem; font-weight: 500; color: var(--ink); }
@@ -424,7 +434,7 @@ footer p {
   .hero { min-height: 75vh; }
   nav .brand { font-size: 1.65rem; }
   nav ul { gap: .9rem; }
-  nav a { font-size: .68rem; letter-spacing: .08em; }
+  nav ul a { font-size: .68rem; letter-spacing: .08em; }
   section { padding: 3.5rem 0; }
   footer { padding: 3.5rem 0 2.5rem; }
 }
