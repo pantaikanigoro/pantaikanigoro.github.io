@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
 <meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, dan UMKM di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- NAVIGASI ANTAR-FILE -->
+<!-- HERO FULL-SCREEN (GAYA PANTAI MELASTI) -->
+<header class="hero" id="hero">
+  <img src="assets/hero.jpg" alt="Pesisir Kalurahan Kanigoro" onerror="this.remove()" onload="document.getElementById('hero').classList.add('foto');document.body.classList.add('foto')">
+  <div class="wrap">
+    <h1>Pantai Kanigoro</h1>
+    <small>Pesisir Saptosari &middot; Gunungkidul, Yogyakarta</small>
+    <div class="hero-aksi">
+      <a href="#daftar-pantai" class="tombol garis">Jelajahi Pantai</a>
+    </div>
+  </div>
+</header>
+
+<!-- NAVBAR PUTIH BERSIH DI BAWAH HERO (OTOMATIS STICKY SAAT DI-SCROLL) -->
 <nav id="nav">
   <div class="wrap">
-    <a href="index.html" class="brand">Wisata Pantai Kanigoro</a>
+    <a href="index.html" class="brand">Pantai Kanigoro</a>
     <ul>
       <li><a href="index.html" class="aktif">Beranda</a></li>
       <li><a href="galeri.html">Galeri</a></li>
@@ -26,43 +35,6 @@
 </nav>
 
 <main>
-  <!-- HERO PORTAL WISATA PANTAI KALURAHAN KANIGORO -->
-  <header class="hero" id="hero">
-    <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fd0"/><stop offset=".55" stop-color="#8fd2f3"/><stop offset="1" stop-color="#e3f4fb"/></linearGradient>
-        <linearGradient id="laut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0e3"/><stop offset="1" stop-color="#2b86c0"/></linearGradient>
-        <path id="w" d="M0 0Q120 -30 240 0T480 0T720 0T960 0T1200 0T1440 0T1680 0T1920 0T2160 0T2400 0T2640 0T2880 0V400H0Z"/>
-      </defs>
-      <rect width="1440" height="900" fill="url(#langit)"/>
-      <circle cx="820" cy="290" r="120" fill="#fff6cf" opacity=".35"/>
-      <circle cx="820" cy="290" r="64" fill="#fff3bf"/>
-      <g fill="#fff" opacity=".92">
-        <g class="awan"><ellipse cx="260" cy="200" rx="95" ry="24"/><ellipse cx="310" cy="184" rx="62" ry="26"/><ellipse cx="215" cy="190" rx="52" ry="20"/></g>
-        <g class="awan b"><ellipse cx="1120" cy="250" rx="80" ry="20"/><ellipse cx="1160" cy="236" rx="50" ry="22"/></g>
-        <g class="awan b"><ellipse cx="600" cy="150" rx="70" ry="17"/><ellipse cx="632" cy="138" rx="40" ry="18"/></g>
-      </g>
-      <rect y="430" width="1440" height="470" fill="url(#laut)"/>
-      <g>
-        <path d="M0 430V300Q70 275 130 292Q200 258 255 300Q300 315 330 430Z" fill="#cdbb9b"/>
-        <path d="M520 430V365Q560 345 600 360Q640 350 675 430Z" fill="#c4b192"/>
-      </g>
-      <g transform="translate(0 520)"><g class="o1"><use href="#w" fill="#8fd3f2" opacity=".55"/></g></g>
-      <g transform="translate(0 600)"><g class="o2"><use href="#w" fill="#bfe8f9" opacity=".7"/></g></g>
-      <path d="M0 700Q300 650 620 690T1440 670V900H0Z" fill="#efd9a8"/>
-      <path d="M0 700Q300 650 620 690T1440 670" fill="none" stroke="#fff" stroke-width="9" opacity=".85" stroke-linecap="round"/>
-      <path d="M0 740Q300 698 620 732T1440 712V900H0Z" fill="#e6cf9b"/>
-      <path d="M0 800Q360 765 720 792T1440 775V900H0Z" style="fill:var(--bg)"/>
-    </svg>
-    <!-- Foto sampul utama (opsional): simpan sebagai assets/hero.jpg -->
-    <img src="assets/hero.jpg" alt="Pesisir Kalurahan Kanigoro" onerror="this.remove()" onload="document.getElementById('hero').classList.add('foto');document.body.classList.add('foto')">
-    <div class="wrap">
-      <small>Saptosari &middot; Gunungkidul, Yogyakarta</small>
-      <h1>Wisata Pantai<br>Kalurahan Kanigoro</h1>
-      <p>Jelajahi deretan pantai eksotis, teluk nelayan, tebing karang, dan kuliner warga di pesisir Kanigoro.</p>
-    </div>
-  </header>
-
   <!-- TENTANG PESISIR KANIGORO -->
   <section id="tentang" class="narasi">
     <div class="wrap">
@@ -97,13 +69,7 @@
 
 <script src="sheet.js"></script>
 <script>
-// 1. Navbar solid saat di-scroll
-const nav = document.getElementById('nav');
-const cek = () => nav.classList.toggle('solid', scrollY > 40);
-addEventListener('scroll', cek, { passive: true });
-cek();
-
-// 2. Muat daftar seluruh pantai dari tab "Daftar Pantai"
+// Muat daftar seluruh pantai dari tab "Daftar Pantai"
 async function muatBerandaPantai() {
   const wadah = document.getElementById('wadah-pantai');
   const sub = document.getElementById('sub-pantai');
@@ -126,7 +92,6 @@ async function muatBerandaPantai() {
     sub.textContent = `Menampilkan ${daftar.length} destinasi pantai wisata yang dapat dikunjungi di Kalurahan Kanigoro.`;
 
     wadah.innerHTML = daftar.map(p => {
-      // Gunakan foto dari Google Drive jika ada, atau gradien laut biru jika belum ada foto
       const bagianSampul = p.fotoUtama
         ? `<img class="kartu-pantai-sampul" src="${amanHTML(p.fotoUtama)}" alt="${amanHTML(p.nama)}" loading="lazy" onerror="this.outerHTML='<div class=\\'kartu-pantai-sampul\\'></div>'">`
         : `<div class="kartu-pantai-sampul"></div>`;
@@ -137,7 +102,7 @@ async function muatBerandaPantai() {
           <div class="kartu-pantai-isi">
             <h3>${amanHTML(p.nama)}</h3>
             <p>${amanHTML(p.tagline || 'Destinasi wisata pesisir di Kalurahan Kanigoro, Saptosari.')}</p>
-            <span class="tautan">Lihat detail, foto &amp; info &rarr;</span>
+            <span class="tautan">Lihat detail &rarr;</span>
           </div>
         </a>
       `;

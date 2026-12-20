@@ -1,19 +1,18 @@
-/* ==================== IMPORT FONT PRO ==================== */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* ==================== IMPORT FONT GAYA MELASTI ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* ==================== VARIABEL WARNA COASTAL MODERN ==================== */
+/* ==================== VARIABEL WARNA ==================== */
 :root {
-  --bg: #f4f8fb;          /* Putih kebiruan sejuk — menyatu dengan langit & laut */
-  --bg-soft: #e8f1f8;     /* Variasi biru sangat lembut */
-  --card: #ffffff;        /* Putih bersih untuk kartu agar rapi & ringan */
-  --ink: #1e293b;         /* Slate gelap untuk teks utama (nyaman dibaca) */
-  --muted: #5a6b7c;       /* Abu kebiruan lembut untuk teks pendukung */
-  --line: rgba(81, 127, 164, 0.16); /* Garis tepi halus */
+  --bg: #ffffff;          /* Putih bersih agar foto & kartu paling menonjol */
+  --bg-soft: #f5f8fa;     /* Abu kebiruan sangat lembut untuk variasi */
+  --card: #ffffff;
+  --ink: #1e293b;         /* Teks utama */
+  --muted: #64748b;       /* Teks pendukung */
+  --line: #e2e8f0;        /* Garis tipis bersih */
   --sea: #89CFF0;         /* Aksen sky blue */
-  --slate-blue: #517FA4;  /* Warna utama tombol & tautan */
+  --slate-blue: #517FA4;  /* Warna utama tombol & aksen */
 }
 
-/* Reset dasar agar ukuran elemen konsisten */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -27,67 +26,16 @@ body {
 
 .wrap { width: min(1140px, 90%); margin-inline: auto; }
 
-/* ==================== NAVIGASI BERSIH & RINGAN ==================== */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  padding: 1.15rem 0;
-  transition: background .3s ease, padding .3s ease, box-shadow .3s ease, border-color .3s ease;
-  border-bottom: 1px solid transparent;
-}
-nav.solid {
-  background: rgba(244, 248, 251, 0.90);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: .85rem 0;
-  border-bottom-color: var(--line);
-  box-shadow: 0 4px 20px rgba(81, 127, 164, 0.08);
-}
-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-nav .brand {
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: #fff;
-  text-decoration: none;
-  letter-spacing: -.01em;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  transition: color .25s ease;
-}
-nav.solid .brand { color: var(--slate-blue); text-shadow: none; }
-
-nav ul { display: flex; list-style: none; gap: .35rem; align-items: center; }
-nav a {
-  color: rgba(255, 255, 255, 0.94);
-  text-decoration: none;
-  font-size: .88rem;
-  font-weight: 500;
-  padding: .46rem 1rem;
-  border-radius: 999px;
-  transition: all .2s ease;
-}
-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.22); }
-nav a.aktif {
-  color: var(--slate-blue);
-  background: #ffffff;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-/* Warna link navigasi saat navbar sudah berubah terang (solid) */
-nav.solid a { color: var(--ink); }
-nav.solid a:hover { color: var(--slate-blue); background: rgba(137, 207, 240, 0.22); }
-nav.solid a.aktif { color: #fff; background: var(--slate-blue); box-shadow: none; }
-
-/* ==================== HERO SECTION CERAH & ESTETIK ==================== */
+/* ==================== HERO FULL-SCREEN TENGAH (GAYA MELASTI) ==================== */
 .hero {
   position: relative;
-  min-height: 92vh;
+  min-height: 84vh;
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   overflow: hidden;
-  padding: 7rem 0 5rem;
+  padding: 3rem 0;
 }
 .hero .scene {
   position: absolute;
@@ -96,71 +44,94 @@ nav.solid a.aktif { color: #fff; background: var(--slate-blue); box-shadow: none
   object-fit: cover;
   z-index: 0;
 }
-/* Foto hero asli tetap cerah dan segar */
 .hero > img {
   position: absolute;
   inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 45%;
   z-index: 1;
 }
-/* Gradien tipis lembut — transisi bawah menyatu mulus ke #f4f8fb */
+/* Lapisan gelap merata tipis agar tulisan putih script tetap tajam & foto tetap terang */
 .hero.foto::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
-  background:
-    linear-gradient(90deg, rgba(16, 42, 67, 0.48) 0%, rgba(16, 42, 67, 0.18) 52%, transparent 100%),
-    linear-gradient(180deg, rgba(16, 42, 67, 0.22) 0%, transparent 32%, transparent 72%, rgba(244, 248, 251, 1) 100%);
+  background: rgba(15, 23, 42, 0.36);
 }
 .hero.foto .scene { opacity: 0; }
-.hero .wrap { position: relative; z-index: 3; }
-
-/* Label lokasi kecil (eyebrow pill kaca terang) */
-.hero small {
-  display: inline-flex;
+.hero .wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: .5rem;
-  font-size: .76rem;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  padding: .42rem 1.05rem;
-  border-radius: 999px;
-  margin-bottom: 1.35rem;
 }
-/* Judul utama elegan */
+
+/* Judul script elegan di tengah */
 .hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.55rem, 5.2vw, 4.3rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -.02em;
-  color: #fff;
-  max-width: 15ch;
-  text-shadow: 0 4px 20px rgba(16, 42, 67, 0.28);
-  margin-bottom: 1.1rem;
-}
-.hero p {
-  font-size: clamp(.98rem, 1.3vw, 1.1rem);
+  font-family: 'Allura', cursive;
+  font-size: clamp(3.6rem, 9.5vw, 7.2rem);
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.95);
-  max-width: 46ch;
-  line-height: 1.75;
-  text-shadow: 0 2px 10px rgba(16, 42, 67, 0.3);
+  line-height: 1.05;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  margin-bottom: .35rem;
 }
+/* Subjudul huruf kapital berjarak lebar */
+.hero small {
+  font-size: clamp(.76rem, 1.4vw, .95rem);
+  font-weight: 500;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  margin-top: .4rem;
+}
+.hero p { display: none; } /* Sembunyikan paragraf panjang di hero agar sebersih referensi */
 .hero-aksi {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: .85rem;
   margin-top: 2rem;
+}
+
+/* ==================== NAVBAR PUTIH BERSIH (STICKY) ==================== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+nav .brand {
+  font-family: 'Allura', cursive;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+nav ul { display: flex; list-style: none; gap: 1.6rem; align-items: center; }
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color .2s ease, border-color .2s ease;
+}
+nav a:hover, nav a.aktif {
+  color: var(--slate-blue);
+  border-bottom-color: var(--slate-blue);
 }
 
 /* ==================== ANIMASI SVG CADANGAN ==================== */
@@ -173,19 +144,19 @@ nav.solid a.aktif { color: #fff; background: var(--slate-blue); box-shadow: none
 
 /* ==================== SECTION & TIPOGRAFI UMUM ==================== */
 section { padding: 4.5rem 0; }
-.halaman-dalam { padding-top: 6.2rem; min-height: 82vh; }
+.halaman-dalam { padding-top: 2rem; min-height: 82vh; }
 
 h2 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
   font-weight: 700;
-  letter-spacing: -.02em;
-  color: var(--slate-blue);
+  letter-spacing: -.01em;
+  color: var(--ink);
   margin-bottom: .5rem;
 }
 .sub {
   color: var(--muted);
-  font-size: .96rem;
+  font-size: .95rem;
   max-width: 60ch;
   margin-bottom: 2.2rem;
 }
@@ -194,8 +165,8 @@ h2 {
   gap: 1.1rem;
   max-width: 72ch;
   color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.82;
+  font-size: .98rem;
+  line-height: 1.85;
 }
 
 /* ==================== TOMBOL ==================== */
@@ -208,59 +179,51 @@ h2 {
   background: var(--slate-blue);
   color: #fff;
   font-weight: 500;
-  font-size: .9rem;
+  font-size: .84rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
   text-decoration: none;
-  padding: .75rem 1.6rem;
+  padding: .75rem 1.7rem;
   border-radius: 999px;
   border: 1px solid var(--slate-blue);
-  box-shadow: 0 8px 20px rgba(81, 127, 164, 0.22);
-  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+  transition: transform .2s ease, background .2s ease;
 }
-.tombol:hover {
-  transform: translateY(-2px);
-  background: #426a8b;
-  box-shadow: 0 12px 26px rgba(81, 127, 164, 0.3);
-}
-/* Tombol sekunder di atas foto Hero */
+.tombol:hover { transform: translateY(-2px); background: #416887; }
 .hero .tombol.garis {
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.72);
 }
-.hero .tombol.garis:hover { background: rgba(255, 255, 255, 0.36); }
-/* Tombol sekunder di atas latar terang */
+.hero .tombol.garis:hover { background: rgba(255, 255, 255, 0.3); }
 .tombol.garis {
   background: transparent;
   color: var(--slate-blue);
   border: 1px solid var(--slate-blue);
-  box-shadow: none;
 }
-.tombol.garis:hover { background: rgba(137, 207, 240, 0.18); }
+.tombol.garis:hover { background: var(--bg-soft); }
 
 /* ==================== KARTU DAFTAR PANTAI ==================== */
 .pantai-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
+  gap: 1.6rem;
 }
 .kartu-pantai {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 10px 28px rgba(81, 127, 164, 0.08);
-  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
 .kartu-pantai:hover {
-  transform: translateY(-6px);
-  border-color: var(--sea);
-  box-shadow: 0 20px 38px rgba(81, 127, 164, 0.16);
+  transform: translateY(-5px);
+  border-color: var(--slate-blue);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
 }
 .kartu-pantai-sampul {
   width: 100%;
@@ -269,10 +232,10 @@ h2 {
   background: linear-gradient(135deg, var(--slate-blue) 0%, var(--sea) 100%);
   display: block;
 }
-.kartu-pantai-isi { padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
-.kartu-pantai-isi h3 { font-family: 'Playfair Display', serif; font-size: 1.32rem; font-weight: 700; color: var(--slate-blue); }
-.kartu-pantai-isi p { color: var(--muted); font-size: .9rem; line-height: 1.6; flex: 1; }
-.kartu-pantai-isi .tautan { margin-top: .65rem; font-weight: 600; font-size: .88rem; color: var(--slate-blue); }
+.kartu-pantai-isi { padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.kartu-pantai-isi h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+.kartu-pantai-isi p { color: var(--muted); font-size: .88rem; line-height: 1.6; flex: 1; }
+.kartu-pantai-isi .tautan { margin-top: .6rem; font-weight: 600; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--slate-blue); }
 
 .kembali {
   display: inline-flex;
@@ -281,7 +244,7 @@ h2 {
   margin-bottom: 1.3rem;
   color: var(--slate-blue);
   text-decoration: none;
-  font-size: .88rem;
+  font-size: .86rem;
   font-weight: 500;
 }
 .kembali:hover { text-decoration: underline; }
@@ -293,29 +256,20 @@ h2 {
   overflow-x: auto;
   padding: .5rem 5% 1.4rem;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--slate-blue) transparent;
 }
 .galeri figure {
   flex: 0 0 min(300px, 78vw);
   scroll-snap-align: start;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 1.15rem;
+  border-radius: 1rem;
   overflow: hidden;
-  box-shadow: 0 8px 22px rgba(81, 127, 164, 0.08);
-  transition: transform .25s ease, border-color .25s ease;
+  transition: transform .25s ease;
 }
-.galeri figure:hover { transform: translateY(-4px); border-color: var(--sea); }
-.galeri img {
-  width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  display: block;
-  cursor: zoom-in;
-}
-.galeri figcaption { padding: .85rem 1rem; font-size: .85rem; color: var(--muted); }
-.galeri figcaption strong { color: var(--slate-blue); }
+.galeri figure:hover { transform: translateY(-4px); }
+.galeri img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; cursor: zoom-in; }
+.galeri figcaption { padding: .85rem 1rem; font-size: .84rem; color: var(--muted); }
+.galeri figcaption strong { color: var(--ink); }
 .petunjuk { font-size: .84rem; color: var(--muted); margin-top: .4rem; }
 
 /* ==================== KARTU UMKM & DIREKTORI ==================== */
@@ -327,35 +281,30 @@ h2 {
 .kartu {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: .6rem;
-  box-shadow: 0 8px 24px rgba(81, 127, 164, 0.07);
-  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
-.kartu:hover {
-  transform: translateY(-4px);
-  border-color: var(--sea);
-  box-shadow: 0 16px 32px rgba(81, 127, 164, 0.14);
-}
+.kartu:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.06); }
 .kartu .tag {
   align-self: flex-start;
-  font-size: .72rem;
+  font-size: .7rem;
   font-weight: 600;
-  letter-spacing: .04em;
+  letter-spacing: .06em;
+  text-transform: uppercase;
   color: var(--slate-blue);
-  background: rgba(137, 207, 240, 0.22);
-  border: 1px solid rgba(81, 127, 164, 0.18);
+  background: var(--bg-soft);
   padding: .25rem .72rem;
   border-radius: 999px;
 }
-.kartu h3 { font-size: 1.12rem; font-weight: 600; color: var(--ink); }
-.kartu p { color: var(--muted); font-size: .9rem; line-height: 1.6; flex: 1; }
-.kartu a { color: var(--slate-blue); font-weight: 600; font-size: .86rem; text-decoration: none; }
+.kartu h3 { font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+.kartu p { color: var(--muted); font-size: .88rem; line-height: 1.6; flex: 1; }
+.kartu a { color: var(--slate-blue); font-weight: 600; font-size: .84rem; text-decoration: none; }
 .kartu a:hover { text-decoration: underline; }
-.kartu-foto { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: .85rem; margin-bottom: .35rem; background: var(--bg-soft); }
+.kartu-foto { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: .75rem; margin-bottom: .35rem; background: var(--bg-soft); }
 .catatan { margin-top: 1.5rem; font-size: .86rem; color: var(--muted); }
 
 /* ==================== FILTER BAR ==================== */
@@ -367,13 +316,13 @@ h2 {
   border-radius: 999px;
   padding: .45rem 1.1rem;
   font-family: inherit;
-  font-size: .84rem;
+  font-size: .82rem;
   font-weight: 500;
   cursor: pointer;
   transition: all .2s ease;
 }
-.filter-btn:hover { color: var(--slate-blue); border-color: var(--sea); }
-.filter-btn.aktif { background: var(--slate-blue); color: #fff; border-color: var(--slate-blue); font-weight: 600; }
+.filter-btn:hover { color: var(--ink); border-color: var(--slate-blue); }
+.filter-btn.aktif { background: var(--slate-blue); color: #fff; border-color: var(--slate-blue); }
 
 /* ==================== INFO KUNJUNGAN & PETA ==================== */
 .info {
@@ -383,39 +332,37 @@ h2 {
   margin-top: 1rem;
 }
 .info > div {
-  background: var(--card);
+  background: var(--bg-soft);
   border: 1px solid var(--line);
-  border-radius: 1rem;
+  border-radius: .85rem;
   padding: 1.15rem 1.3rem;
-  box-shadow: 0 6px 18px rgba(81, 127, 164, 0.06);
 }
-.info dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--slate-blue); font-weight: 600; margin-bottom: .35rem; }
+.info dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--slate-blue); font-weight: 600; margin-bottom: .3rem; }
 .info dd { font-size: .95rem; font-weight: 500; color: var(--ink); }
-.peta { width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 1.2rem; margin-top: 2rem; background: var(--card); }
+.peta { width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 1rem; margin-top: 2rem; }
 
 /* ==================== FOOTER & LIGHTBOX ==================== */
 footer {
   border-top: 1px solid var(--line);
   padding: 2.2rem 0;
   text-align: center;
-  font-size: .86rem;
+  font-size: .84rem;
   color: var(--muted);
 }
 
 #lb {
   position: fixed; inset: 0; z-index: 200;
-  background: rgba(16, 42, 67, 0.88);
-  backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.9);
   display: none; place-items: center; padding: 2rem; cursor: zoom-out;
 }
 #lb.buka { display: grid; }
-#lb img { max-width: 92vw; max-height: 88vh; border-radius: .85rem; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+#lb img { max-width: 92vw; max-height: 88vh; border-radius: .75rem; }
 
 /* ==================== RESPONSIF HP ==================== */
 @media (max-width: 640px) {
-  .hero { min-height: 84vh; padding: 6rem 0 4rem; }
-  .hero h1 { font-size: 2.35rem; }
-  nav .brand { font-size: 1.05rem; }
-  nav a { font-size: .8rem; padding: .4rem .72rem; }
+  .hero { min-height: 75vh; }
+  nav .brand { font-size: 1.65rem; }
+  nav ul { gap: .9rem; }
+  nav a { font-size: .68rem; letter-spacing: .08em; }
   section { padding: 3.5rem 0; }
 }
