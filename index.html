@@ -5,30 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
 <meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, dan UMKM di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<!-- Versi ?v=10 untuk tampilan Modern Coastal Editorial -->
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
-<!-- HERO FULL-SCREEN EDITORIAL -->
+<!-- HERO FULL-SCREEN -->
 <header class="hero" id="hero">
   <img src="assets/hero.jpg" alt="Pesisir Kalurahan Kanigoro" onerror="this.remove()" onload="document.getElementById('hero').classList.add('foto');document.body.classList.add('foto')">
   <div class="wrap">
-    <span class="hero-badge">Pesisir Selatan &middot; Gunungkidul</span>
     <h1>Wisata Pantai Kanigoro</h1>
-    <p class="hero-sub">Enam gugusan pantai eksotis dengan tebing karang alami, teluk nelayan, dan pasir putih di Kalurahan Kanigoro.</p>
+    <small>Pesisir Saptosari &middot; Gunungkidul, Yogyakarta</small>
     <div class="hero-aksi">
-      <a href="#daftar-pantai" class="tombol-hero-utama">Jelajahi Destinasi</a>
-      <a href="galeri.html" class="tombol garis">Lihat Galeri</a>
+      <a href="#daftar-pantai" class="tombol garis">Jelajahi Pantai</a>
     </div>
   </div>
-  <a href="#nav" class="hero-scroll" aria-label="Gulir ke bawah">
-    <span>Scroll</span>
-    <span class="scroll-line"></span>
-  </a>
 </header>
 
-<!-- NAVBAR GLASSY NAVY STICKY -->
+<!-- NAVBAR BIRU LAUT SOLID DI BAWAH HERO (STICKY) -->
 <nav id="nav">
   <div class="wrap">
     <a href="index.html" class="brand">Wisata Pantai Kanigoro</a>
@@ -42,8 +35,8 @@
 </nav>
 
 <main>
-  <!-- BAR CUACA, SUNSET & TINGGI OMBAK MINIMALIS -->
-  <div class="wrap" style="padding-top: 2.5rem;">
+  <!-- BAR CUACA, SUNSET & TINGGI OMBAK (TEPAT DI BAWAH NAVBAR) -->
+  <div class="wrap" style="padding-top: 2.2rem;">
     <div class="cuaca-bar" id="cuaca-bar">
       <div class="cuaca-pill" id="cuaca-suhu">Memuat suhu...</div>
       <div class="cuaca-pill" id="cuaca-sunset">Memuat sunset...</div>
@@ -51,23 +44,24 @@
     </div>
   </div>
 
-  <!-- TENTANG PESISIR KANIGORO (EDITORIAL TENANG) -->
-  <section id="tentang" class="narasi">
+  <!-- TENTANG PESISIR KANIGORO (RATA TENGAH SEMPURNA) -->
+  <section id="tentang" class="narasi" style="padding-top: 3rem; padding-bottom: 2.5rem;">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Tentang Kawasan</span>
+      <div class="section-head" style="margin-bottom: 1.4rem;">
+        <span class="eyebrow">Jelajahi Pesisir Selatan</span>
         <h2>Pesisir Kanigoro</h2>
         <div class="divider-halus"></div>
       </div>
-      <div class="teks">
+      <!-- Ditambahkan margin-inline: auto dan text-align:  agar pasti di tengah -->
+      <div class="teks" style="margin-inline: auto; text-align: justify;">
         <p>Kalurahan Kanigoro di Kapanewon Saptosari menyimpan gugusan pantai selatan Gunungkidul dengan karakter yang beragam—mulai dari teluk nelayan yang tenang, pantai pasir putih yang landai, hingga tebing-tebing karang alami yang menghadap langsung ke Samudra Hindia.</p>
         <p>Pilih salah satu dari enam destinasi pantai di bawah ini untuk melihat cerita lengkap, galeri foto, tarif tiket dan parkir, QR petunjuk arah, serta kontak pengelola dan UMKM warga setempat.</p>
       </div>
     </div>
   </section>
 
-  <!-- DAFTAR 6 DESTINASI PANTAI (GRID 3×2 BERSIH ALA MAJALAH) -->
-  <section id="daftar-pantai" style="padding-top: 0;">
+  <!-- DAFTAR 6 DESTINASI PANTAI (SIMETRIS 3×2 DI DESKTOP) -->
+  <section id="daftar-pantai" style="padding-top: 1.5rem;">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">6 Pilihan Wisata</span>
@@ -86,11 +80,11 @@
   </section>
 </main>
 
-<!-- FOOTER ELEGAN -->
+<!-- FOOTER DENGAN FOTO LATAR PANTAI -->
 <footer>
   <div class="wrap">
     <div class="footer-brand">Wisata Pantai Kanigoro</div>
-    <p>Kalurahan Kanigoro, Saptosari, Gunungkidul &middot; KKN Kelompok 7</p>
+    <p>Kalurahan Kanigoro, Saptosari, Gunungkidul &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</p>
   </div>
 </footer>
 
@@ -113,13 +107,13 @@ async function muatCuacaKanigoro() {
     const jamSunset = sunsetRaw ? sunsetRaw.split('T')[1] : '--:--';
     const ombak = dataOmbak.current.wave_height;
 
-    let ketOmbak = 'Tenang';
-    if (ombak >= 2.5) ketOmbak = 'Tinggi, hati-hati';
-    else if (ombak >= 1.5) ketOmbak = 'Sedang, waspada';
+    let ketOmbak = 'Ombak tenang';
+    if (ombak >= 2.5) ketOmbak = 'Ombak tinggi, harap berhati-hati.';
+    else if (ombak >= 1.5) ketOmbak = 'Ombak sedang, tetap waspada.';
 
-    document.getElementById('cuaca-suhu').textContent = `Suhu ${suhu}°C`;
-    document.getElementById('cuaca-sunset').textContent = `Sunset ${jamSunset} WIB`;
-    document.getElementById('cuaca-ombak').textContent = `Ombak ${ombak} m (${ketOmbak})`;
+    document.getElementById('cuaca-suhu').textContent = `Hari ini ${suhu}°C`;
+    document.getElementById('cuaca-sunset').textContent = `Matahari terbenam ${jamSunset} WIB`;
+    document.getElementById('cuaca-ombak').textContent = `Ombak ${ombak} m — ${ketOmbak}`;
   } catch (e) {
     document.getElementById('cuaca-bar').style.display = 'none';
   }
@@ -160,7 +154,7 @@ async function muatBerandaPantai() {
           <div class="kartu-pantai-isi">
             <h3>${amanHTML(p.nama)}</h3>
             <p>${amanHTML(p.tagline || 'Destinasi wisata pesisir di Kalurahan Kanigoro, Saptosari.')}</p>
-            <span class="tautan">Eksplorasi &rarr;</span>
+            <span class="tautan">Lihat detail &rarr;</span>
           </div>
         </a>
       `;
