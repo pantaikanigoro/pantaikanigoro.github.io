@@ -1,16 +1,17 @@
-/* ==================== IMPORT FONT GAYA MELASTI ==================== */
+/* ==================== IMPORT FONT GAYA RESORT EDITORIAL ==================== */
 @import url('https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 /* ==================== VARIABEL WARNA ==================== */
 :root {
-  --bg: #f4f8fb;          /* Biru es sangat lembut — senada dengan langit & laut */
+  --bg: #f4f8fb;          /* Biru es sangat lembut */
   --bg-soft: #e8f1f8;     /* Variasi biru lembut */
-  --card: #e6f2fa;        /* Latar kartu biru pastel lembut — biar kontras & kelihatan jelas */
+  --card: #e6f2fa;        /* Latar kartu biru pastel lembut */
   --ink: #1e293b;         /* Teks utama */
-  --muted: #4b6175;       /* Teks pendukung */
-  --line: #cbdceb;        /* Garis tepi biru halus */
+  --muted: #52657a;       /* Teks pendukung */
+  --line: #d4e2ee;        /* Garis tepi halus */
   --sea: #89CFF0;         /* Aksen sky blue */
-  --slate-blue: #517FA4;  /* Warna utama tombol & aksen */
+  --slate-blue: #2c5778;  /* Biru laut utama */
+  --navy: #14324a;        /* Biru gelap elegan */
 }
 
 /* Reset dasar & cegah layar meluber ke samping di HP */
@@ -28,12 +29,12 @@ body {
 
 .wrap { width: min(1140px, 90%); margin-inline: auto; }
 
-/* ==================== HERO FULL-SCREEN (PAS DI LAPTOP & HP) ==================== */
+/* ==================== HERO FULL-SCREEN BERSIH ==================== */
 .hero {
   position: relative;
   width: 100%;
-  min-height: 85vh;
-  min-height: 100svh;     /* Pas 1 layar penuh di browser HP (Chrome/Safari) */
+  min-height: 86vh;
+  min-height: 100svh;     /* Pas 1 layar penuh di browser HP */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,13 +51,12 @@ body {
   object-position: center center;
   z-index: 1;
 }
-/* Overlay gelap tipis merata agar tulisan putih terbaca jelas */
 .hero.foto::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: rgba(15, 23, 42, 0.28);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.34) 100%);
 }
 .hero .wrap {
   position: relative;
@@ -66,26 +66,23 @@ body {
   align-items: center;
   width: 90%;
 }
-
-/* Judul script elegan di tengah */
 .hero h1 {
   font-family: 'Allura', cursive;
-  font-size: clamp(3.1rem, 11vw, 7.2rem);
+  font-size: clamp(3.2rem, 10vw, 7rem);
   font-weight: 400;
   line-height: 1.08;
   color: #ffffff;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
   margin-bottom: .35rem;
 }
-/* Subjudul huruf kapital berjarak lebar */
 .hero small {
-  font-size: clamp(.68rem, 2.2vw, .92rem);
+  font-size: clamp(.7rem, 1.8vw, .9rem);
   font-weight: 500;
-  letter-spacing: .2em;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.96);
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-  margin-top: .35rem;
+  margin-top: .3rem;
 }
 .hero-aksi {
   display: flex;
@@ -100,10 +97,10 @@ nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: linear-gradient(90deg, #1d3b53 0%, #2c5778 55%, #3b6f93 100%);
+  background: linear-gradient(90deg, #16324a 0%, #244b6a 55%, #316287 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   padding: .9rem 0;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
 }
 nav .wrap {
   display: flex;
@@ -123,14 +120,11 @@ nav .brand {
   border-bottom: none;
   padding: 0;
 }
-nav .brand:hover {
-  color: #d6ecf8;
-  border-bottom: none;
-}
+nav .brand:hover { color: #d6ecf8; border-bottom: none; }
 nav ul {
   display: flex;
   list-style: none;
-  gap: 1.5rem;
+  gap: 1.6rem;
   align-items: center;
   flex-wrap: wrap;
   justify-content: center;
@@ -152,31 +146,85 @@ nav ul a:hover, nav ul a.aktif {
   border-bottom-color: var(--sea);
 }
 
-/* ==================== SECTION & TIPOGRAFI UMUM ==================== */
-section { padding: 4.5rem 0; }
+/* ==================== BAR CUACA, SUNSET & OMBAK ==================== */
+.cuaca-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .8rem;
+  margin-top: 0;
+}
+.cuaca-pill {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .58rem 1.3rem;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--navy);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+/* ==================== SECTION & TIPOGRAFI EDITORIAL ==================== */
+section { padding: 4rem 0; }
 .halaman-dalam { padding-top: 2.5rem; min-height: 82vh; }
+
+/* Label kecil di atas judul section (membuat tampilan lebih rapi & modern) */
+.eyebrow {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--slate-blue);
+  margin-bottom: .5rem;
+}
+.section-head {
+  text-align: center;
+  max-width: 68ch;
+  margin: 0 auto 2.6rem;
+}
+.section-head h2 { margin-bottom: .75rem; }
+.section-head .sub { margin: 0 auto; }
 
 h2 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
   font-weight: 700;
   letter-spacing: -.01em;
-  color: #1d3b53;
+  color: var(--navy);
   margin-bottom: .5rem;
 }
 .sub {
   color: var(--muted);
-  font-size: .95rem;
+  font-size: .96rem;
   max-width: 60ch;
   margin-bottom: 2.2rem;
 }
 .narasi .teks, .teks {
   display: grid;
-  gap: 1.1rem;
-  max-width: 72ch;
+  gap: 1.05rem;
+  max-width: 68ch;
   color: var(--ink);
   font-size: .98rem;
   line-height: 1.85;
+}
+.narasi .teks {
+  margin: 0 auto;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Garis pemisah tipis halus antar section */
+.divider-halus {
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--slate-blue), var(--sea));
+  border-radius: 999px;
+  margin: 1.1rem auto 0;
 }
 
 /* ==================== TOMBOL ==================== */
@@ -198,14 +246,15 @@ h2 {
   border: 1px solid var(--slate-blue);
   transition: transform .2s ease, background .2s ease;
 }
-.tombol:hover { transform: translateY(-2px); background: #3b6f93; }
+.tombol:hover { transform: translateY(-2px); background: #1e425e; }
 .hero .tombol.garis {
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.8);
 }
-.hero .tombol.garis:hover { background: rgba(255, 255, 255, 0.32); }
+.hero .tombol.garis:hover { background: rgba(255, 255, 255, 0.3); }
 .tombol.garis {
   background: transparent;
   color: var(--slate-blue);
@@ -213,18 +262,18 @@ h2 {
 }
 .tombol.garis:hover { background: var(--bg-soft); }
 
-/* ==================== KARTU DAFTAR PANTAI ==================== */
+/* ==================== GRID 3×2 SIMETRIS UNTUK 6 DESTINASI PANTAI ==================== */
 .pantai-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  grid-template-columns: repeat(3, 1fr); /* Sempurna 3 kolom x 2 baris untuk 6 pantai */
   gap: 1.75rem;
 }
 .kartu-pantai {
   --kartu-bg: #e6f2fa;
-  --kartu-aksen: #3b7ea1;
+  --kartu-aksen: #2e7299;
   position: relative;
-  background: var(--kartu-bg);
-  border: 1px solid rgba(81, 127, 164, 0.2);
+  background: #ffffff;
+  border: 1px solid var(--line);
   border-top: 4px solid var(--kartu-aksen);
   border-radius: 1.25rem;
   overflow: hidden;
@@ -232,26 +281,28 @@ h2 {
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, border-color .3s ease;
 }
-.kartu-pantai:nth-child(6n+1) { --kartu-bg: #e6f2fa; --kartu-aksen: #3b7ea1; }
-.kartu-pantai:nth-child(6n+2) { --kartu-bg: #e3f3ee; --kartu-aksen: #2e806b; }
-.kartu-pantai:nth-child(6n+3) { --kartu-bg: #f8efde; --kartu-aksen: #a8793e; }
-.kartu-pantai:nth-child(6n+4) { --kartu-bg: #ebe9f8; --kartu-aksen: #5d5699; }
-.kartu-pantai:nth-child(6n+5) { --kartu-bg: #f8e9e5; --kartu-aksen: #b05c4d; }
-.kartu-pantai:nth-child(6n+6) { --kartu-bg: #e2eff4; --kartu-aksen: #3a647a; }
+
+/* 6 palet warna pastel estetik khusus untuk 6 pantai */
+.kartu-pantai:nth-child(6n+1) { --kartu-bg: #eaf4fb; --kartu-aksen: #2f759c; } /* Sky Blue */
+.kartu-pantai:nth-child(6n+2) { --kartu-bg: #e8f5f0; --kartu-aksen: #2e806b; } /* Coastal Sage */
+.kartu-pantai:nth-child(6n+3) { --kartu-bg: #faf2e4; --kartu-aksen: #b07d3e; } /* Warm Sand */
+.kartu-pantai:nth-child(6n+4) { --kartu-bg: #efedf9; --kartu-aksen: #5f579c; } /* Soft Periwinkle */
+.kartu-pantai:nth-child(6n+5) { --kartu-bg: #faedea; --kartu-aksen: #b85f4f; } /* Soft Terracotta */
+.kartu-pantai:nth-child(6n+6) { --kartu-bg: #e7f1f5; --kartu-aksen: #3a647a; } /* Deep Sea Mist */
 
 .kartu-pantai:hover {
   transform: translateY(-8px);
   border-color: var(--kartu-aksen);
-  box-shadow: 0 22px 42px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 22px 44px rgba(15, 23, 42, 0.12);
 }
 .kartu-pantai-sampul-wrap {
   overflow: hidden;
   width: 100%;
   aspect-ratio: 16/10;
-  background: linear-gradient(135deg, var(--kartu-aksen) 0%, #9ad2ec 100%);
+  background: linear-gradient(135deg, var(--kartu-aksen) 0%, #89CFF0 100%);
 }
 .kartu-pantai-sampul {
   width: 100%;
@@ -263,26 +314,27 @@ h2 {
 .kartu-pantai:hover .kartu-pantai-sampul { transform: scale(1.07); }
 
 .kartu-pantai-isi {
-  padding: 1.45rem 1.55rem 1.6rem;
+  padding: 1.4rem 1.5rem 1.55rem;
+  background: var(--kartu-bg);
   display: flex;
   flex-direction: column;
-  gap: .5rem;
+  gap: .45rem;
   flex: 1;
 }
 .kartu-pantai-isi h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--navy);
 }
 .kartu-pantai-isi p {
   color: var(--muted);
-  font-size: .9rem;
+  font-size: .88rem;
   line-height: 1.6;
   flex: 1;
 }
 .kartu-pantai-isi .tautan {
-  margin-top: .7rem;
+  margin-top: .75rem;
   font-weight: 600;
   font-size: .78rem;
   letter-spacing: .08em;
@@ -307,6 +359,75 @@ h2 {
 }
 .kembali:hover { text-decoration: underline; }
 
+/* ==================== TIKET QR GOOGLE MAPS ==================== */
+.tiket-maps {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 1.15rem;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.8rem;
+  overflow: hidden;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+}
+.tiket-maps::before,
+.tiket-maps::after {
+  content: '';
+  position: absolute;
+  left: 165px;
+  width: 22px;
+  height: 22px;
+  background: var(--bg);
+  border-radius: 50%;
+}
+.tiket-maps::before { top: -11px; }
+.tiket-maps::after { bottom: -11px; }
+
+.tiket-qr-box {
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: .85rem;
+  padding: .65rem;
+  text-align: center;
+  width: 122px;
+  flex-shrink: 0;
+}
+.tiket-qr-box img { width: 100%; height: auto; display: block; border-radius: .35rem; }
+.tiket-qr-box span {
+  display: block;
+  font-size: .68rem;
+  line-height: 1.25;
+  margin-top: .35rem;
+  color: #475569;
+  font-weight: 500;
+}
+.tiket-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  flex: 1;
+  justify-content: center;
+}
+.tombol-coral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f06a5c;
+  color: #ffffff;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: .68rem 1.45rem;
+  border-radius: 999px;
+  transition: transform .2s ease, background .2s ease;
+}
+.tombol-coral:hover { background: #dc584b; transform: translateY(-2px); }
+
 /* ==================== GALERI FOTO ==================== */
 .galeri {
   display: flex;
@@ -318,7 +439,7 @@ h2 {
 .galeri figure {
   flex: 0 0 min(290px, 78vw);
   scroll-snap-align: start;
-  background: var(--card);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 1rem;
   overflow: hidden;
@@ -346,13 +467,13 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: .65rem;
-  box-shadow: 0 10px 24px rgba(81, 127, 164, 0.12);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .kartu:hover {
   transform: translateY(-5px);
   border-color: var(--slate-blue);
-  box-shadow: 0 18px 34px rgba(81, 127, 164, 0.18);
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.12);
 }
 .kartu .tag {
   align-self: flex-start;
@@ -365,7 +486,7 @@ h2 {
   padding: .28rem .8rem;
   border-radius: 999px;
 }
-.kartu h3 { font-size: 1.12rem; font-weight: 700; color: var(--ink); }
+.kartu h3 { font-size: 1.12rem; font-weight: 700; color: var(--navy); }
 .kartu p { color: var(--muted); font-size: .9rem; line-height: 1.65; flex: 1; }
 .kartu a { color: var(--slate-blue); font-weight: 600; font-size: .84rem; text-decoration: none; }
 .kartu a:hover { text-decoration: underline; }
@@ -411,12 +532,12 @@ h2 {
 /* ==================== FOOTER DENGAN FOTO LATAR ==================== */
 footer {
   position: relative;
-  margin-top: 3rem;
+  margin-top: 4rem;
   padding: 4.5rem 0 3.2rem;
   text-align: center;
   color: #ffffff;
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.72)),
+    linear-gradient(rgba(15, 23, 42, 0.64), rgba(15, 23, 42, 0.76)),
     url('assets/hero.jpg');
   background-size: cover;
   background-position: center 75%;
@@ -425,7 +546,7 @@ footer {
 footer .wrap { position: relative; z-index: 2; }
 footer .footer-brand {
   font-family: 'Allura', cursive;
-  font-size: 2.6rem;
+  font-size: 2.7rem;
   line-height: 1.1;
   color: #ffffff;
   margin-bottom: .35rem;
@@ -445,173 +566,20 @@ footer p {
 #lb.buka { display: grid; }
 #lb img { max-width: 92vw; max-height: 88vh; border-radius: .75rem; }
 
-/* ==================== RESPONSIF HP (ANTI KEPOTONG) ==================== */
+/* ==================== RESPONSIF TABLET & HP ==================== */
+@media (max-width: 960px) {
+  .pantai-grid { grid-template-columns: repeat(2, 1fr); } /* 2 kolom x 3 baris di tablet */
+}
 @media (max-width: 720px) {
   .hero { min-height: 100svh; }
   nav { padding: .75rem 0; }
-  nav .wrap {
-    flex-direction: column;
-    gap: .55rem;
-  }
+  nav .wrap { flex-direction: column; gap: .55rem; }
   nav .brand { font-size: 1.75rem; }
   nav ul { gap: 1.1rem; }
   nav ul a { font-size: .72rem; letter-spacing: .08em; }
   section { padding: 3.2rem 0; }
-  footer { padding: 3.2rem 0 2.4rem; }
-}
-
-/* ==================== BAR CUACA, SUNSET & OMBAK ==================== */
-.cuaca-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .75rem;
-  margin-top: 1.8rem;
-}
-.cuaca-pill {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: .6rem 1.25rem;
-  font-size: .86rem;
-  font-weight: 500;
-  color: #1d3b53;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-}
-
-/* ==================== TAG CIRI KHAS & TIKET QR MAPS ==================== */
-.tag-ciri-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-  margin: .35rem 0 .6rem;
-}
-.tag-ciri {
-  font-size: .72rem;
-  font-weight: 500;
-  color: #2c5778;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(44, 87, 120, 0.28);
-  padding: .2rem .68rem;
-  border-radius: 999px;
-}
-
-.tiket-maps {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  background: #14324a;
-  color: #ffffff;
-  border-radius: 1.15rem;
-  padding: 1.25rem 1.5rem;
-  margin-top: 1.5rem;
-  overflow: hidden;
-  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
-}
-/* Lekukan tiket di tengah atas & bawah */
-.tiket-maps::before,
-.tiket-maps::after {
-  content: '';
-  position: absolute;
-  left: 165px;
-  width: 22px;
-  height: 22px;
-  background: var(--bg);
-  border-radius: 50%;
-}
-.tiket-maps::before { top: -11px; }
-.tiket-maps::after { bottom: -11px; }
-
-.tiket-qr-box {
-  background: #ffffff;
-  color: #1e293b;
-  border-radius: .85rem;
-  padding: .65rem;
-  text-align: center;
-  width: 122px;
-  flex-shrink: 0;
-}
-.tiket-qr-box img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: .35rem;
-}
-.tiket-qr-box span {
-  display: block;
-  font-size: .68rem;
-  line-height: 1.25;
-  margin-top: .35rem;
-  color: #475569;
-  font-weight: 500;
-}
-.tiket-aksi {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .7rem;
-  flex: 1;
-  justify-content: center;
-}
-.tombol-coral {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #f06a5c;
-  color: #ffffff;
-  font-size: .82rem;
-  font-weight: 600;
-  text-decoration: none;
-  padding: .68rem 1.4rem;
-  border-radius: 999px;
-  transition: transform .2s ease, background .2s ease;
-}
-.tombol-coral:hover {
-  background: #dc584b;
-  transform: translateY(-2px);
-}
-
-/* ==================== KARTU UMKM WARNA-WARNI (GAYA MANDA) ==================== */
-.kartu-umkm-pro {
-  border-radius: 1.2rem;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: .55rem;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-  transition: transform .25s ease, box-shadow .25s ease;
-  border: 1px solid rgba(81, 127, 164, 0.14);
-}
-.kartu-umkm-pro:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.12);
-}
-/* Variasi 4 warna selang-seling: Putih, Pasir Hangat, Biru Laut Gelap, Biru Es */
-.kartu-umkm-pro:nth-child(4n+1) { background: #ffffff; color: #1e293b; }
-.kartu-umkm-pro:nth-child(4n+2) { background: #fae1b3; color: #1e293b; }
-.kartu-umkm-pro:nth-child(4n+3) { background: #14324a; color: #ffffff; }
-.kartu-umkm-pro:nth-child(4n+4) { background: #e6f2fa; color: #1e293b; }
-
-.kartu-umkm-pro .tag-coral {
-  align-self: flex-start;
-  background: #f06a5c;
-  color: #ffffff;
-  font-size: .7rem;
-  font-weight: 600;
-  padding: .24rem .78rem;
-  border-radius: 999px;
-  letter-spacing: .04em;
-}
-.kartu-umkm-pro h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
-.kartu-umkm-pro small { font-size: .8rem; opacity: .78; font-weight: 500; }
-.kartu-umkm-pro p { font-size: .88rem; line-height: 1.6; opacity: .88; flex: 1; }
-
-@media (max-width: 640px) {
+  .pantai-grid { grid-template-columns: 1fr; } /* 1 kolom rapi di HP */
   .tiket-maps::before, .tiket-maps::after { display: none; }
   .tiket-maps { justify-content: center; text-align: center; }
+  footer { padding: 3.5rem 0 2.5rem; }
 }
