@@ -30,12 +30,11 @@ body {
 
 .wrap { width: min(1140px, 90%); margin-inline: auto; }
 
-/* ==================== HERO FULL-SCREEN BERSIH ==================== */
+/* ==================== HERO PROPORSIONAL ==================== */
 .hero {
   position: relative;
   width: 100%;
-  min-height: 86vh;
-  min-height: 100svh;     /* Pas 1 layar penuh di browser HP */
+  min-height: 62vh;       /* Tidak full 1 layar penuh lagi, navbar ikut kelihatan */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,7 +68,7 @@ body {
 }
 .hero h1 {
   font-family: 'Allura', cursive;
-  font-size: clamp(3.2rem, 10vw, 7rem);
+  font-size: clamp(2.8rem, 7vw, 5rem); /* Ukuran judul lebih pas dan tidak kebesaran */
   font-weight: 400;
   line-height: 1.08;
   color: #ffffff;
@@ -90,7 +89,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: .85rem;
-  margin-top: 2rem;
+  margin-top: 1.6rem;
 }
 
 /* ==================== NAVBAR BIRU LAUT ELEGAN (STICKY) ==================== */
@@ -601,11 +600,11 @@ h2 {
 .info dd { font-size: .95rem; font-weight: 500; color: var(--ink); }
 .peta { width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 1rem; margin-top: 2rem; }
 
-/* ==================== FOOTER DENGAN FOTO LATAR ==================== */
+/* ==================== FOOTER RAMPING ==================== */
 footer {
   position: relative;
-  margin-top: 4rem;
-  padding: 4.5rem 0 3.2rem;
+  margin-top: 3.5rem;
+  padding: 2.6rem 0 2rem; /* Lebih ringkas, tidak makan banyak ruang */
   text-align: center;
   color: #ffffff;
   background-image:
@@ -618,10 +617,10 @@ footer {
 footer .wrap { position: relative; z-index: 2; }
 footer .footer-brand {
   font-family: 'Allura', cursive;
-  font-size: 2.7rem;
+  font-size: 2rem;        /* Proporsional dengan teks di bawahnya */
   line-height: 1.1;
   color: #ffffff;
-  margin-bottom: .35rem;
+  margin-bottom: .3rem;
 }
 footer p {
   font-size: .85rem;
@@ -643,23 +642,20 @@ footer p {
   .pantai-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 720px) {
-  .hero { min-height: 100svh; }
+  .hero { min-height: 58svh; }
   nav { padding: .75rem 0; }
   nav .wrap { flex-direction: column; gap: .55rem; }
   nav .brand { font-size: 1.75rem; }
   nav ul { gap: 1.1rem; }
   nav ul a { font-size: .72rem; letter-spacing: .08em; }
-  
-  /* Penyesuaian khusus bar cuaca di layar HP agar proporsional & tidak kebesaran */
   .cuaca-bar { gap: .5rem; }
   .cuaca-pill {
     padding: .46rem .95rem;
     font-size: .78rem;
   }
-
   section { padding: 3.2rem 0; }
   .pantai-grid { grid-template-columns: 1fr; }
   .tiket-maps::before, .tiket-maps::after { display: none; }
   .tiket-maps { justify-content: center; text-align: center; }
-  footer { padding: 3.5rem 0 2.5rem; }
+  footer { padding: 2.2rem 0 1.8rem; }
 }
