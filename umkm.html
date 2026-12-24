@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UMKM Pesisir — Wisata Pantai Kalurahan Kanigoro</title>
 <meta name="description" content="Daftar warung, jajanan, dan layanan warga di seluruh pantai Kalurahan Kanigoro.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
-<nav id="nav" class="solid">
+<nav id="nav">
   <div class="wrap">
     <a href="index.html" class="brand">Wisata Pantai Kanigoro</a>
     <ul>
@@ -27,13 +24,17 @@
 <main class="halaman-dalam">
   <section id="umkm">
     <div class="wrap">
-      <h2>UMKM pesisir Kanigoro</h2>
-      <p class="sub">Warung, jajanan, dan layanan warga di kawasan pantai Kalurahan Kanigoro. Hubungi langsung lewat WhatsApp.</p>
+      <div class="section-head">
+        <span class="eyebrow">Dari Warga Kanigoro</span>
+        <h2>UMKM Pesisir Kanigoro</h2>
+        <div class="divider-halus"></div>
+        <p class="sub" style="margin-top: 1rem;">Warung, jajanan, oleh-oleh, dan layanan warga di kawasan pantai. Hubungi langsung lewat WhatsApp.</p>
+      </div>
 
       <!-- Filter berdasarkan lokasi pantai -->
       <div class="filter-bar" id="filter-pantai" style="display:none"></div>
 
-      <!-- Wadah kartu UMKM -->
+      <!-- Wadah kartu UMKM warna-warni -->
       <div class="umkm" id="daftar-umkm">
         <article class="kartu">
           <span class="tag">Memuat...</span>
@@ -48,22 +49,28 @@
 </main>
 
 <footer>
-  <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
+  <div class="wrap">
+    <div class="footer-brand">Wisata Pantai Kanigoro</div>
+    <p>Kalurahan Kanigoro, Saptosari, Gunungkidul &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</p>
+  </div>
 </footer>
 
 <script src="sheet.js"></script>
 <script>
 let semuaUmkm = [];
 
+// Memberikan ikon sesuai kategori UMKM
 function ikonKategori(kategori) {
   const kat = (kategori || '').toLowerCase();
-  if (kat.includes('makan')) return '🍽️';
+  if (kat.includes('makan') || kat.includes('kuliner')) return '🍽️';
   if (kat.includes('minum')) return '🥥';
   if (kat.includes('oleh')) return '🛍️';
+  if (kat.includes('inap') || kat.includes('homestay')) return '🏡';
   if (kat.includes('jasa') || kat.includes('sewa')) return '⛱️';
   return '🏪';
 }
 
+// Render kartu UMKM warna-warni sesuai filter pantai
 function tampilkanKartu(pantaiDipilih = 'Semua') {
   const wadah = document.getElementById('daftar-umkm');
   const hasil = pantaiDipilih === 'Semua'
@@ -91,9 +98,9 @@ function tampilkanKartu(pantaiDipilih = 'Semua') {
     const labelLokasi = item.pantai ? ` &middot; ${amanHTML(item.pantai)}` : '';
 
     return `
-      <article class="kartu">
+      <article class="kartu-umkm-pro">
         ${bagianFoto}
-        <span class="tag">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}${labelLokasi}</span>
+        <span class="tag-coral">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}${labelLokasi}</span>
         <h3>${amanHTML(item.nama)}</h3>
         <p>${amanHTML(item.menu).replace(/\n/g, '<br>')}</p>
         ${linkWA ? `<a href="${linkWA}" target="_blank" rel="noopener">Hubungi via WhatsApp &rarr;</a>` : ''}
@@ -102,6 +109,7 @@ function tampilkanKartu(pantaiDipilih = 'Semua') {
   }).join('');
 }
 
+// Mengambil daftar UMKM dari tab "Publik" di Google Sheets
 async function muatUMKM() {
   const wadah = document.getElementById('daftar-umkm');
   const catatan = document.getElementById('catatan-umkm');

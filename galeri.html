@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galeri Foto — Wisata Pantai Kalurahan Kanigoro</title>
 <meta name="description" content="Kumpulan foto suasana deretan pantai di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
-<nav id="nav" class="solid">
+<nav id="nav">
   <div class="wrap">
     <a href="index.html" class="brand">Wisata Pantai Kanigoro</a>
     <ul>
@@ -25,21 +22,31 @@
 </nav>
 
 <main class="halaman-dalam">
-  <section id="foto" style="padding-inline:0">
+  <section id="foto">
     <div class="wrap">
-      <h2>Galeri pesisir Kanigoro</h2>
-      <p class="sub">Kumpulan potret suasana dari berbagai pantai di Kalurahan Kanigoro.</p>
+      <div class="section-head">
+        <span class="eyebrow">Dokumentasi Visual</span>
+        <h2>Galeri Pesisir Kanigoro</h2>
+        <div class="divider-halus"></div>
+        <p class="sub" style="margin-top: 1rem;">Kumpulan potret suasana dari berbagai pantai di Kalurahan Kanigoro.</p>
+      </div>
+
+      <!-- Tombol filter per pantai -->
       <div class="filter-bar" id="filter-galeri" style="display:none"></div>
+
+      <!-- Wadah grid foto galeri -->
+      <div class="galeri-grid" id="wadah-galeri"></div>
+
+      <p class="petunjuk" id="petunjuk-galeri">Memuat galeri foto...</p>
     </div>
-
-    <div class="galeri" id="wadah-galeri"></div>
-
-    <div class="wrap"><p class="petunjuk" id="petunjuk-galeri">Memuat galeri foto...</p></div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
+  <div class="wrap">
+    <div class="footer-brand">Wisata Pantai Kanigoro</div>
+    <p>Kalurahan Kanigoro, Saptosari, Gunungkidul &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</p>
+  </div>
 </footer>
 
 <div id="lb" role="dialog" aria-label="Foto diperbesar"><img alt=""></div>
@@ -53,6 +60,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('
 
 let semuaFoto = [];
 
+// Menampilkan foto berdasarkan filter pantai yang dipilih
 function tampilkanFoto(pantaiDipilih = 'Semua') {
   const wadah = document.getElementById('wadah-galeri');
   const petunjuk = document.getElementById('petunjuk-galeri');
@@ -66,7 +74,7 @@ function tampilkanFoto(pantaiDipilih = 'Semua') {
     return;
   }
 
-  petunjuk.textContent = 'Geser ke samping, ketuk foto untuk memperbesar.';
+  petunjuk.textContent = 'Ketuk foto mana saja untuk melihat ukuran penuh.';
   wadah.innerHTML = hasil.map(item => `
     <figure>
       <img src="${amanHTML(item.url)}" alt="${amanHTML(item.ket)}" loading="lazy" onerror="this.parentElement.remove()">
@@ -83,6 +91,7 @@ function tampilkanFoto(pantaiDipilih = 'Semua') {
   });
 }
 
+// Mengambil seluruh foto dari tab "Galeri" di Google Sheets
 async function muatGaleri() {
   const petunjuk = document.getElementById('petunjuk-galeri');
   try {

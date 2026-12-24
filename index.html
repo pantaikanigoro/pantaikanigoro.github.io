@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
 <meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, dan UMKM di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<!-- Pemanggilan stylesheet utama dengan versi ?v=6 agar tidak nyangkut cache -->
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
-<!-- HERO FULL-SCREEN (GAYA PANTAI MELASTI) -->
+<!-- HERO FULL-SCREEN -->
 <header class="hero" id="hero">
   <img src="assets/hero.jpg" alt="Pesisir Kalurahan Kanigoro" onerror="this.remove()" onload="document.getElementById('hero').classList.add('foto');document.body.classList.add('foto')">
   <div class="wrap">
@@ -37,30 +36,37 @@
 
 <main>
   <!-- BAR CUACA, SUNSET & TINGGI OMBAK (TEPAT DI BAWAH NAVBAR) -->
-  <div class="wrap" style="padding-top: 2rem;">
-    <div class="cuaca-bar" id="cuaca-bar" style="margin-top: 0;">
+  <div class="wrap" style="padding-top: 2.2rem;">
+    <div class="cuaca-bar" id="cuaca-bar">
       <div class="cuaca-pill" id="cuaca-suhu">Memuat suhu...</div>
       <div class="cuaca-pill" id="cuaca-sunset">Memuat sunset...</div>
       <div class="cuaca-pill" id="cuaca-ombak">Memuat tinggi ombak...</div>
     </div>
   </div>
 
-  <!-- TENTANG PESISIR KANIGORO -->
-  <section id="tentang" class="narasi" style="padding-top: 2.5rem;">
+  <!-- TENTANG PESISIR KANIGORO (RATA TENGAH EDITORIAL) -->
+  <section id="tentang" class="narasi" style="padding-top: 3rem; padding-bottom: 2.5rem;">
     <div class="wrap">
-      <h2>Pesisir Kanigoro</h2>
+      <div class="section-head" style="margin-bottom: 1.4rem;">
+        <span class="eyebrow">Jelajahi Pesisir Selatan</span>
+        <h2>Pesisir Kanigoro</h2>
+        <div class="divider-halus"></div>
+      </div>
       <div class="teks">
         <p>Kalurahan Kanigoro di Kapanewon Saptosari menyimpan gugusan pantai selatan Gunungkidul dengan karakter yang beragam—mulai dari teluk nelayan yang tenang, pantai pasir putih yang landai, hingga tebing-tebing karang alami yang menghadap langsung ke Samudra Hindia.</p>
-        <p>Pilih salah satu pantai di bawah ini untuk melihat cerita lengkap, galeri foto, tarif tiket dan parkir, petunjuk arah, serta kontak pengelola dan UMKM warga setempat.</p>
+        <p>Pilih salah satu dari enam destinasi pantai di bawah ini untuk melihat cerita lengkap, galeri foto, tarif tiket dan parkir, QR petunjuk arah, serta kontak pengelola dan UMKM warga setempat.</p>
       </div>
     </div>
   </section>
 
-  <!-- DAFTAR PANTAI DI KALURAHAN KANIGORO (otomatis terisi dari tab "Daftar Pantai") -->
-  <section id="daftar-pantai" style="padding-top:0">
+  <!-- DAFTAR 6 DESTINASI PANTAI (SIMETRIS 3×2 DI DESKTOP) -->
+  <section id="daftar-pantai" style="padding-top: 1.5rem;">
     <div class="wrap">
-      <h2>Destinasi pantai</h2>
-      <p class="sub" id="sub-pantai">Memuat daftar pantai wisata di Kalurahan Kanigoro...</p>
+      <div class="section-head">
+        <span class="eyebrow">6 Pilihan Wisata</span>
+        <h2>Destinasi Pantai</h2>
+        <p class="sub" id="sub-pantai">Memuat daftar pantai wisata di Kalurahan Kanigoro...</p>
+      </div>
 
       <div class="pantai-grid" id="wadah-pantai">
         <article class="kartu">
@@ -83,7 +89,7 @@
 
 <script src="sheet.js"></script>
 <script>
-// Fungsi mengambil data cuaca, waktu matahari terbenam, dan tinggi ombak pesisir Kanigoro dari Open-Meteo API
+// Ambil data cuaca, sunset, dan tinggi ombak pesisir Kanigoro secara real-time
 async function muatCuacaKanigoro() {
   const lat = -8.125;
   const lon = 110.505;
@@ -96,7 +102,7 @@ async function muatCuacaKanigoro() {
     const dataOmbak = await resOmbak.json();
 
     const suhu = Math.round(dataCuaca.current.temperature_2m);
-    const sunsetRaw = dataCuaca.daily.sunset[0]; // format: 2026-12-24T17:55
+    const sunsetRaw = dataCuaca.daily.sunset[0];
     const jamSunset = sunsetRaw ? sunsetRaw.split('T')[1] : '--:--';
     const ombak = dataOmbak.current.wave_height;
 
@@ -108,12 +114,11 @@ async function muatCuacaKanigoro() {
     document.getElementById('cuaca-sunset').textContent = `Matahari terbenam ${jamSunset} WIB`;
     document.getElementById('cuaca-ombak').textContent = `Ombak ${ombak} m — ${ketOmbak}`;
   } catch (e) {
-    // Sembunyikan bar cuaca jika gagal mengambil data dari API
     document.getElementById('cuaca-bar').style.display = 'none';
   }
 }
 
-// Fungsi memuat daftar seluruh pantai dari tab "Daftar Pantai" di Google Sheets
+// Muat daftar 6 destinasi pantai dari tab "Daftar Pantai" di Google Sheets
 async function muatBerandaPantai() {
   const wadah = document.getElementById('wadah-pantai');
   const sub = document.getElementById('sub-pantai');
@@ -166,7 +171,6 @@ async function muatBerandaPantai() {
   }
 }
 
-// Jalankan pemuatan data cuaca dan daftar pantai saat halaman dibuka
 muatCuacaKanigoro();
 muatBerandaPantai();
 </script>

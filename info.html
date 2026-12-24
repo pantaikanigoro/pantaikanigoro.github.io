@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Info Kunjungan &amp; Kontak — Wisata Pantai Kalurahan Kanigoro</title>
 <meta name="description" content="Panduan kunjungan, kontak pengelola tiap pantai, dan peta kawasan pesisir Kalurahan Kanigoro.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
-<nav id="nav" class="solid">
+<nav id="nav">
   <div class="wrap">
     <a href="index.html" class="brand">Wisata Pantai Kanigoro</a>
     <ul>
@@ -27,8 +24,12 @@
 <main class="halaman-dalam">
   <section id="info">
     <div class="wrap">
-      <h2>Info kawasan &amp; kontak</h2>
-      <p class="sub">Panduan umum menuju pesisir Kalurahan Kanigoro serta kontak pengelola masing-masing pantai.</p>
+      <div class="section-head">
+        <span class="eyebrow">Panduan Wisatawan</span>
+        <h2>Info Kawasan &amp; Kontak</h2>
+        <div class="divider-halus"></div>
+        <p class="sub" style="margin-top: 1rem;">Panduan umum menuju pesisir Kalurahan Kanigoro serta kontak pengelola masing-masing pantai.</p>
+      </div>
 
       <!-- Info umum wilayah -->
       <dl class="info">
@@ -38,15 +39,18 @@
         <div><dt>Imbauan wisata</dt><dd>Patuhi rambu keselamatan ombak laut selatan &amp; jaga kebersihan pantai</dd></div>
       </dl>
 
-      <div class="aksi">
+      <div class="aksi" style="justify-content: center;">
         <a class="tombol" href="https://www.google.com/maps/search/Kalurahan+Kanigoro+Saptosari+Gunungkidul" target="_blank" rel="noopener">Peta Kalurahan Kanigoro</a>
         <a class="tombol garis" href="index.html">Lihat semua pantai</a>
       </div>
 
-      <!-- Direktori kontak & tarif tiap pantai (otomatis dari tab "Daftar Pantai") -->
-      <div style="margin-top:3.5rem">
-        <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:.4rem">Kontak pengelola &amp; tarif per pantai</h3>
-        <p class="sub" id="sub-direktori">Memuat daftar pengelola pantai...</p>
+      <!-- Direktori kontak & tarif tiap pantai -->
+      <div style="margin-top: 4rem;">
+        <div class="section-head" style="margin-bottom: 2rem;">
+          <span class="eyebrow">Direktori Resmi</span>
+          <h2 style="font-size: clamp(1.5rem, 2.5vw, 2rem);">Kontak Pengelola &amp; Tarif per Pantai</h2>
+          <p class="sub" id="sub-direktori">Memuat daftar pengelola pantai...</p>
+        </div>
         <div class="umkm" id="wadah-direktori"></div>
       </div>
     </div>
@@ -54,11 +58,15 @@
 </main>
 
 <footer>
-  <div class="wrap">Kalurahan Kanigoro &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</div>
+  <div class="wrap">
+    <div class="footer-brand">Wisata Pantai Kanigoro</div>
+    <p>Kalurahan Kanigoro, Saptosari, Gunungkidul &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</p>
+  </div>
 </footer>
 
 <script src="sheet.js"></script>
 <script>
+// Mengambil direktori kontak dan tarif seluruh pantai dari Google Sheets
 async function muatDirektoriPantai() {
   const wadah = document.getElementById('wadah-direktori');
   const sub = document.getElementById('sub-direktori');
