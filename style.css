@@ -147,26 +147,32 @@ nav ul a:hover, nav ul a.aktif {
   border-bottom-color: var(--sea);
 }
 
-/* ==================== BAR CUACA, SUNSET & OMBAK ==================== */
+/* ==================== BAR CUACA, SUNSET & OMBAK (RESPONSIF PAS DI WEB & HP) ==================== */
 .cuaca-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: .8rem;
+  align-items: center;
+  gap: .7rem;
   margin-top: 0;
+  width: 100%;
 }
 .cuaca-pill {
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: .58rem 1.3rem;
-  font-size: .85rem;
+  padding: .55rem 1.25rem;
+  font-size: clamp(.78rem, 1.8vw, .88rem); /* Ukuran font otomatis menyesuaikan layar */
   font-weight: 500;
+  line-height: 1.35;
   color: var(--navy);
+  text-align: center;
+  max-width: 100%;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
+  justify-content: center;
+  gap: .4rem;
 }
 
 /* ==================== SECTION & TIPOGRAFI EDITORIAL ==================== */
@@ -215,7 +221,7 @@ h2 {
 }
 .narasi .teks {
   margin: 0 auto;
-  text-align: center;
+  text-align: justify;
   color: var(--muted);
 }
 
@@ -643,6 +649,14 @@ footer p {
   nav .brand { font-size: 1.75rem; }
   nav ul { gap: 1.1rem; }
   nav ul a { font-size: .72rem; letter-spacing: .08em; }
+  
+  /* Penyesuaian khusus bar cuaca di layar HP agar proporsional & tidak kebesaran */
+  .cuaca-bar { gap: .5rem; }
+  .cuaca-pill {
+    padding: .46rem .95rem;
+    font-size: .78rem;
+  }
+
   section { padding: 3.2rem 0; }
   .pantai-grid { grid-template-columns: 1fr; }
   .tiket-maps::before, .tiket-maps::after { display: none; }
