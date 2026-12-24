@@ -149,3 +149,38 @@ function amanHTML(teks) {
   div.textContent = teks || '';
   return div.innerHTML;
 }
+
+// Ambil data homestay dari tab "Homestay" di Google Sheets
+async function ambilDaftarHomestay() {
+  const namaTab = 'Homestay';
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(namaTab)}`;
+  const res = await fetch(url);
+  const text = await res.text();
+  const json = JSON.parse(text.substring(47).slice(0, -2));
+  const rows = json.table.rows || [];
+
+  // Urutan kolom sesuai GForm + kolom A (Tampilkan):
+  // A: Tampilkan (TRUE/centang), B: Nama Homestay, C: Pantai Terdekat,
+  // D: Jarak ke Pantai, E: Tipe & Kapasitas, F: Harga per Malam,
+  // G: Fasilitas, H: Check-in/out, I: No. WA, J: Maps, K: Foto, L: Catatan
+  return rows
+    .map(r => {
+      const c = r.c || [];
+      const val = i => (c[i] && c[i].v !== null && c[i].v !== undefined) ? String(c[i].v).trim() : '';
+      return {
+        tampil: val(0).toUpperCase() === 'TRUE' || val(0) === '1' || val(0).toLowerCase() === 'ya',
+        nama: val(1),
+        pantai: val(2),
+        jarak: val(3),
+        tipe: val(4),
+        harga: val(5),
+        fasilitas: val(6),
+        jam: val(7),
+        wa: val(8),
+        maps: val(9),
+        foto: val(10),
+        catatan: val(11)
+      };
+    })
+    .filter(item => item.tampil && item.nama);
+}

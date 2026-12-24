@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homestay &amp; Penginapan — Wisata Pantai Kalurahan Kanigoro</title>
+<meta name="description" content="Daftar homestay dan penginapan nyaman di sekitar pantai Kalurahan Kanigoro, Saptosari, Gunungkidul.">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+
+<!-- NAVBAR BIRU LAUT STICKY (DITAMBAH MENU HOMESTAY) -->
+<nav id="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">Wisata Pantai Kanigoro</a>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="galeri.html">Galeri</a></li>
+      <li><a href="umkm.html">UMKM</a></li>
+      <li><a href="homestay.html" class="aktif">Homestay</a></li>
+      <li><a href="info.html">Info</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="halaman-dalam">
+  <section style="padding-top: 2.5rem;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Akomodasi Wisata</span>
+        <h2>Homestay &amp; Penginapan</h2>
+        <p class="sub" id="sub-homestay">Memuat daftar homestay di sekitar pantai Kalurahan Kanigoro...</p>
+        <div class="divider-halus"></div>
+      </div>
+
+      <!-- Tombol Filter Berdasarkan Pantai Terdekat -->
+      <div class="filter-bar" id="filter-homestay">
+        <button class="filter-btn aktif" data-pantai="semua">Semua Pantai</button>
+      </div>
+
+      <!-- Wadah Kartu Homestay -->
+      <div class="umkm" id="wadah-homestay">
+        <article class="kartu">
+          <span class="tag">Memuat...</span>
+          <h3>Mengambil data homestay</h3>
+          <p>Mohon tunggu sebentar.</p>
+        </article>
+      </div>
+
+      <p class="catatan">Ingin mendaftarkan homestay atau penginapan Anda? Hubungi pengelola wisata atau tim KKN Kalurahan Kanigoro.</p>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">Wisata Pantai Kanigoro</div>
+    <p>Kalurahan Kanigoro, Saptosari, Gunungkidul &middot; Dibuat oleh Nayla dan Manda, KKN Kelompok 7</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX UNTUK PERBESAR FOTO HOMESTAY -->
+<div id="lb" onclick="this.classList.remove('buka')">
+  <img id="lb-img" src="" alt="Perbesar foto">
+</div>
+
+<script src="sheet.js"></script>
+<script>
+// Simpan semua data homestay agar mudah difilter tanpa fetch ulang
+let semuaHomestay = [];
+
+// Fungsi bantu untuk mengubah nomor WA (08...) menjadi format link wa.me (628...)
+function buatLinkWA(nomor, namaHomestay) {
+  if (!nomor) return '';
+  let bersih = String(nomor).replace(/[^0-9]/g, '');
+  if (bersih.startsWith('0')) bersih = '62' + bersih.slice(1);
+  else if (!bersih.startsWith('62')) bersih = '62' + bersih;
+  const pesan = encodeURIComponent(`Halo, saya ingin menanyakan ketersediaan kamar di ${namaHomestay}.`);
+  return `https://wa.me/${bersih}?text=${pesan}`;
+}
+
+// Fungsi bantu ubah teks/URL menjadi link foto Google Drive yang bisa tampil langsung
+function rapikanFoto(url) {
+  if (!url) return '';
+  const teks = String(url).trim().split(',')[0].trim(); // Ambil foto pertama jika ada lebih dari 1 link
+  const match = teks.match(/\/d\/([a-zA-Z0-9_-]+)/) || teks.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (match && match[1]) {
+    return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+  }
+  return teks;
+}
+
+// Render daftar kartu homestay sesuai filter pantai yang dipilih
+function tampilkanHomestay(filterPantai) {
+  const wadah = document.getElementById('wadah-homestay');
+  const data = filterPantai === 'semua'
+    ? semuaHomestay
+    : semuaHomestay.filter(h => (h.pantai || '').toLowerCase() === filterPantai.toLowerCase());
+
+  if (data.length === 0) {
+    wadah.innerHTML = `
+      <article class="kartu">
+        <span class="tag">Info</span>
+        <h3>Belum ada data homestay</h3>
+        <p>Daftar penginapan untuk pilihan pantai ini sedang dalam proses pendataan.</p>
+      </article>
+    `;
+    return;
+  }
+
+  wadah.innerHTML = data.map(h => {
+    const fotoUrl = rapikanFoto(h.foto);
+    const fotoEl = fotoUrl
+      ? `<img class="kartu-foto" src="${amanHTML(fotoUrl)}" alt="${amanHTML(h.nama)}" loading="lazy" style="cursor:zoom-in;" onclick="bukaLightbox('${amanHTML(fotoUrl)}')" onerror="this.remove()">`
+      : '';
+
+    const linkWA = buatLinkWA(h.wa, h.nama);
+    const tombolWA = linkWA
+      ? `<a href="${linkWA}" target="_blank" rel="noopener">💬 Hubungi WhatsApp</a>`
+      : '';
+    const tombolMaps = h.maps
+      ? `<a href="${amanHTML(h.maps)}" target="_blank" rel="noopener" style="margin-left: .9rem;">📍 Lokasi Maps</a>`
+      : '';
+
+    return `
+      <article class="kartu">
+        ${fotoEl}
+        <span class="tag">🏡 ${amanHTML(h.pantai || 'Kanigoro')}</span>
+        <h3>${amanHTML(h.nama)}</h3>
+        <p>
+          ${h.harga ? `<strong>Harga:</strong> ${amanHTML(h.harga)}<br>` : ''}
+          ${h.jarak ? `<strong>Jarak ke Pantai:</strong> ${amanHTML(h.jarak)}<br>` : ''}
+          ${h.tipe ? `<strong>Kamar:</strong> ${amanHTML(h.tipe)}<br>` : ''}
+          ${h.fasilitas ? `<strong>Fasilitas:</strong> ${amanHTML(h.fasilitas)}<br>` : ''}
+          ${h.jam ? `<strong>Check-in/out:</strong> ${amanHTML(h.jam)}<br>` : ''}
+          ${h.catatan ? `<em>${amanHTML(h.catatan)}</em>` : ''}
+        </p>
+        <div style="margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .4rem;">
+          ${tombolWA}
+          ${tombolMaps}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// Buka foto lebih besar saat diklik
+function bukaLightbox(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb').classList.add('buka');
+}
+
+// Buat tombol filter otomatis berdasarkan pantai yang tersedia di data
+function buatTombolFilter(daftar) {
+  const bar = document.getElementById('filter-homestay');
+  const daftarPantai = [...new Set(daftar.map(h => h.pantai).filter(Boolean))];
+
+  daftarPantai.forEach(pantai => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.dataset.pantai = pantai;
+    btn.textContent = pantai;
+    bar.appendChild(btn);
+  });
+
+  bar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('aktif'));
+    btn.classList.add('aktif');
+    tampilkanHomestay(btn.dataset.pantai);
+  });
+}
+
+// Ambil data dari tab "Homestay" di Google Sheets (menggunakan fungsi dari sheet.js)
+async function muatHalamanHomestay() {
+  const sub = document.getElementById('sub-homestay');
+  const wadah = document.getElementById('wadah-homestay');
+
+  try {
+    semuaHomestay = await ambilDaftarHomestay();
+
+    if (semuaHomestay.length === 0) {
+      sub.textContent = 'Daftar homestay dan penginapan di Kalurahan Kanigoro sedang diperbarui.';
+      wadah.innerHTML = `
+        <article class="kartu">
+          <span class="tag">Segera Hadir</span>
+          <h3>Pendataan Homestay Berlangsung</h3>
+          <p>Informasi lengkap penginapan, harga per malam, dan fasilitas akan segera tampil di halaman ini setelah survei selesai.</p>
+        </article>
+      `;
+      return;
+    }
+
+    sub.textContent = `Menampilkan ${semuaHomestay.length} pilihan homestay dan penginapan di sekitar pantai Kalurahan Kanigoro.`;
+    buatTombolFilter(semuaHomestay);
+    tampilkanHomestay('semua');
+  } catch (err) {
+    console.warn('Gagal memuat data homestay:', err);
+    sub.textContent = 'Informasi homestay belum dapat dimuat saat ini.';
+    wadah.innerHTML = `
+      <article class="kartu">
+        <span class="tag">Info</span>
+        <h3>Gagal memuat data</h3>
+        <p>Pastikan tab "Homestay" sudah tersedia di Google Sheets dan koneksi internet aktif.</p>
+      </article>
+    `;
+  }
+}
+
+muatHalamanHomestay();
+</script>
+</body>
+</html>
