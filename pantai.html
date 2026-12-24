@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -51,7 +51,7 @@
     <div class="wrap"><p class="petunjuk">Geser ke samping, ketuk foto untuk memperbesar.</p></div>
   </section>
 
-  <!-- INFO KUNJUNGAN & KONTAK PENGELOLA PANTAI INI -->
+  <!-- INFO KUNJUNGAN, TIKET QR MAPS & KONTAK PENGELOLA PANTAI INI -->
   <section id="bagian-info" style="padding-top:2rem; display:none">
     <div class="wrap">
       <h2>Info kunjungan &amp; pengelola</h2>
@@ -63,16 +63,8 @@
         <a class="tombol garis" id="btn-ig" href="#" target="_blank" rel="noopener" style="display:none">Instagram</a>
       </div>
 
-      <div class="tiket-maps">
-  <div class="tiket-qr-box">
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Pantai+Ngrenehan+Gunungkidul" alt="QR Code Google Maps">
-    <span>Pindai untuk Google Maps</span>
-  </div>
-  <div class="tiket-aksi">
-    <a href="https://maps.google.com/?q=Pantai+Ngrenehan+Gunungkidul" target="_blank" rel="noopener" class="tombol-coral">Buka di Google Maps</a>
-    <a href="https://www.google.com/maps/dir/?api=1&destination=Pantai+Ngrenehan+Gunungkidul" target="_blank" rel="noopener" class="tombol-coral">Rute ke sini</a>
-  </div>
-</div>
+      <!-- WADAH TIKET QR GOOGLE MAPS OTOMATIS -->
+      <div id="wadah-tiket-maps"></div>
 
       <div id="wadah-peta"></div>
     </div>
@@ -99,9 +91,11 @@
 <script>
 const lb = document.getElementById('lb');
 const lbImg = lb.querySelector('img');
+// Tutup lightbox saat diklik atau tombol Escape ditekan
 lb.addEventListener('click', () => lb.classList.remove('buka'));
 addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('buka'); });
 
+// Muat seluruh detail pantai berdasarkan parameter URL ?id=...
 async function muatDetailPantai() {
   const params = new URLSearchParams(window.location.search);
   const idDicari = (params.get('id') || '').trim().toLowerCase();
@@ -137,7 +131,7 @@ async function muatDetailPantai() {
       document.getElementById('wadah-narasi').innerHTML = paragraf.map(t => `<p>${amanHTML(t)}</p>`).join('');
     }
 
-    // 2. Info Kunjungan, Tombol WA/IG Pengelola Pantai, & Peta
+    // 2. Info Kunjungan, Tombol WA/IG Pengelola Pantai, Tiket QR Maps, & Peta
     document.getElementById('bagian-info').style.display = 'block';
     const itemInfo = [
       { label: 'Lokasi', nilai: `${pantai.nama}, Kalurahan Kanigoro, Saptosari` },
@@ -151,8 +145,32 @@ async function muatDetailPantai() {
       <div><dt>${amanHTML(i.label)}</dt><dd>${amanHTML(i.nilai)}</dd></div>
     `).join('');
 
+    // Tentukan link Google Maps dan link rute otomatis sesuai pantai yang dibuka
+    const linkMaps = (pantai.mapsLink && pantai.mapsLink.trim() !== '')
+      ? pantai.mapsLink.trim()
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pantai.nama + ' Gunungkidul')}`;
+    const linkRute = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(pantai.nama + ' Gunungkidul')}`;
+
     const btnMaps = document.getElementById('btn-maps');
-    btnMaps.href = pantai.mapsLink || `https://www.google.com/maps/search/${encodeURIComponent(pantai.nama + ' Gunungkidul')}`;
+    btnMaps.href = linkMaps;
+
+    // Render Tiket QR Code Google Maps secara dinamis
+    const wadahTiket = document.getElementById('wadah-tiket-maps');
+    if (wadahTiket) {
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(linkMaps)}`;
+      wadahTiket.innerHTML = `
+        <div class="tiket-maps">
+          <div class="tiket-qr-box">
+            <img src="${qrUrl}" alt="QR Code Google Maps ${amanHTML(pantai.nama)}" loading="lazy">
+            <span>Pindai untuk Google Maps</span>
+          </div>
+          <div class="tiket-aksi">
+            <a href="${amanHTML(linkMaps)}" target="_blank" rel="noopener" class="tombol-coral">Buka di Google Maps</a>
+            <a href="${amanHTML(linkRute)}" target="_blank" rel="noopener" class="tombol-coral">Rute ke sini</a>
+          </div>
+        </div>
+      `;
+    }
 
     const waBersih = rapikanNomorWA(pantai.waPengelola);
     if (waBersih) {
