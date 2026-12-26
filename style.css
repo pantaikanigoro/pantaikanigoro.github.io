@@ -793,61 +793,38 @@ footer p { font-size: .84rem; letter-spacing: .04em; color: rgba(255, 255, 255, 
   }
 }
 
-/* ==================== PERBAIKAN POSISI LAUT & ANIMASI KETIK 2 HURUF ==================== */
-
-/* 1. Turunkan posisi gambar hero agar air laut lebih terlihat jelas (bukan hanya bukit) */
-.hero-slide img {
-  object-position: center 88% !important;
-  filter: saturate(1.18) contrast(1.06) brightness(1.03);
-}
-
-/* Overlay sedikit lebih ringan di bagian bawah agar warna biru-tosca laut tetap segar */
-.hero-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(16, 40, 62, 0.28) 0%,
-    rgba(16, 40, 62, 0.22) 55%,
-    rgba(16, 40, 62, 0.42) 100%
-  ) !important;
-}
-
-/* 2. Judul dengan efek mengetik halus (2 huruf sekaligus) */
+/* ==================== ANIMASI SAPUAN HALUS (SOFT REVEAL) UNTUK FONT ALLURA ==================== */
 .hero h1.hero-judul {
   display: inline-block;
-  min-height: 1.15em;
-  white-space: nowrap;
   position: relative;
-  /* Matikan animasi float sebelumnya agar ketikan terlihat rapi dan fokus */
-  animation: none !important;
-  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.36), 0 0 28px rgba(137, 207, 240, 0.4);
+  white-space: nowrap;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.34), 0 0 28px rgba(137, 207, 240, 0.38);
+  /* Animasi sapuan lembut dari kiri ke kanan tanpa patah-patah */
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  animation: sapuanHalus 2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards !important;
 }
 
-/* Kursor tipis estetik di ujung teks saat sedang mengetik */
+@keyframes sapuanHalus {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+    transform: translateY(6px);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Matikan kursor berkedip */
+.hero h1.hero-judul::after,
 .hero h1.hero-judul.mengetik::after {
-  content: '';
-  display: inline-block;
-  width: 2.5px;
-  height: 0.78em;
-  background: rgba(255, 255, 255, 0.9);
-  margin-left: 4px;
-  vertical-align: middle;
-  border-radius: 2px;
-  animation: kedipKursor 0.7s infinite;
+  display: none !important;
 }
 
-@keyframes kedipKursor {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Penyesuaian rapi khusus layar HP agar laut tetap terlihat & teks tidak terpotong */
 @media (max-width: 720px) {
-  .hero {
-    min-height: 58svh;
-  }
-  .hero-slide img {
-    object-position: center 82% !important;
-  }
   .hero h1.hero-judul {
     font-size: clamp(2.15rem, 10vw, 2.9rem) !important;
     white-space: normal;
