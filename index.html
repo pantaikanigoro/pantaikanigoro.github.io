@@ -9,7 +9,7 @@
 </head>
 <body>
 
-<!-- ==================== HERO SLIDESHOW OTOMATIS (BERSIH & ESTETIK) ==================== -->
+<!-- ==================== HERO SLIDESHOW OTOMATIS + ANIMASI TEKS ==================== -->
 <header class="hero foto" id="hero">
   <!-- Wadah slide foto pantai (otomatis berganti & zoom in/out halus) -->
   <div class="hero-slides" id="hero-slides"></div>
@@ -20,11 +20,21 @@
   <!-- Konten teks utama hero -->
   <div class="wrap hero-content">
     <span class="hero-badge">Gunungkidul &middot; Yogyakarta</span>
-    <h1>Wisata Pantai Kanigoro</h1>
-    <small>Pesisir Saptosari &middot; 6 Destinasi Pantai Eksotis</small>
+    <h1 class="hero-judul">Wisata Pantai Kanigoro</h1>
+
+    <!-- Subjudul dengan animasi teks pantai berganti otomatis -->
+    <div class="hero-rotator">
+      <span class="hero-static">Pesisir Saptosari &middot;</span>
+      <span class="hero-dynamic" id="hero-teks-jalan">6 Destinasi Pantai Eksotis</span>
+    </div>
+
     <div class="hero-aksi">
-      <a href="#daftar-pantai" class="tombol tombol-hero-utama">Jelajahi Pantai</a>
-      <a href="galeri.html" class="tombol garis">Lihat Galeri</a>
+      <a href="#daftar-pantai" class="tombol tombol-hero-utama">
+        <span>Jelajahi Pantai</span>
+      </a>
+      <a href="galeri.html" class="tombol tombol-hero-garis">
+        <span>Lihat Galeri</span>
+      </a>
     </div>
   </div>
 
@@ -32,7 +42,7 @@
   <button class="hero-nav prev" id="hero-prev" aria-label="Foto sebelumnya">&#10094;</button>
   <button class="hero-nav next" id="hero-next" aria-label="Foto berikutnya">&#10095;</button>
 
-  <!-- Indikator titik (dots) di tengah bawah hero (tanpa tombol zoom manual) -->
+  <!-- Indikator titik (dots) simetris di tengah bawah -->
   <div class="hero-dots" id="hero-dots"></div>
 </header>
 
@@ -126,7 +136,7 @@
 <script>
 // ==================== 1. SLIDESHOW HERO OTOMATIS (KEN BURNS ZOOM IN/OUT) ====================
 const daftarFotoHero = [
-  'assets/hero.jpg',
+  'assets/hero.jpg?v=2',
   'assets/hero2.jpg',
   'assets/hero3.jpg',
   'assets/hero4.jpg'
@@ -317,6 +327,29 @@ async function muatBerandaPantai() {
 }
 
 inisialisasiHeroSlideshow();
+// Animasi teks berganti otomatis pada subjudul hero
+const daftarTeksHero = [
+  '6 Destinasi Pantai Eksotis',
+  'Pantai Midodaren',
+  'Pantai Ngrawah',
+  'Pantai Torohudan',
+  'Pantai Ngrenehan',
+  'Pantai Ngobaran',
+  'Pantai Nguyahan'
+];
+let idxTeksHero = 0;
+const elTeksJalan = document.getElementById('hero-teks-jalan');
+
+if (elTeksJalan) {
+  setInterval(() => {
+    elTeksJalan.classList.add('ganti');
+    setTimeout(() => {
+      idxTeksHero = (idxTeksHero + 1) % daftarTeksHero.length;
+      elTeksJalan.textContent = daftarTeksHero[idxTeksHero];
+      elTeksJalan.classList.remove('ganti');
+    }, 380);
+  }, 2800);
+}
 muatCuacaKanigoro();
 muatBerandaPantai();
 </script>
