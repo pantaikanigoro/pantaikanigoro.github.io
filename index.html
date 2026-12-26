@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
 <meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, UMKM, dan homestay di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -352,6 +352,36 @@ if (elTeksJalan) {
 }
 muatCuacaKanigoro();
 muatBerandaPantai();
+
+// ==================== ANIMASI MENGETIK SMOOTH 2 HURUF SEKALI ====================
+function jalankanKetikJudulHero() {
+  const elJudul = document.querySelector('.hero-judul');
+  if (!elJudul) return;
+
+  const teksAsli = 'Wisata Pantai Kanigoro';
+  let posisi = 0;
+
+  elJudul.textContent = '';
+  elJudul.classList.add('mengetik');
+
+  const intervalKetik = setInterval(() => {
+    // Ambil 2 huruf sekaligus agar transisi ketikan lebih smooth & tidak lama
+    posisi += 2;
+    elJudul.textContent = teksAsli.slice(0, posisi);
+
+    if (posisi >= teksAsli.length) {
+      elJudul.textContent = teksAsli;
+      clearInterval(intervalKetik);
+      // Hilangkan kursor berkedip 1.2 detik setelah selesai mengetik
+      setTimeout(() => {
+        elJudul.classList.remove('mengetik');
+      }, 1200);
+    }
+  }, 110); // Kecepatan ketik per 2 huruf (110ms = halus dan pas)
+}
+
+// Jalankan saat halaman selesai dimuat
+jalankanKetikJudulHero();
 </script>
 </body>
 </html>
