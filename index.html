@@ -134,58 +134,64 @@
 
 <script src="sheet.js"></script>
 <script>
-// ==================== 1. SLIDESHOW HERO OTOMATIS (KEN BURNS ZOOM IN/OUT) ====================
+
+// ==================== 1. SLIDESHOW HERO: 1 FOTO, 2 SUDUT PANDANG (BUKIT & LAUT) ====================
 const daftarFotoHero = [
-  'assets/hero.jpg?v=2',
-  'assets/hero2.jpg',
-  'assets/hero3.jpg',
-  'assets/hero4.jpg'
+  {
+    src: 'assets/hero.jpg?v=2',
+    posisi: 'center 22%', // Slide 1: fokus ke bagian bukit & langit
+    anim: 'in',           // Efek zoom in halus
+    alt: 'Bukit Pesisir Kalurahan Kanigoro'
+  },
+  {
+    src: 'assets/hero.jpg?v=2',
+    posisi: 'center 92%', // Slide 2: diturunkan ke bawah agar lautnya terlihat jelas
+    anim: 'out',          // Efek zoom out halus
+    alt: 'Air Laut Jernih Pesisir Kanigoro'
+  }
 ];
 
 let heroIndex = 0;
 let heroTimer = null;
 
-// Muat foto hero ke DOM dan otomatis lewati jika file belum ada di folder assets/
+// Membuat 2 slide dari 1 foto yang sama dengan posisi crop berbeda
 function inisialisasiHeroSlideshow() {
   const slidesWrap = document.getElementById('hero-slides');
   const dotsWrap = document.getElementById('hero-dots');
-  const validSlides = [];
+  if (!slidesWrap || !dotsWrap) return;
 
-  daftarFotoHero.forEach((src) => {
-    const img = new Image();
-    img.src = src;
-    img.onload = () => {
-      const idx = validSlides.length;
-      const slide = document.createElement('div');
-      slide.className = 'hero-slide' + (idx === 0 ? ' aktif' : '');
-      // Efek zoom in dan zoom out bergantian tiap slide
-      slide.dataset.anim = idx % 2 === 0 ? 'in' : 'out';
-      slide.innerHTML = `<img src="${src}" alt="Pesisir Kalurahan Kanigoro ${idx + 1}">`;
-      slidesWrap.appendChild(slide);
+  slidesWrap.innerHTML = '';
+  dotsWrap.innerHTML = '';
 
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'hero-dot' + (idx === 0 ? ' aktif' : '');
-      dot.setAttribute('aria-label', `Tampilkan foto ${idx + 1}`);
-      dot.addEventListener('click', () => {
-        tampilkanSlide(idx);
-        resetTimerHero();
-      });
-      dotsWrap.appendChild(dot);
+  daftarFotoHero.forEach((item, idx) => {
+    const slide = document.createElement('div');
+    slide.className = 'hero-slide' + (idx === 0 ? ' aktif' : '');
+    slide.dataset.anim = item.anim;
+    // Set posisi gambar langsung per slide agar Slide 1 = bukit, Slide 2 = laut
+    slide.innerHTML = `<img src="${item.src}" alt="${item.alt}" style="object-position: ${item.posisi} !important;">`;
+    slidesWrap.appendChild(slide);
 
-      validSlides.push(slide);
-      if (validSlides.length > 1) {
-        document.getElementById('hero-prev').style.display = 'flex';
-        document.getElementById('hero-next').style.display = 'flex';
-        dotsWrap.style.display = 'flex';
-      }
-    };
+    // Buat titik indikator (dots) di bawah hero
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'hero-dot' + (idx === 0 ? ' aktif' : '');
+    dot.setAttribute('aria-label', `Tampilkan tampilan ${idx + 1}`);
+    dot.addEventListener('click', () => {
+      tampilkanSlide(idx);
+      resetTimerHero();
+    });
+    dotsWrap.appendChild(dot);
   });
+
+  // Tampilkan tombol panah dan dots karena ada 2 tampilan
+  document.getElementById('hero-prev').style.display = 'flex';
+  document.getElementById('hero-next').style.display = 'flex';
+  dotsWrap.style.display = 'flex';
 
   resetTimerHero();
 }
 
-// Ganti slide aktif dengan transisi halus
+// Berpindah slide dengan transisi opacity yang soft
 function tampilkanSlide(index) {
   const slides = document.querySelectorAll('.hero-slide');
   const dots = document.querySelectorAll('.hero-dot');
@@ -196,15 +202,16 @@ function tampilkanSlide(index) {
   dots.forEach((d, i) => d.classList.toggle('aktif', i === heroIndex));
 }
 
-// Otomatis berganti setiap 5.5 detik
+// Otomatis berganti setiap 6 detik
 function resetTimerHero() {
   if (heroTimer) clearInterval(heroTimer);
   heroTimer = setInterval(() => {
     const slides = document.querySelectorAll('.hero-slide');
     if (slides.length > 1) tampilkanSlide(heroIndex + 1);
-  }, 5500);
+  }, 6000);
 }
 
+// Navigasi manual panah kiri & kanan
 document.getElementById('hero-prev').addEventListener('click', () => {
   tampilkanSlide(heroIndex - 1);
   resetTimerHero();

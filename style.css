@@ -831,3 +831,13 @@ footer p { font-size: .84rem; letter-spacing: .04em; color: rgba(255, 255, 255, 
     line-height: 1.15;
   }
 }
+
+/* ==================== TRANSISI SOFT 1 FOTO 2 SUDUT PANDANG ==================== */
+.hero-slide {
+  transition: opacity 1.6s ease-in-out, visibility 1.6s ease-in-out !important;
+}
+
+/* Matikan !important global pada object-position agar posisi per-slide dari HTML/JS bekerja */
+.hero-slide img {
+  object-position: center 50%;
+}
