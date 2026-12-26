@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
 <meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, UMKM, dan homestay di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
-<!-- ==================== HERO SLIDESHOW OTOMATIS + EFEK ZOOM ==================== -->
+<!-- ==================== HERO SLIDESHOW OTOMATIS (BERSIH & ESTETIK) ==================== -->
 <header class="hero foto" id="hero">
-  <!-- Wadah slide gambar (diisi otomatis dari array JS di bawah) -->
+  <!-- Wadah slide foto pantai (otomatis berganti & zoom in/out halus) -->
   <div class="hero-slides" id="hero-slides"></div>
 
-  <!-- Overlay gradasi elegan agar teks putih selalu terbaca jelas -->
+  <!-- Overlay gradasi elegan agar teks putih selalu kontras & jelas -->
   <div class="hero-overlay"></div>
 
   <!-- Konten teks utama hero -->
@@ -28,19 +28,12 @@
     </div>
   </div>
 
-  <!-- Tombol navigasi panah kiri & kanan -->
+  <!-- Tombol navigasi panah kiri & kanan (muncul otomatis jika foto > 1) -->
   <button class="hero-nav prev" id="hero-prev" aria-label="Foto sebelumnya">&#10094;</button>
   <button class="hero-nav next" id="hero-next" aria-label="Foto berikutnya">&#10095;</button>
 
-  <!-- Indikator titik (dots) + tombol Zoom In / Out hero -->
-  <div class="hero-controls">
-    <div class="hero-dots" id="hero-dots"></div>
-    <div class="hero-zoom-tools" title="Kontrol Zoom Foto Hero">
-      <button type="button" id="hero-zoom-out" aria-label="Zoom out">&minus;</button>
-      <button type="button" id="hero-zoom-reset" aria-label="Reset zoom">&#8635;</button>
-      <button type="button" id="hero-zoom-in" aria-label="Zoom in">+</button>
-    </div>
-  </div>
+  <!-- Indikator titik (dots) di tengah bawah hero (tanpa tombol zoom manual) -->
+  <div class="hero-dots" id="hero-dots"></div>
 </header>
 
 <!-- ==================== NAVBAR BIRU LAUT STICKY ==================== -->
@@ -59,7 +52,7 @@
 
 <main>
   <!-- ==================== BAR CUACA, SUNSET & TINGGI OMBAK ==================== -->
-  <div class="wrap" style="padding-top: 2rem;">
+  <div class="wrap cuaca-wrap">
     <div class="cuaca-bar" id="cuaca-bar">
       <div class="cuaca-pill">
         <span class="pulse-dot"></span>
@@ -77,14 +70,14 @@
   </div>
 
   <!-- ==================== TENTANG PESISIR KANIGORO ==================== -->
-  <section id="tentang" class="narasi" style="padding-top: 3rem; padding-bottom: 2.2rem;">
+  <section id="tentang" class="narasi">
     <div class="wrap">
-      <div class="section-head" style="margin-bottom: 1.4rem;">
+      <div class="section-head">
         <span class="eyebrow">Jelajahi Pesisir Selatan</span>
         <h2>Pesisir Kanigoro</h2>
         <div class="divider-halus"></div>
       </div>
-      <div class="teks" style="margin-inline: auto; text-align: justify;">
+      <div class="teks">
         <p>Kalurahan Kanigoro di Kapanewon Saptosari menyimpan gugusan pantai selatan Gunungkidul dengan karakter yang beragam—mulai dari teluk nelayan yang tenang, pantai pasir putih yang landai, hingga tebing-tebing karang alami yang menghadap langsung ke Samudra Hindia.</p>
         <p>Pilih salah satu dari enam destinasi pantai di bawah ini untuk melihat cerita lengkap, galeri foto, tarif tiket dan parkir, QR petunjuk arah, serta kontak pengelola dan UMKM warga setempat.</p>
       </div>
@@ -92,7 +85,7 @@
   </section>
 
   <!-- ==================== DAFTAR 6 DESTINASI PANTAI ==================== -->
-  <section id="daftar-pantai" style="padding-top: 1.2rem;">
+  <section id="daftar-pantai">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">6 Pilihan Wisata</span>
@@ -112,14 +105,9 @@
   </section>
 </main>
 
-<!-- ==================== LIGHTBOX INTERAKTIF DENGAN ZOOM IN / OUT ==================== -->
+<!-- ==================== LIGHTBOX FOTO (KLIK GAMBAR UNTUK PERBESAR) ==================== -->
 <div id="lb" aria-hidden="true">
-  <div class="lb-toolbar">
-    <button type="button" id="lb-zoom-out" title="Zoom Out">&minus;</button>
-    <button type="button" id="lb-zoom-reset" title="Reset Zoom">100%</button>
-    <button type="button" id="lb-zoom-in" title="Zoom In">+</button>
-    <button type="button" id="lb-close" title="Tutup">&times;</button>
-  </div>
+  <button type="button" class="lb-close" id="lb-close" title="Tutup">&times;</button>
   <div class="lb-stage" id="lb-stage">
     <img id="lb-img" src="" alt="Perbesar foto pantai">
   </div>
@@ -136,8 +124,7 @@
 
 <script src="sheet.js"></script>
 <script>
-// ==================== 1. SLIDESHOW HERO OTOMATIS + KONTROL ZOOM ====================
-// Tambahkan atau ganti daftar foto hero di folder assets/ di bawah ini:
+// ==================== 1. SLIDESHOW HERO OTOMATIS (KEN BURNS ZOOM IN/OUT) ====================
 const daftarFotoHero = [
   'assets/hero.jpg',
   'assets/hero2.jpg',
@@ -147,35 +134,31 @@ const daftarFotoHero = [
 
 let heroIndex = 0;
 let heroTimer = null;
-let heroZoom = 1;
-const HERO_ZOOM_STEP = 0.15;
-const HERO_ZOOM_MIN = 1;
-const HERO_ZOOM_MAX = 1.65;
 
-// Muat slide hero ke dalam DOM dan otomatis lewati jika file gambar tidak ditemukan
+// Muat foto hero ke DOM dan otomatis lewati jika file belum ada di folder assets/
 function inisialisasiHeroSlideshow() {
   const slidesWrap = document.getElementById('hero-slides');
   const dotsWrap = document.getElementById('hero-dots');
   const validSlides = [];
 
-  daftarFotoHero.forEach((src, i) => {
+  daftarFotoHero.forEach((src) => {
     const img = new Image();
     img.src = src;
     img.onload = () => {
+      const idx = validSlides.length;
       const slide = document.createElement('div');
-      slide.className = 'hero-slide' + (validSlides.length === 0 ? ' aktif' : '');
-      // Berikan variasi arah efek Ken Burns (zoom in / zoom out bergantian)
-      slide.dataset.anim = validSlides.length % 2 === 0 ? 'in' : 'out';
-      slide.innerHTML = `<img src="${src}" alt="Pesisir Kalurahan Kanigoro ${validSlides.length + 1}">`;
+      slide.className = 'hero-slide' + (idx === 0 ? ' aktif' : '');
+      // Efek zoom in dan zoom out bergantian tiap slide
+      slide.dataset.anim = idx % 2 === 0 ? 'in' : 'out';
+      slide.innerHTML = `<img src="${src}" alt="Pesisir Kalurahan Kanigoro ${idx + 1}">`;
       slidesWrap.appendChild(slide);
 
       const dot = document.createElement('button');
       dot.type = 'button';
-      dot.className = 'hero-dot' + (validSlides.length === 0 ? ' aktif' : '');
-      dot.setAttribute('aria-label', `Tampilkan foto ${validSlides.length + 1}`);
-      const targetIdx = validSlides.length;
+      dot.className = 'hero-dot' + (idx === 0 ? ' aktif' : '');
+      dot.setAttribute('aria-label', `Tampilkan foto ${idx + 1}`);
       dot.addEventListener('click', () => {
-        tampilkanSlide(targetIdx);
+        tampilkanSlide(idx);
         resetTimerHero();
       });
       dotsWrap.appendChild(dot);
@@ -189,43 +172,29 @@ function inisialisasiHeroSlideshow() {
     };
   });
 
-  // Jalankan auto-slide setiap 5.5 detik
   resetTimerHero();
 }
 
+// Ganti slide aktif dengan transisi halus
 function tampilkanSlide(index) {
   const slides = document.querySelectorAll('.hero-slide');
   const dots = document.querySelectorAll('.hero-dot');
   if (slides.length === 0) return;
 
   heroIndex = (index + slides.length) % slides.length;
-  slides.forEach((s, i) => {
-    s.classList.toggle('aktif', i === heroIndex);
-  });
-  dots.forEach((d, i) => {
-    d.classList.toggle('aktif', i === heroIndex);
-  });
-  terapkanZoomHero();
+  slides.forEach((s, i) => s.classList.toggle('aktif', i === heroIndex));
+  dots.forEach((d, i) => d.classList.toggle('aktif', i === heroIndex));
 }
 
-function terapkanZoomHero() {
-  const slidesWrap = document.getElementById('hero-slides');
-  if (slidesWrap) {
-    slidesWrap.style.transform = `scale(${heroZoom.toFixed(2)})`;
-  }
-}
-
+// Otomatis berganti setiap 5.5 detik
 function resetTimerHero() {
   if (heroTimer) clearInterval(heroTimer);
   heroTimer = setInterval(() => {
     const slides = document.querySelectorAll('.hero-slide');
-    if (slides.length > 1) {
-      tampilkanSlide(heroIndex + 1);
-    }
+    if (slides.length > 1) tampilkanSlide(heroIndex + 1);
   }, 5500);
 }
 
-// Event tombol panah kiri/kanan hero
 document.getElementById('hero-prev').addEventListener('click', () => {
   tampilkanSlide(heroIndex - 1);
   resetTimerHero();
@@ -235,33 +204,14 @@ document.getElementById('hero-next').addEventListener('click', () => {
   resetTimerHero();
 });
 
-// Event tombol Zoom In / Out / Reset pada hero
-document.getElementById('hero-zoom-in').addEventListener('click', () => {
-  heroZoom = Math.min(HERO_ZOOM_MAX, heroZoom + HERO_ZOOM_STEP);
-  terapkanZoomHero();
-});
-document.getElementById('hero-zoom-out').addEventListener('click', () => {
-  heroZoom = Math.max(HERO_ZOOM_MIN, heroZoom - HERO_ZOOM_STEP);
-  terapkanZoomHero();
-});
-document.getElementById('hero-zoom-reset').addEventListener('click', () => {
-  heroZoom = 1;
-  terapkanZoomHero();
-});
-
-// ==================== 2. LIGHTBOX ZOOM IN / OUT UNTUK FOTO KARTU PANTAI ====================
-let lbZoom = 1;
+// ==================== 2. LIGHTBOX SEDERHANA & BERSIH ====================
 const lbEl = document.getElementById('lb');
 const lbImg = document.getElementById('lb-img');
 const lbCaption = document.getElementById('lb-caption');
-const lbResetBtn = document.getElementById('lb-zoom-reset');
 
 function bukaLightbox(src, caption) {
-  lbZoom = 1;
   lbImg.src = src;
   lbCaption.textContent = caption || '';
-  lbImg.style.transform = 'scale(1)';
-  lbResetBtn.textContent = '100%';
   lbEl.classList.add('buka');
   lbEl.setAttribute('aria-hidden', 'false');
 }
@@ -271,30 +221,10 @@ function tutupLightbox() {
   lbEl.setAttribute('aria-hidden', 'true');
 }
 
-function ubahZoomLb(delta) {
-  lbZoom = Math.max(0.75, Math.min(3, lbZoom + delta));
-  lbImg.style.transform = `scale(${lbZoom.toFixed(2)})`;
-  lbResetBtn.textContent = `${Math.round(lbZoom * 100)}%`;
-}
-
-document.getElementById('lb-zoom-in').addEventListener('click', (e) => { e.stopPropagation(); ubahZoomLb(0.25); });
-document.getElementById('lb-zoom-out').addEventListener('click', (e) => { e.stopPropagation(); ubahZoomLb(-0.25); });
-lbResetBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  lbZoom = 1;
-  lbImg.style.transform = 'scale(1)';
-  lbResetBtn.textContent = '100%';
-});
 document.getElementById('lb-close').addEventListener('click', tutupLightbox);
 lbEl.addEventListener('click', (e) => {
   if (e.target === lbEl || e.target.id === 'lb-stage') tutupLightbox();
 });
-// Zoom pakai scroll mouse di lightbox
-lbEl.addEventListener('wheel', (e) => {
-  if (!lbEl.classList.contains('buka')) return;
-  e.preventDefault();
-  ubahZoomLb(e.deltaY < 0 ? 0.15 : -0.15);
-}, { passive: false });
 
 // ==================== 3. CUACA, SUNSET & TINGGI OMBAK REAL-TIME ====================
 async function muatCuacaKanigoro() {
@@ -356,10 +286,7 @@ async function muatBerandaPantai() {
     wadah.innerHTML = daftar.map((p, idx) => {
       const nomor = String(idx + 1).padStart(2, '0');
       const fotoIsi = p.fotoUtama
-        ? `<img class="kartu-pantai-sampul" src="${amanHTML(p.fotoUtama)}" alt="${amanHTML(p.nama)}" loading="lazy" onerror="this.remove()">`
-        : '';
-      const tombolZoom = p.fotoUtama
-        ? `<button type="button" class="btn-zoom-kartu" title="Perbesar foto" onclick="event.preventDefault(); event.stopPropagation(); bukaLightbox('${amanHTML(p.fotoUtama)}', '${amanHTML(p.nama)}');">🔍</button>`
+        ? `<img class="kartu-pantai-sampul" src="${amanHTML(p.fotoUtama)}" alt="${amanHTML(p.nama)}" loading="lazy" onclick="event.preventDefault(); event.stopPropagation(); bukaLightbox('${amanHTML(p.fotoUtama)}', '${amanHTML(p.nama)}');" onerror="this.remove()">`
         : '';
 
       return `
@@ -367,7 +294,6 @@ async function muatBerandaPantai() {
           <div class="kartu-pantai-sampul-wrap">
             ${fotoIsi}
             <span class="kartu-nomor">${nomor}</span>
-            ${tombolZoom}
           </div>
           <div class="kartu-pantai-isi">
             <h3>${amanHTML(p.nama)}</h3>
