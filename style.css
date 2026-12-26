@@ -991,3 +991,8 @@ nav ul {
     padding: 1.15rem 1rem;
   }
 }
+
+/* Rapikan jarak bawah narasi setelah 3 kartu highlight dihapus */
+.tentang-teks {
+  margin-bottom: 0 !important;
+}
