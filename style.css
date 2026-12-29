@@ -996,3 +996,87 @@ nav ul {
 .tentang-teks {
   margin-bottom: 0 !important;
 }
+
+/* ==================== HAPUS PANAH & PERCANTIK INDIKATOR GESERAN HERO ==================== */
+
+/* 1. Sembunyikan / hapus tombol panah kiri & kanan di hero */
+.hero-nav,
+#hero-prev,
+#hero-next {
+  display: none !important;
+}
+
+/* 2. Wadah indikator geseran tipis & elegan di tengah bawah hero */
+.hero-dots {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex !important;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Bentuk garis tipis (dash) yang tidak aktif */
+.hero-dot {
+  position: relative;
+  width: 24px !important;
+  height: 3.5px !important;
+  border-radius: 999px !important;
+  border: none;
+  background: rgba(255, 255, 255, 0.38) !important;
+  overflow: hidden;
+  cursor: pointer;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+
+.hero-dot:hover {
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Bentuk garis yang sedang aktif — memanjang & terisi halus */
+.hero-dot.aktif {
+  width: 46px !important;
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Animasi isi cahaya putih halus dari kiri ke kanan (mengikuti durasi 6 detik) */
+.hero-dot.aktif::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  border-radius: 999px;
+  animation: isiProgressHero 6s linear forwards;
+}
+
+@keyframes isiProgressHero {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Penyesuaian proporsional di layar HP */
+@media (max-width: 720px) {
+  .hero-dots {
+    bottom: 0.9rem;
+    gap: 0.45rem;
+    padding: 0.3rem 0.6rem;
+  }
+  .hero-dot {
+    width: 18px !important;
+    height: 3px !important;
+  }
+  .hero-dot.aktif {
+    width: 36px !important;
+  }
+}

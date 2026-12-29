@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
 <meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, UMKM, dan homestay di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -168,11 +168,11 @@ function inisialisasiHeroSlideshow() {
     const slide = document.createElement('div');
     slide.className = 'hero-slide' + (idx === 0 ? ' aktif' : '');
     slide.dataset.anim = item.anim;
-    // Set posisi gambar langsung per slide agar Slide 1 = bukit, Slide 2 = laut
+    // Set posisi gambar per slide agar Slide 1 = bukit, Slide 2 = laut
     slide.innerHTML = `<img src="${item.src}" alt="${item.alt}" style="object-position: ${item.posisi} !important;">`;
     slidesWrap.appendChild(slide);
 
-    // Buat titik indikator (dots) di bawah hero
+    // Buat indikator geseran (dash progress) di tengah bawah hero
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'hero-dot' + (idx === 0 ? ' aktif' : '');
@@ -184,11 +184,8 @@ function inisialisasiHeroSlideshow() {
     dotsWrap.appendChild(dot);
   });
 
-  // Tampilkan tombol panah dan dots karena ada 2 tampilan
-  document.getElementById('hero-prev').style.display = 'flex';
-  document.getElementById('hero-next').style.display = 'flex';
+  // Tampilkan indikator geseran saja (tanpa tombol panah kiri/kanan)
   dotsWrap.style.display = 'flex';
-
   resetTimerHero();
 }
 
