@@ -1096,3 +1096,129 @@ nav ul {
     height: 8px !important;
   }
 }
+
+/* ==================== PERCANTIK SECTION PESISIR KANIGORO (AESTHETIC & RESPONSIF HP) ==================== */
+
+/* Wadah utama dengan background gradasi lembut & bayangan halus */
+.tentang-box {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff 0%, #f2f8fc 55%, #e9f3fa 100%) !important;
+  border: 1px solid rgba(44, 87, 120, 0.14) !important;
+  border-radius: 1.6rem !important;
+  padding: 3rem 2.6rem !important;
+  box-shadow: 0 18px 42px rgba(20, 50, 74, 0.08) !important;
+  overflow: hidden !important;
+}
+
+/* Garis gradasi elegan di atas kartu */
+.tentang-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy), var(--slate-blue), var(--sea));
+  z-index: 2;
+}
+
+/* Ornamen cahaya bulat lembut di sudut kartu agar latar tidak polos */
+.tentang-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-kiri {
+  width: 220px;
+  height: 220px;
+  background: #89CFF0;
+  top: -70px;
+  left: -70px;
+}
+.glow-kanan {
+  width: 240px;
+  height: 240px;
+  background: #b8ddf5;
+  bottom: -90px;
+  right: -60px;
+}
+
+/* Pastikan teks selalu berada di depan ornamen cahaya */
+.tentang-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.tentang-head {
+  margin-bottom: 1.4rem !important;
+}
+
+/* Paragraf pertama sedikit lebih tegas agar enak dibaca */
+.tentang-teks {
+  display: grid;
+  gap: 0.95rem;
+  max-width: 66ch;
+  margin: 0 auto 1.8rem !important;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.82;
+  text-align: center;
+}
+.tentang-teks .lead {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* Deretan tag kapsul suasana pantai di bawah narasi */
+.suasana-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.suasana-tags span {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(44, 87, 120, 0.16);
+  border-radius: 999px;
+  padding: 0.36rem 0.95rem;
+  box-shadow: 0 4px 12px rgba(20, 50, 74, 0.04);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.suasana-tags span:hover {
+  transform: translateY(-2px);
+  background: var(--slate-blue);
+  color: #ffffff;
+  border-color: var(--slate-blue);
+}
+
+/* Penyesuaian rapi khusus layar HP */
+@media (max-width: 720px) {
+  .tentang-box {
+    padding: 2rem 1.25rem 1.9rem !important;
+    border-radius: 1.25rem !important;
+  }
+  .tentang-teks {
+    font-size: 0.88rem !important;
+    line-height: 1.7 !important;
+    text-align: left !important;
+    margin-bottom: 1.4rem !important;
+  }
+  .suasana-tags {
+    gap: 0.4rem;
+  }
+  .suasana-tags span {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.75rem;
+  }
+}
