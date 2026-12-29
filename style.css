@@ -1222,3 +1222,128 @@ nav ul {
     padding: 0.3rem 0.75rem;
   }
 }
+
+/* ==================== FOOTER MODERN & ESTETIK (FONT TETAP SAMA) ==================== */
+footer.footer-modern {
+  position: relative;
+  margin-top: 3.5rem;
+  padding: 3.2rem 0 2rem;
+  text-align: center;
+  color: #ffffff;
+  background-image: url('assets/hero.jpg?v=2');
+  background-size: cover;
+  background-position: center 82%;
+  border-top: 3px solid var(--sea);
+  overflow: hidden;
+}
+
+/* Lapisan gradasi biru laut agar teks putih selalu tajam & elegan */
+.footer-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 50, 74, 0.78) 0%,
+    rgba(14, 34, 52, 0.9) 100%
+  );
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 1;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Judul footer tetap pakai font Allura */
+footer.footer-modern .footer-brand {
+  font-family: 'Allura', cursive;
+  font-size: clamp(2.1rem, 4.5vw, 2.7rem);
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  margin-bottom: 0.35rem;
+}
+
+.footer-lokasi {
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1.4rem;
+}
+
+/* Navigasi cepat horizontal di footer */
+.footer-nav {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.6rem;
+  margin-bottom: 1.5rem;
+  padding: 0;
+}
+
+.footer-nav a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.footer-nav a:hover {
+  color: #ffffff;
+  border-bottom-color: var(--sea);
+}
+
+/* Garis pemisah tipis halus */
+.footer-divider {
+  width: min(420px, 80%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  margin-bottom: 1.1rem;
+}
+
+/* Baris kredit KKN */
+.footer-credit {
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.6;
+}
+
+.footer-credit strong {
+  color: #d8f1ff;
+  font-weight: 500;
+}
+
+/* Penyesuaian rapi khusus layar HP */
+@media (max-width: 720px) {
+  footer.footer-modern {
+    margin-top: 2.6rem;
+    padding: 2.4rem 0 1.6rem;
+  }
+  .footer-lokasi {
+    font-size: 0.76rem;
+    margin-bottom: 1.1rem;
+  }
+  .footer-nav {
+    gap: 0.45rem 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .footer-nav a {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+  .footer-credit {
+    font-size: 0.72rem;
+  }
+}
