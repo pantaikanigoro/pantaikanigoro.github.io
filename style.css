@@ -1006,18 +1006,18 @@ nav ul {
   display: none !important;
 }
 
-/* ==================== INDIKATOR GESERAN HERO: MINIMALIST AESTHETIC (TANPA KOTAK) ==================== */
+/* ==================== INDIKATOR HERO: PEARL DOT MINIMALIST (CLEAN & AESTHETIC) ==================== */
 
-/* Wadah polos tanpa background kotak & tanpa border agar langsung menyatu dengan foto */
+/* Wadah polos tanpa background & tanpa border agar menyatu sempurna dengan foto */
 .hero-dots {
   position: absolute;
-  bottom: 1.5rem;
+  bottom: 1.4rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
   display: flex !important;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.75rem;
   padding: 0 !important;
   background: transparent !important;
   border: none !important;
@@ -1026,60 +1026,73 @@ nav ul {
   box-shadow: none !important;
 }
 
-/* Garis tipis transparan (belum aktif) */
+/* Titik mutiara kecil (tidak aktif) */
 .hero-dot {
   position: relative;
-  width: 28px !important;
-  height: 2.5px !important;
-  border-radius: 999px !important;
-  border: none !important;
-  background: rgba(255, 255, 255, 0.35) !important;
-  overflow: hidden;
+  width: 8px !important;
+  height: 8px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+  background: rgba(255, 255, 255, 0.25) !important;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+  overflow: visible !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease;
 }
 
 .hero-dot:hover {
+  transform: scale(1.25);
   background: rgba(255, 255, 255, 0.65) !important;
 }
 
-/* Garis yang sedang aktif — sedikit lebih panjang */
+/* Titik aktif: terisi putih bersih + sedikit membesar */
 .hero-dot.aktif {
-  width: 56px !important;
-  background: rgba(255, 255, 255, 0.28) !important;
+  width: 9px !important;
+  height: 9px !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  transform: scale(1.15);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
 }
 
-/* Animasi isi cahaya putih lembut (glow tipis) dari kiri ke kanan selama 6 detik */
+/* Efek cincin riak lembut (halo ring) di sekeliling titik yang sedang aktif */
 .hero-dot.aktif::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
+  width: 100%;
   height: 100%;
-  width: 0%;
-  background: #ffffff;
-  border-radius: 999px;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
-  animation: isiProgressHero 6s linear forwards;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: transparent !important;
+  transform: translate(-50%, -50%) scale(1);
+  animation: haloDot 2s ease-out infinite !important;
 }
 
-@keyframes isiProgressHero {
-  0% { width: 0%; }
-  100% { width: 100%; }
+@keyframes haloDot {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
 }
 
-/* Penyesuaian rapi khusus layar HP */
+/* Penyesuaian proporsional di layar HP */
 @media (max-width: 720px) {
   .hero-dots {
-    bottom: 1.15rem;
-    gap: 0.5rem;
+    bottom: 1.1rem;
+    gap: 0.6rem;
   }
   .hero-dot {
-    width: 20px !important;
-    height: 2px !important;
+    width: 7px !important;
+    height: 7px !important;
   }
   .hero-dot.aktif {
-    width: 42px !important;
+    width: 8px !important;
+    height: 8px !important;
   }
 }
