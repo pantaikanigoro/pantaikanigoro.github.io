@@ -1347,3 +1347,214 @@ footer.footer-modern .footer-brand {
     font-size: 0.72rem;
   }
 }
+
+/* ==================== FOOTER AESTHETIC (GRADASI LAUT + WAVE + SOSMED) ==================== */
+footer.footer-aesthetic {
+  position: relative;
+  margin-top: 5.5rem;
+  padding: 3.4rem 0 2.2rem;
+  text-align: center;
+  color: #ffffff;
+  /* Gradasi biru malam pesisir yang modern (tanpa foto background) */
+  background: linear-gradient(155deg, #0d2236 0%, #163754 48%, #1e4d70 100%) !important;
+  overflow: visible;
+}
+
+/* Ombak halus di bagian atas footer */
+.footer-wave {
+  position: absolute;
+  top: -54px;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  line-height: 0;
+  pointer-events: none;
+}
+.footer-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.footer-wave path {
+  fill: #0d2236;
+}
+
+/* Efek cahaya bulat lembut (mesh glow) agar latar footer hidup & aesthetic */
+.footer-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-a {
+  width: 240px;
+  height: 240px;
+  background: rgba(137, 207, 240, 0.22);
+  top: 0;
+  left: -60px;
+}
+.glow-b {
+  width: 260px;
+  height: 260px;
+  background: rgba(56, 130, 180, 0.26);
+  bottom: -40px;
+  right: -60px;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Brand tetap pakai font Allura */
+footer.footer-aesthetic .footer-brand {
+  font-family: 'Allura', cursive;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+  margin-bottom: 0.35rem;
+}
+
+.footer-lokasi {
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  color: rgba(216, 241, 255, 0.82);
+  margin-bottom: 1.6rem;
+}
+
+/* Wadah tombol sosial media TikTok & Instagram */
+.footer-sosmed {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.85rem;
+}
+
+.sosmed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.62rem 1.35rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sosmed-ikon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Efek hover manis sesuai identitas platform */
+.sosmed-pill.tiktok:hover {
+  transform: translateY(-3px);
+  background: #0f0f10;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), -2px 0 10px rgba(37, 244, 238, 0.25), 2px 0 10px rgba(254, 44, 85, 0.25);
+}
+
+.sosmed-pill.instagram:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #f09433 0%, #dc2743 50%, #bc1888 100%);
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(220, 39, 67, 0.35);
+}
+
+/* Navigasi cepat horizontal */
+.footer-nav {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.7rem;
+  margin-bottom: 1.5rem;
+  padding: 0;
+}
+
+.footer-nav a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.footer-nav a:hover {
+  color: #ffffff;
+  border-bottom-color: var(--sea);
+}
+
+/* Garis pemisah tipis */
+.footer-divider {
+  width: min(460px, 82%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  margin-bottom: 1.1rem;
+}
+
+/* Copyright & kredit */
+.footer-credit {
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+.footer-credit strong {
+  color: #d8f1ff;
+  font-weight: 500;
+}
+
+/* Penyesuaian rapi khusus layar HP */
+@media (max-width: 720px) {
+  footer.footer-aesthetic {
+    margin-top: 4.5rem;
+    padding: 2.6rem 0 1.8rem;
+  }
+  .footer-wave {
+    top: -36px;
+    height: 38px;
+  }
+  .footer-lokasi {
+    font-size: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .footer-sosmed {
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+  }
+  .sosmed-pill {
+    padding: 0.54rem 1.05rem;
+    font-size: 0.76rem;
+  }
+  .footer-nav {
+    gap: 0.45rem 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .footer-nav a {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+  .footer-credit {
+    font-size: 0.72rem;
+  }
+}
