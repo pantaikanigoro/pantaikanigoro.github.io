@@ -698,3 +698,87 @@ footer.footer-aesthetic .footer-brand {
   .footer-nav a { font-size: 0.68rem; letter-spacing: 0.08em; }
   .footer-credit { font-size: 0.72rem; }
 }
+
+/* ==================== SERAGAMKAN SEMUA CARD SEPERTI GAYA "PESISIR KANIGORO" ==================== */
+
+/* Gaya seragam untuk kartu UMKM, Info, Homestay, Destinasi Pantai, Galeri, & Kotak Info Detail */
+.kartu,
+.kartu-umkm-pro,
+.kartu-pantai,
+.galeri-grid figure,
+.galeri figure,
+.info > div {
+  position: relative !important;
+  /* Background gradasi biru es lembut ke putih */
+  background: linear-gradient(145deg, #ffffff 0%, #f2f8fc 55%, #e9f3fa 100%) !important;
+  border: 1px solid rgba(44, 87, 120, 0.14) !important;
+  border-radius: 1.5rem !important;
+  /* Bayangan lembut berdimensi */
+  box-shadow: 0 14px 34px rgba(20, 50, 74, 0.07) !important;
+  overflow: hidden !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease !important;
+}
+
+/* Garis gradasi biru laut elegan di bagian atas setiap kartu */
+.kartu::before,
+.kartu-umkm-pro::before,
+.kartu-pantai::before,
+.galeri-grid figure::before,
+.galeri figure::before,
+.info > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy), var(--slate-blue), var(--sea));
+  z-index: 3;
+}
+
+/* Hilangkan border-top warna-warni lama agar seragam dengan garis gradasi */
+.kartu,
+.kartu-pantai,
+.info > div {
+  border-top: 1px solid rgba(44, 87, 120, 0.14) !important;
+}
+
+/* Area isi kartu destinasi pantai ikut transparan agar gradasi utama terlihat */
+.kartu-pantai-isi {
+  background: transparent !important;
+}
+
+/* Efek angkat halus saat kursor diarahkan ke kartu */
+.kartu:hover,
+.kartu-umkm-pro:hover,
+.kartu-pantai:hover,
+.galeri-grid figure:hover,
+.galeri figure:hover,
+.info > div:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(44, 87, 120, 0.28) !important;
+  box-shadow: 0 22px 44px rgba(20, 50, 74, 0.13) !important;
+}
+
+/* Gaya tag/badge di dalam kartu agar selaras dengan tag suasana pantai */
+.kartu .tag,
+.kartu-umkm-pro .tag-coral {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--navy) !important;
+  border: 1px solid rgba(44, 87, 120, 0.16) !important;
+  box-shadow: 0 4px 12px rgba(20, 50, 74, 0.05);
+}
+
+/* ==================== PENYESUAIAN RAPI DI LAYAR HP ==================== */
+@media (max-width: 720px) {
+  .kartu,
+  .kartu-umkm-pro,
+  .kartu-pantai,
+  .galeri-grid figure,
+  .galeri figure,
+  .info > div {
+    border-radius: 1.25rem !important;
+  }
+}
