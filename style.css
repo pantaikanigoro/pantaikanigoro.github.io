@@ -1,4 +1,4 @@
-/* ==================== IMPORT FONT (TIDAK DIUBAH) ==================== */
+/* ==================== IMPORT FONT ==================== */
 @import url('https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 /* ==================== VARIABEL WARNA ==================== */
@@ -386,9 +386,82 @@ a.kembali {
 }
 a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: var(--slate-blue); text-decoration: none; transform: translateX(-3px); }
 
-.fasilitas-list { list-style: none; padding: 0; margin: 0.35rem 0 0; display: grid; gap: 0.48rem; }
-.fasilitas-list li { position: relative; padding-left: 1.1rem; font-size: 0.88rem; font-weight: 400; line-height: 1.5; color: var(--ink); }
-.fasilitas-list li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 6px; height: 6px; border-radius: 50%; background: var(--slate-blue); }
+.fasilitas-list { list-style: none; padding: 0; margin: 0.35rem 0 0; display: grid; gap: 0.45rem; }
+.fasilitas-list li { position: relative; padding-left: 1.1rem; font-size: 0.86rem; font-weight: 400; line-height: 1.5; color: var(--ink); }
+.fasilitas-list li::before { content: ''; position: absolute; left: 0; top: 0.52em; width: 6px; height: 6px; border-radius: 50%; background: var(--slate-blue); }
+
+/* ==================== KARTU INFO PANTAI (JUDUL ATAS, HARGA BAWAH, POIN FASILITAS, TOMBOL) ==================== */
+.kartu-info-pantai h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.28rem !important;
+  color: var(--navy);
+  margin-bottom: 0.1rem;
+}
+.tag-tiket {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  color: #14324a !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(44, 87, 120, 0.2) !important;
+  padding: 0.3rem 0.9rem !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 10px rgba(20, 50, 74, 0.06);
+  margin-bottom: 0.5rem;
+}
+.info-rincian {
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  flex: 1;
+}
+.info-rincian strong { color: var(--navy); font-weight: 600; }
+.info-fasilitas-wrap { margin-top: 0.15rem; }
+
+.kartu-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+.btn-kartu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.btn-maps {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--navy) !important;
+  border: 1px solid rgba(44, 87, 120, 0.24);
+  box-shadow: 0 4px 12px rgba(20, 50, 74, 0.06);
+}
+.btn-maps:hover { background: #ffffff; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(20, 50, 74, 0.12); }
+
+.btn-detail {
+  background: linear-gradient(135deg, #1b4d70 0%, #2c6d96 100%);
+  color: #ffffff !important;
+  border: 1px solid transparent;
+  box-shadow: 0 6px 14px rgba(20, 50, 74, 0.18);
+}
+.btn-detail:hover { background: linear-gradient(135deg, #25648e 0%, #3a85b3 100%); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(20, 50, 74, 0.26); }
+
+.btn-wa {
+  background: #16a34a;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
+}
+.btn-wa:hover { background: #15803d; transform: translateY(-2px); }
 
 /* ==================== KOMPONEN HALAMAN LAIN ==================== */
 .tiket-maps { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; background: var(--navy); color: #fff; border-radius: 1.15rem; padding: 1.25rem 1.5rem; margin-top: 1.8rem; }
@@ -407,7 +480,7 @@ a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: v
 .kartu { padding: 1.5rem; display: flex; flex-direction: column; gap: .65rem; }
 .kartu .tag { align-self: flex-start; font-size: .7rem; font-weight: 600; text-transform: uppercase; padding: .28rem .8rem; border-radius: 999px; }
 .kartu h3 { font-size: 1.12rem; font-weight: 700; color: var(--navy); }
-.kartu p { color: var(--muted); font-size: .9rem; flex: 1; }
+.kartu p { color: var(--muted); font-size: .9rem; }
 .kartu a { color: var(--slate-blue); font-weight: 600; font-size: .84rem; text-decoration: none; }
 .kartu-foto { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: .75rem; margin-bottom: .35rem; }
 .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; margin-bottom: 2rem; }
@@ -419,7 +492,7 @@ a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: v
 .info dd { font-size: .95rem; font-weight: 500; color: var(--ink); }
 .peta { width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 1rem; margin-top: 2rem; }
 
-/* ==================== SERAGAMKAN SEMUA CARD (GRADASI BIRU JELAS & GARIS ATAS) ==================== */
+/* ==================== SERAGAMKAN SEMUA CARD ==================== */
 .kartu,
 .kartu-umkm-pro,
 .kartu-pantai,
