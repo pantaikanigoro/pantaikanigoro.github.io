@@ -16,19 +16,40 @@
 }
 
 /* ==================== RESET DASAR & CEGAH OVERFLOW HP ==================== */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+/* Memperbaiki selector '-' menjadi '*' agar box-sizing & reset margin/padding berlaku ke semua elemen */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%; /* Mencegah teks membesar otomatis di Safari/iOS */
+}
+
 body {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--ink);
   line-height: 1.65;
+  width: 100%;
   max-width: 100%;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-.wrap { width: min(1140px, 90%); margin-inline: auto; }
+/* Memastikan semua media fleksibel mengikuti lebar container */
+img, video, iframe {
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(1140px, 92%);
+  margin-inline: auto;
+}
 
 /* ==================== HERO SLIDESHOW ==================== */
 .hero {
@@ -71,7 +92,7 @@ body {
   z-index: 2;
   background: linear-gradient(180deg, rgba(16, 40, 62, 0.26) 0%, rgba(16, 40, 62, 0.22) 55%, rgba(16, 40, 62, 0.42) 100%);
 }
-.hero-content { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; width: 90%; }
+.hero-content { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; width: 92%; }
 .hero-badge {
   display: inline-block;
   font-size: .68rem;
@@ -390,7 +411,7 @@ a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: v
 .fasilitas-list li { position: relative; padding-left: 1.1rem; font-size: 0.86rem; font-weight: 400; line-height: 1.5; color: var(--ink); }
 .fasilitas-list li::before { content: ''; position: absolute; left: 0; top: 0.52em; width: 6px; height: 6px; border-radius: 50%; background: var(--slate-blue); }
 
-/* ==================== KARTU INFO PANTAI (JUDUL CENTER, HARGA SEJAJAR DI TENGAH, TOMBOL TANPA PANAH) ==================== */
+/* ==================== KARTU INFO PANTAI ==================== */
 .kartu-info-pantai h3 {
   font-family: 'Playfair Display', serif;
   font-size: 1.58rem !important;
@@ -418,23 +439,11 @@ a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: v
   box-shadow: 0 4px 10px rgba(20, 50, 74, 0.06);
   margin-bottom: 0.65rem;
 }
-.info-rincian {
-  display: grid;
-  gap: 0.55rem;
-  font-size: 0.88rem;
-  color: var(--muted);
-  flex: 1;
-}
+.info-rincian { display: grid; gap: 0.55rem; font-size: 0.88rem; color: var(--muted); flex: 1; }
 .info-rincian strong { color: var(--navy); font-weight: 600; }
 .info-fasilitas-wrap { margin-top: 0.15rem; }
 
-.kartu-btn-group {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-  margin-top: 1rem;
-}
+.kartu-btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1rem; }
 .btn-kartu {
   display: inline-flex;
   align-items: center;
@@ -447,27 +456,13 @@ a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: v
   text-decoration: none !important;
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
-.btn-maps {
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--navy) !important;
-  border: 1px solid rgba(44, 87, 120, 0.24);
-  box-shadow: 0 4px 12px rgba(20, 50, 74, 0.06);
-}
+.btn-maps { background: rgba(255, 255, 255, 0.92); color: var(--navy) !important; border: 1px solid rgba(44, 87, 120, 0.24); box-shadow: 0 4px 12px rgba(20, 50, 74, 0.06); }
 .btn-maps:hover { background: #ffffff; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(20, 50, 74, 0.12); }
 
-.btn-detail {
-  background: linear-gradient(135deg, #1b4d70 0%, #2c6d96 100%);
-  color: #ffffff !important;
-  border: 1px solid transparent;
-  box-shadow: 0 6px 14px rgba(20, 50, 74, 0.18);
-}
+.btn-detail { background: linear-gradient(135deg, #1b4d70 0%, #2c6d96 100%); color: #ffffff !important; border: 1px solid transparent; box-shadow: 0 6px 14px rgba(20, 50, 74, 0.18); }
 .btn-detail:hover { background: linear-gradient(135deg, #25648e 0%, #3a85b3 100%); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(20, 50, 74, 0.26); }
 
-.btn-wa {
-  background: #16a34a;
-  color: #ffffff !important;
-  box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
-}
+.btn-wa { background: #16a34a; color: #ffffff !important; box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22); }
 .btn-wa:hover { background: #15803d; transform: translateY(-2px); }
 
 /* ==================== KOMPONEN HALAMAN LAIN ==================== */
@@ -577,9 +572,12 @@ footer.footer-aesthetic .footer-brand { font-family: 'Allura', cursive; font-siz
 .lb-caption { color: rgba(255, 255, 255, 0.9); font-size: .88rem; margin-top: .9rem; text-align: center; }
 
 /* ==================== RESPONSIF TABLET & HP ==================== */
-@media (max-width: 960px) { .pantai-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 960px) {
+  .pantai-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 720px) {
-  .hero { min-height: 58svh; padding: 2rem 0; }
+  .hero { min-height: 56svh; padding: 2rem 0; }
   .hero-badge { font-size: .64rem; padding: .24rem .8rem; margin-bottom: .5rem; }
   .hero h1.hero-judul { font-size: clamp(2.15rem, 10vw, 2.9rem); white-space: normal; line-height: 1.15; }
   .hero-rotator { font-size: .68rem; letter-spacing: .14em; gap: .25rem; }
@@ -587,11 +585,12 @@ footer.footer-aesthetic .footer-brand { font-family: 'Allura', cursive; font-siz
   .hero-aksi .tombol-hero-utama, .hero-aksi .tombol-hero-garis { padding: .62rem 1.25rem; font-size: .72rem; }
   .hero-dots { bottom: 1.1rem; gap: 0.6rem; }
 
+  /* Navbar di HP: bisa di-scroll halus ke samping tanpa membuat halaman ikut melebar */
   nav#nav { padding: 0.55rem 0; }
-  nav#nav .wrap { width: 94%; padding: 0.36rem 0.4rem; overflow-x: auto; scrollbar-width: none; }
+  nav#nav .wrap { width: 94%; max-width: 94%; padding: 0.36rem 0.45rem; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
   nav#nav .wrap::-webkit-scrollbar { display: none; }
-  nav#nav ul { gap: 0.18rem; width: 100%; justify-content: space-between; }
-  nav#nav ul a { padding: 0.4rem 0.62rem; font-size: 0.62rem; letter-spacing: 0.06em; }
+  nav#nav ul { gap: 0.25rem; width: max-content; margin-inline: auto; }
+  nav#nav ul a { padding: 0.4rem 0.72rem; font-size: 0.64rem; letter-spacing: 0.06em; }
 
   .cuaca-wrap { padding-top: 1.4rem; }
   .cuaca-bar { gap: .45rem; }
@@ -605,6 +604,10 @@ footer.footer-aesthetic .footer-brand { font-family: 'Allura', cursive; font-siz
   .pantai-grid { grid-template-columns: 1fr; gap: 1.25rem; }
   .kartu-pantai-isi { padding: 1.15rem 1.25rem 1.3rem; }
   .kartu-pantai-isi h3 { font-size: 1.18rem; }
+
+  /* Pastikan box tiket & peta ikut menyesuaikan di layar HP */
+  .tiket-maps { justify-content: center; text-align: center; padding: 1.15rem; }
+  .peta { height: 260px; }
 
   .kartu, .kartu-umkm-pro, .kartu-pantai, .galeri-grid figure, .galeri figure, .info > div { border-radius: 1.25rem !important; }
 
