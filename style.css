@@ -15,7 +15,7 @@
   --coral: #f06a5c;       /* Aksen hangat tombol/tag */
 }
 
-/* ==================== RESET DASAR & CEGAH OVERFLOW HP ==================== */
+/* ==================== RESET DASAR & CEGAH OVERFLOW HP (SUDAH DIPERBAIKI *) ==================== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
 body {
@@ -429,8 +429,8 @@ h2 {
 /* Kartu Pesisir Kanigoro Aesthetic */
 .tentang-box {
   position: relative;
-  background: linear-gradient(145deg, #ffffff 0%, #f2f8fc 55%, #e9f3fa 100%);
-  border: 1px solid rgba(44, 87, 120, 0.14);
+  background: linear-gradient(145deg, #ffffff 0%, #e4f2fb 50%, #cde7f7 100%);
+  border: 1px solid rgba(44, 87, 120, 0.2);
   border-radius: 1.6rem;
   padding: 3rem 2.6rem;
   box-shadow: 0 18px 42px rgba(20, 50, 74, 0.08);
@@ -445,8 +445,8 @@ h2 {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--navy), var(--slate-blue), var(--sea));
+  height: 5px;
+  background: linear-gradient(90deg, #14324a 0%, #2c5778 50%, #89CFF0 100%);
   z-index: 2;
 }
 .tentang-glow { position: absolute; border-radius: 50%; filter: blur(42px); opacity: 0.45; pointer-events: none; z-index: 0; }
@@ -497,38 +497,25 @@ h2 {
 /* ==================== GRID 3×2 DESTINASI PANTAI ==================== */
 .pantai-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
 .kartu-pantai {
-  --kartu-bg: #e6f2fa;
   --kartu-aksen: #2e7299;
   position: relative;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--kartu-aksen);
-  border-radius: 1.2rem;
+  border-radius: 1.5rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
   opacity: 0;
   transform: translateY(16px);
   animation: fadeUpKartu 0.6s ease forwards;
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, border-color .3s ease;
 }
 @keyframes fadeUpKartu { to { opacity: 1; transform: translateY(0); } }
-.kartu-pantai:nth-child(6n+1) { --kartu-bg: #eaf4fb; --kartu-aksen: #2f759c; }
-.kartu-pantai:nth-child(6n+2) { --kartu-bg: #e8f5f0; --kartu-aksen: #2e806b; }
-.kartu-pantai:nth-child(6n+3) { --kartu-bg: #faf2e4; --kartu-aksen: #b07d3e; }
-.kartu-pantai:nth-child(6n+4) { --kartu-bg: #efedf9; --kartu-aksen: #5f579c; }
-.kartu-pantai:nth-child(6n+5) { --kartu-bg: #faedea; --kartu-aksen: #b85f4f; }
-.kartu-pantai:nth-child(6n+6) { --kartu-bg: #e7f1f5; --kartu-aksen: #3a647a; }
-.kartu-pantai:hover { transform: translateY(-7px); border-color: var(--kartu-aksen); box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12); }
 .kartu-pantai-sampul-wrap {
   position: relative;
   overflow: hidden;
   width: 100%;
   aspect-ratio: 16/10;
-  background: linear-gradient(135deg, var(--kartu-aksen) 0%, #89CFF0 100%);
+  background: linear-gradient(135deg, #2f759c 0%, #89CFF0 100%);
 }
 .kartu-pantai-sampul { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
 .kartu-pantai:hover .kartu-pantai-sampul { transform: scale(1.07); }
@@ -543,10 +530,10 @@ h2 {
   border-radius: 999px;
   backdrop-filter: blur(6px);
 }
-.kartu-pantai-isi { padding: 1.35rem 1.45rem 1.45rem; background: var(--kartu-bg); display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.kartu-pantai-isi { padding: 1.35rem 1.45rem 1.45rem; background: transparent; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
 .kartu-pantai-isi h3 { font-family: 'Playfair Display', serif; font-size: 1.28rem; font-weight: 700; color: var(--navy); }
 .kartu-pantai-isi p { color: var(--muted); font-size: .87rem; line-height: 1.6; flex: 1; }
-.kartu-pantai-isi .tautan { margin-top: .7rem; font-weight: 600; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--kartu-aksen); display: inline-flex; align-items: center; gap: .35rem; transition: gap .25s ease; }
+.kartu-pantai-isi .tautan { margin-top: .7rem; font-weight: 600; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--slate-blue); display: inline-flex; align-items: center; gap: .35rem; transition: gap .25s ease; }
 .kartu-pantai:hover .tautan { gap: .6rem; }
 
 /* ==================== KOMPONEN HALAMAN LAIN (GALERI, UMKM, INFO, HOMESTAY) ==================== */
@@ -560,14 +547,13 @@ h2 {
 .tombol-coral { display: inline-flex; align-items: center; justify-content: center; background: var(--coral); color: #fff; font-size: .82rem; font-weight: 600; text-decoration: none; padding: .68rem 1.45rem; border-radius: 999px; }
 .tombol-coral:hover { background: #dc584b; }
 .galeri-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.35rem; }
-.galeri-grid figure, .galeri figure { background: #fff; border: 1px solid var(--line); border-radius: 1.1rem; overflow: hidden; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); }
 .galeri-grid img, .galeri img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in; }
 .galeri-grid figcaption, .galeri figcaption { padding: .9rem 1.1rem; font-size: .85rem; color: var(--muted); }
 .galeri { display: flex; gap: 1.15rem; overflow-x: auto; padding: .5rem 5% 1.4rem; scroll-snap-type: x mandatory; }
 .galeri figure { flex: 0 0 min(290px, 78vw); scroll-snap-align: start; }
 .umkm { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1.35rem; }
-.kartu { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--slate-blue); border-radius: 1.15rem; padding: 1.5rem; display: flex; flex-direction: column; gap: .65rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07); }
-.kartu .tag { align-self: flex-start; font-size: .7rem; font-weight: 600; text-transform: uppercase; color: #fff; background: var(--slate-blue); padding: .28rem .8rem; border-radius: 999px; }
+.kartu { padding: 1.5rem; display: flex; flex-direction: column; gap: .65rem; }
+.kartu .tag { align-self: flex-start; font-size: .7rem; font-weight: 600; text-transform: uppercase; padding: .28rem .8rem; border-radius: 999px; }
 .kartu h3 { font-size: 1.12rem; font-weight: 700; color: var(--navy); }
 .kartu p { color: var(--muted); font-size: .9rem; flex: 1; }
 .kartu a { color: var(--slate-blue); font-weight: 600; font-size: .84rem; text-decoration: none; }
@@ -576,7 +562,7 @@ h2 {
 .filter-btn { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: .48rem 1.2rem; font-family: inherit; font-size: .82rem; font-weight: 500; cursor: pointer; }
 .filter-btn.aktif { background: var(--navy); color: #fff; border-color: var(--navy); }
 .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1.15rem; margin-top: 1rem; }
-.info > div { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--slate-blue); border-radius: .85rem; padding: 1.15rem 1.3rem; }
+.info > div { padding: 1.15rem 1.3rem; }
 .info dt { font-size: .74rem; text-transform: uppercase; color: var(--slate-blue); font-weight: 600; margin-bottom: .3rem; }
 .info dd { font-size: .95rem; font-weight: 500; color: var(--ink); }
 .peta { width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 1rem; margin-top: 2rem; }
@@ -643,9 +629,6 @@ footer.footer-aesthetic .footer-brand {
   border-color: transparent;
   box-shadow: 0 14px 28px rgba(220, 39, 67, 0.38);
 }
-.footer-nav { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.7rem; margin-bottom: 1.5rem; padding: 0; }
-.footer-nav a { color: rgba(255, 255, 255, 0.78); text-decoration: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 3px; border-bottom: 1.5px solid transparent; }
-.footer-nav a:hover { color: #ffffff; border-bottom-color: var(--sea); }
 .footer-divider { width: min(460px, 82%); height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent); margin-bottom: 1.1rem; }
 .footer-credit { font-size: 0.78rem; color: rgba(255, 255, 255, 0.72); line-height: 1.6; }
 .footer-credit strong { color: #d8f1ff; font-weight: 500; }
@@ -657,6 +640,68 @@ footer.footer-aesthetic .footer-brand {
 .lb-stage { display: flex; align-items: center; justify-content: center; max-width: 92vw; max-height: 82vh; }
 #lb img { max-width: 90vw; max-height: 78vh; border-radius: .75rem; }
 .lb-caption { color: rgba(255, 255, 255, 0.9); font-size: .88rem; margin-top: .9rem; text-align: center; }
+
+/* ==================== SERAGAMKAN SEMUA CARD (GRADASI BIRU JELAS & GARIS ATAS) ==================== */
+.kartu,
+.kartu-umkm-pro,
+.kartu-pantai,
+.galeri-grid figure,
+.galeri figure,
+.info > div {
+  position: relative !important;
+  /* Gradasi biru es lebih kontras agar langsung terlihat elegan */
+  background: linear-gradient(145deg, #ffffff 0%, #e4f2fb 50%, #cde7f7 100%) !important;
+  border: 1px solid rgba(44, 87, 120, 0.2) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 14px 34px rgba(20, 50, 74, 0.09) !important;
+  overflow: hidden !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease !important;
+}
+
+/* Garis gradasi biru laut tegas di bagian atas setiap kartu */
+.kartu::before,
+.kartu-umkm-pro::before,
+.kartu-pantai::before,
+.galeri-grid figure::before,
+.galeri figure::before,
+.info > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #14324a 0%, #2c5778 50%, #89CFF0 100%) !important;
+  z-index: 3;
+}
+
+/* Pastikan isi kartu pantai transparan agar gradasi utama tembus */
+.kartu-pantai-isi {
+  background: transparent !important;
+}
+
+/* Efek angkat saat diarahkan kursor */
+.kartu:hover,
+.kartu-umkm-pro:hover,
+.kartu-pantai:hover,
+.galeri-grid figure:hover,
+.galeri figure:hover,
+.info > div:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(44, 87, 120, 0.35) !important;
+  box-shadow: 0 22px 44px rgba(20, 50, 74, 0.16) !important;
+}
+
+/* Gaya tag/badge di dalam kartu agar selaras */
+.kartu .tag,
+.kartu-umkm-pro .tag-coral {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--navy) !important;
+  border: 1px solid rgba(44, 87, 120, 0.16) !important;
+  box-shadow: 0 4px 12px rgba(20, 50, 74, 0.05);
+}
 
 /* ==================== RESPONSIF TABLET & HP ==================== */
 @media (max-width: 960px) {
@@ -690,89 +735,6 @@ footer.footer-aesthetic .footer-brand {
   .kartu-pantai-isi { padding: 1.15rem 1.25rem 1.3rem; }
   .kartu-pantai-isi h3 { font-size: 1.18rem; }
 
-  footer.footer-aesthetic { margin-top: 4.8rem; padding: 2.8rem 0 1.8rem; }
-  .footer-wave { top: -40px; height: 42px; }
-  .footer-sosmed { flex-direction: column; align-items: center; gap: 0.7rem; width: 100%; margin-bottom: 1.6rem; }
-  .sosmed-card { width: min(280px, 92%); padding: 0.62rem 1rem; }
-  .footer-nav { gap: 0.45rem 1rem; margin-bottom: 1.2rem; }
-  .footer-nav a { font-size: 0.68rem; letter-spacing: 0.08em; }
-  .footer-credit { font-size: 0.72rem; }
-}
-
-/* ==================== SERAGAMKAN SEMUA CARD SEPERTI GAYA "PESISIR KANIGORO" ==================== */
-
-/* Gaya seragam untuk kartu UMKM, Info, Homestay, Destinasi Pantai, Galeri, & Kotak Info Detail */
-.kartu,
-.kartu-umkm-pro,
-.kartu-pantai,
-.galeri-grid figure,
-.galeri figure,
-.info > div {
-  position: relative !important;
-  /* Background gradasi biru es lembut ke putih */
-  background: linear-gradient(145deg, #ffffff 0%, #f2f8fc 55%, #e9f3fa 100%) !important;
-  border: 1px solid rgba(44, 87, 120, 0.14) !important;
-  border-radius: 1.5rem !important;
-  /* Bayangan lembut berdimensi */
-  box-shadow: 0 14px 34px rgba(20, 50, 74, 0.07) !important;
-  overflow: hidden !important;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s ease,
-              border-color 0.3s ease !important;
-}
-
-/* Garis gradasi biru laut elegan di bagian atas setiap kartu */
-.kartu::before,
-.kartu-umkm-pro::before,
-.kartu-pantai::before,
-.galeri-grid figure::before,
-.galeri figure::before,
-.info > div::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--navy), var(--slate-blue), var(--sea));
-  z-index: 3;
-}
-
-/* Hilangkan border-top warna-warni lama agar seragam dengan garis gradasi */
-.kartu,
-.kartu-pantai,
-.info > div {
-  border-top: 1px solid rgba(44, 87, 120, 0.14) !important;
-}
-
-/* Area isi kartu destinasi pantai ikut transparan agar gradasi utama terlihat */
-.kartu-pantai-isi {
-  background: transparent !important;
-}
-
-/* Efek angkat halus saat kursor diarahkan ke kartu */
-.kartu:hover,
-.kartu-umkm-pro:hover,
-.kartu-pantai:hover,
-.galeri-grid figure:hover,
-.galeri figure:hover,
-.info > div:hover {
-  transform: translateY(-6px) !important;
-  border-color: rgba(44, 87, 120, 0.28) !important;
-  box-shadow: 0 22px 44px rgba(20, 50, 74, 0.13) !important;
-}
-
-/* Gaya tag/badge di dalam kartu agar selaras dengan tag suasana pantai */
-.kartu .tag,
-.kartu-umkm-pro .tag-coral {
-  background: rgba(255, 255, 255, 0.9) !important;
-  color: var(--navy) !important;
-  border: 1px solid rgba(44, 87, 120, 0.16) !important;
-  box-shadow: 0 4px 12px rgba(20, 50, 74, 0.05);
-}
-
-/* ==================== PENYESUAIAN RAPI DI LAYAR HP ==================== */
-@media (max-width: 720px) {
   .kartu,
   .kartu-umkm-pro,
   .kartu-pantai,
@@ -781,4 +743,10 @@ footer.footer-aesthetic .footer-brand {
   .info > div {
     border-radius: 1.25rem !important;
   }
+
+  footer.footer-aesthetic { margin-top: 4.8rem; padding: 2.8rem 0 1.8rem; }
+  .footer-wave { top: -40px; height: 42px; }
+  .footer-sosmed { flex-direction: column; align-items: center; gap: 0.7rem; width: 100%; margin-bottom: 1.6rem; }
+  .sosmed-card { width: min(280px, 92%); padding: 0.62rem 1rem; }
+  .footer-credit { font-size: 0.72rem; }
 }

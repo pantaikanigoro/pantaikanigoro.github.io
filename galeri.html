@@ -1,215 +1,225 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galeri Foto — Wisata Pantai Kalurahan Kanigoro</title>
-<meta name="description" content="Kumpulan foto suasana deretan pantai di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<!-- Versi CSS disamakan dengan index.html agar seluruh desain terbaru ikut diterapkan -->
-<link rel="stylesheet" href="style.css?v=24">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeri Foto — Wisata Pantai Kalurahan Kanigoro</title>
+  <meta name="description"
+    content="Kumpulan foto suasana deretan pantai di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
+  <!-- Versi CSS disamakan dengan index.html agar seluruh desain terbaru ikut diterapkan -->
+  <link rel="stylesheet" href="style.css?v=25">
 </head>
+
 <body>
 
-<!-- ==================== NAVBAR FLOATING GLASS PILL (TANPA BRAND) ==================== -->
-<nav id="nav">
-  <div class="wrap">
-    <ul>
-      <li><a href="index.html">Beranda</a></li>
-      <li><a href="galeri.html" class="aktif">Galeri</a></li>
-      <li><a href="umkm.html">UMKM</a></li>
-      <li><a href="info.html">Info</a></li>
-      <li><a href="homestay.html">Homestay</a></li>
-    </ul>
-  </div>
-</nav>
-
-<main class="halaman-dalam">
-  <section id="foto">
+  <!-- ==================== NAVBAR FLOATING GLASS PILL (TANPA BRAND) ==================== -->
+  <nav id="nav">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Dokumentasi Visual</span>
-        <h2>Galeri Pesisir Kanigoro</h2>
-        <div class="divider-halus"></div>
-        <p class="sub" style="margin-top: 1rem;">Kumpulan potret suasana dari berbagai pantai di Kalurahan Kanigoro.</p>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="galeri.html" class="aktif">Galeri</a></li>
+        <li><a href="umkm.html">UMKM</a></li>
+        <li><a href="info.html">Info</a></li>
+        <li><a href="homestay.html">Homestay</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="halaman-dalam">
+    <section id="foto">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Dokumentasi Visual</span>
+          <h2>Galeri Pesisir Kanigoro</h2>
+          <div class="divider-halus"></div>
+          <p class="sub" style="margin-top: 1rem;">Kumpulan potret suasana dari berbagai pantai di Kalurahan Kanigoro.
+          </p>
+        </div>
+
+        <!-- Tombol filter per pantai -->
+        <div class="filter-bar" id="filter-galeri" style="display:none"></div>
+
+        <!-- Wadah grid foto galeri -->
+        <div class="galeri-grid" id="wadah-galeri"></div>
+
+        <p class="petunjuk" id="petunjuk-galeri">Memuat galeri foto...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== LIGHTBOX FOTO (KLIK GAMBAR UNTUK PERBESAR) ==================== -->
+  <div id="lb" role="dialog" aria-label="Foto diperbesar" aria-hidden="true">
+    <button type="button" class="lb-close" id="lb-close" title="Tutup">&times;</button>
+    <div class="lb-stage" id="lb-stage">
+      <img id="lb-img" src="" alt="Foto pantai diperbesar">
+    </div>
+    <p class="lb-caption" id="lb-caption"></p>
+  </div>
+
+  <!-- ==================== FOOTER AESTHETIC (DOUBLE WAVE + LINK TIKTOK & IG RESMI) ==================== -->
+  <footer class="footer-aesthetic">
+    <!-- Ornamen ombak ganda halus -->
+    <div class="footer-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path class="wave-back" d="M0,55 C280,10 520,95 820,50 C1100,10 1280,75 1440,40 L1440,100 L0,100 Z"></path>
+        <path class="wave-front" d="M0,45 C240,95 480,10 720,50 C960,90 1200,15 1440,55 L1440,100 L0,100 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Ornamen cahaya lembut (mesh glow) -->
+    <div class="footer-glow glow-a" aria-hidden="true"></div>
+    <div class="footer-glow glow-b" aria-hidden="true"></div>
+
+    <div class="wrap footer-inner">
+      <div class="footer-brand">Wisata Pantai Kanigoro</div>
+      <p class="footer-lokasi">Kalurahan Kanigoro &middot; Kapanewon Saptosari &middot; Gunungkidul, DIY</p>
+      <p class="footer-ajak">Temukan keseruan &amp; dokumentasi terbaru kami</p>
+
+      <!-- Kartu tombol sosial media: klik langsung lari ke TikTok & Instagram -->
+      <div class="footer-sosmed">
+        <a href="https://www.tiktok.com/@kknt7_kanigoro2026" target="_blank" rel="noopener noreferrer"
+          class="sosmed-card tiktok" aria-label="Buka profil TikTok @kknt7_kanigoro2026">
+          <span class="sosmed-ikon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path
+                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z" />
+            </svg>
+          </span>
+          <span class="sosmed-info">
+            <small>TikTok</small>
+            <strong>@kknt7_kanigoro2026</strong>
+          </span>
+          <span class="sosmed-panah" aria-hidden="true">&#8599;</span>
+        </a>
+
+        <a href="https://www.instagram.com/kaniswara.notes" target="_blank" rel="noopener noreferrer"
+          class="sosmed-card instagram" aria-label="Buka profil Instagram @kaniswara.notes">
+          <span class="sosmed-ikon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path
+                d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.25-2.15a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z" />
+            </svg>
+          </span>
+          <span class="sosmed-info">
+            <small>Instagram</small>
+            <strong>@kaniswara.notes</strong>
+          </span>
+          <span class="sosmed-panah" aria-hidden="true">&#8599;</span>
+        </a>
       </div>
 
-      <!-- Tombol filter per pantai -->
-      <div class="filter-bar" id="filter-galeri" style="display:none"></div>
+      <div class="footer-divider"></div>
 
-      <!-- Wadah grid foto galeri -->
-      <div class="galeri-grid" id="wadah-galeri"></div>
-
-      <p class="petunjuk" id="petunjuk-galeri">Memuat galeri foto...</p>
+      <p class="footer-credit">
+        &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla &amp; Manda</strong>, KKN
+        Kelompok 7
+      </p>
     </div>
-  </section>
-</main>
+  </footer>
 
-<!-- ==================== LIGHTBOX FOTO (KLIK GAMBAR UNTUK PERBESAR) ==================== -->
-<div id="lb" role="dialog" aria-label="Foto diperbesar" aria-hidden="true">
-  <button type="button" class="lb-close" id="lb-close" title="Tutup">&times;</button>
-  <div class="lb-stage" id="lb-stage">
-    <img id="lb-img" src="" alt="Foto pantai diperbesar">
-  </div>
-  <p class="lb-caption" id="lb-caption"></p>
-</div>
+  <script src="sheet.js"></script>
+  <script>
+    // ==================== 1. KONTROL LIGHTBOX FOTO ====================
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
 
-<!-- ==================== FOOTER AESTHETIC (DOUBLE WAVE + LINK TIKTOK & IG RESMI) ==================== -->
-<footer class="footer-aesthetic">
-  <!-- Ornamen ombak ganda halus -->
-  <div class="footer-wave" aria-hidden="true">
-    <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
-      <path class="wave-back" d="M0,55 C280,10 520,95 820,50 C1100,10 1280,75 1440,40 L1440,100 L0,100 Z"></path>
-      <path class="wave-front" d="M0,45 C240,95 480,10 720,50 C960,90 1200,15 1440,55 L1440,100 L0,100 Z"></path>
-    </svg>
-  </div>
+    function bukaLightbox(src, caption) {
+      lbImg.src = src;
+      lbImg.alt = caption || 'Foto pantai';
+      lbCaption.textContent = caption || '';
+      lb.classList.add('buka');
+      lb.setAttribute('aria-hidden', 'false');
+    }
 
-  <!-- Ornamen cahaya lembut (mesh glow) -->
-  <div class="footer-glow glow-a" aria-hidden="true"></div>
-  <div class="footer-glow glow-b" aria-hidden="true"></div>
+    function tutupLightbox() {
+      lb.classList.remove('buka');
+      lb.setAttribute('aria-hidden', 'true');
+    }
 
-  <div class="wrap footer-inner">
-    <div class="footer-brand">Wisata Pantai Kanigoro</div>
-    <p class="footer-lokasi">Kalurahan Kanigoro &middot; Kapanewon Saptosari &middot; Gunungkidul, DIY</p>
-    <p class="footer-ajak">Temukan keseruan &amp; dokumentasi terbaru kami</p>
+    document.getElementById('lb-close').addEventListener('click', tutupLightbox);
+    lb.addEventListener('click', e => {
+      if (e.target === lb || e.target.id === 'lb-stage') tutupLightbox();
+    });
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape') tutupLightbox();
+    });
 
-    <!-- Kartu tombol sosial media: klik langsung lari ke TikTok & Instagram -->
-    <div class="footer-sosmed">
-      <a href="https://www.tiktok.com/@kknt7_kanigoro2026" target="_blank" rel="noopener noreferrer" class="sosmed-card tiktok" aria-label="Buka profil TikTok @kknt7_kanigoro2026">
-        <span class="sosmed-ikon">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
-          </svg>
-        </span>
-        <span class="sosmed-info">
-          <small>TikTok</small>
-          <strong>@kknt7_kanigoro2026</strong>
-        </span>
-        <span class="sosmed-panah" aria-hidden="true">&#8599;</span>
-      </a>
+    let semuaFoto = [];
 
-      <a href="https://www.instagram.com/kaniswara.notes" target="_blank" rel="noopener noreferrer" class="sosmed-card instagram" aria-label="Buka profil Instagram @kaniswara.notes">
-        <span class="sosmed-ikon">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.25-2.15a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/>
-          </svg>
-        </span>
-        <span class="sosmed-info">
-          <small>Instagram</small>
-          <strong>@kaniswara.notes</strong>
-        </span>
-        <span class="sosmed-panah" aria-hidden="true">&#8599;</span>
-      </a>
-    </div>
+    // ==================== 2. TAMPILKAN FOTO BERDASARKAN FILTER ====================
+    function tampilkanFoto(pantaiDipilih = 'Semua') {
+      const wadah = document.getElementById('wadah-galeri');
+      const petunjuk = document.getElementById('petunjuk-galeri');
+      const hasil = pantaiDipilih === 'Semua'
+        ? semuaFoto
+        : semuaFoto.filter(f => f.pantai.toLowerCase() === pantaiDipilih.toLowerCase());
 
-    <div class="footer-divider"></div>
+      if (hasil.length === 0) {
+        wadah.innerHTML = '';
+        petunjuk.textContent = 'Belum ada foto yang dipublikasikan untuk kategori ini.';
+        return;
+      }
 
-    <p class="footer-credit">
-      &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla &amp; Manda</strong>, KKN Kelompok 7
-    </p>
-  </div>
-</footer>
-
-<script src="sheet.js"></script>
-<script>
-// ==================== 1. KONTROL LIGHTBOX FOTO ====================
-const lb = document.getElementById('lb');
-const lbImg = document.getElementById('lb-img');
-const lbCaption = document.getElementById('lb-caption');
-
-function bukaLightbox(src, caption) {
-  lbImg.src = src;
-  lbImg.alt = caption || 'Foto pantai';
-  lbCaption.textContent = caption || '';
-  lb.classList.add('buka');
-  lb.setAttribute('aria-hidden', 'false');
-}
-
-function tutupLightbox() {
-  lb.classList.remove('buka');
-  lb.setAttribute('aria-hidden', 'true');
-}
-
-document.getElementById('lb-close').addEventListener('click', tutupLightbox);
-lb.addEventListener('click', e => {
-  if (e.target === lb || e.target.id === 'lb-stage') tutupLightbox();
-});
-addEventListener('keydown', e => {
-  if (e.key === 'Escape') tutupLightbox();
-});
-
-let semuaFoto = [];
-
-// ==================== 2. TAMPILKAN FOTO BERDASARKAN FILTER ====================
-function tampilkanFoto(pantaiDipilih = 'Semua') {
-  const wadah = document.getElementById('wadah-galeri');
-  const petunjuk = document.getElementById('petunjuk-galeri');
-  const hasil = pantaiDipilih === 'Semua'
-    ? semuaFoto
-    : semuaFoto.filter(f => f.pantai.toLowerCase() === pantaiDipilih.toLowerCase());
-
-  if (hasil.length === 0) {
-    wadah.innerHTML = '';
-    petunjuk.textContent = 'Belum ada foto yang dipublikasikan untuk kategori ini.';
-    return;
-  }
-
-  petunjuk.textContent = 'Ketuk foto mana saja untuk melihat ukuran penuh.';
-  wadah.innerHTML = hasil.map(item => `
+      petunjuk.textContent = 'Ketuk foto mana saja untuk melihat ukuran penuh.';
+      wadah.innerHTML = hasil.map(item => `
     <figure>
       <img src="${amanHTML(item.url)}" alt="${amanHTML(item.ket)}" loading="lazy" onerror="this.parentElement.remove()">
       <figcaption><strong>${amanHTML(item.pantai)}</strong> &mdash; ${amanHTML(item.ket)}</figcaption>
     </figure>
   `).join('');
 
-  // Pasang event klik untuk membuka lightbox lengkap dengan caption
-  wadah.querySelectorAll('figure').forEach(fig => {
-    const foto = fig.querySelector('img');
-    const cap = fig.querySelector('figcaption');
-    if (!foto) return;
-    foto.addEventListener('click', () => {
-      bukaLightbox(foto.src, cap ? cap.textContent : foto.alt);
-    });
-  });
-}
-
-// ==================== 3. MUAT DATA GALERI DARI GOOGLE SHEETS ====================
-async function muatGaleri() {
-  const petunjuk = document.getElementById('petunjuk-galeri');
-  try {
-    semuaFoto = await ambilGaleriPantai();
-
-    if (semuaFoto.length === 0) {
-      petunjuk.textContent = 'Galeri foto pantai sedang dalam proses pengisian.';
-      return;
+      // Pasang event klik untuk membuka lightbox lengkap dengan caption
+      wadah.querySelectorAll('figure').forEach(fig => {
+        const foto = fig.querySelector('img');
+        const cap = fig.querySelector('figcaption');
+        if (!foto) return;
+        foto.addEventListener('click', () => {
+          bukaLightbox(foto.src, cap ? cap.textContent : foto.alt);
+        });
+      });
     }
 
-    const daftarPantai = ['Semua', ...new Set(semuaFoto.map(f => f.pantai).filter(Boolean))];
-    const wadahFilter = document.getElementById('filter-galeri');
-    if (daftarPantai.length > 2) {
-      wadahFilter.style.display = 'flex';
-      wadahFilter.innerHTML = daftarPantai.map((nama, idx) => `
+    // ==================== 3. MUAT DATA GALERI DARI GOOGLE SHEETS ====================
+    async function muatGaleri() {
+      const petunjuk = document.getElementById('petunjuk-galeri');
+      try {
+        semuaFoto = await ambilGaleriPantai();
+
+        if (semuaFoto.length === 0) {
+          petunjuk.textContent = 'Galeri foto pantai sedang dalam proses pengisian.';
+          return;
+        }
+
+        const daftarPantai = ['Semua', ...new Set(semuaFoto.map(f => f.pantai).filter(Boolean))];
+        const wadahFilter = document.getElementById('filter-galeri');
+        if (daftarPantai.length > 2) {
+          wadahFilter.style.display = 'flex';
+          wadahFilter.innerHTML = daftarPantai.map((nama, idx) => `
         <button type="button" class="filter-btn ${idx === 0 ? 'aktif' : ''}" data-pantai="${amanHTML(nama)}">
           ${amanHTML(nama)}
         </button>
       `).join('');
 
-      wadahFilter.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          wadahFilter.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('aktif'));
-          btn.classList.add('aktif');
-          tampilkanFoto(btn.dataset.pantai);
-        });
-      });
+          wadahFilter.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              wadahFilter.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('aktif'));
+              btn.classList.add('aktif');
+              tampilkanFoto(btn.dataset.pantai);
+            });
+          });
+        }
+
+        tampilkanFoto('Semua');
+      } catch (err) {
+        console.warn('Gagal memuat galeri:', err);
+        petunjuk.textContent = 'Galeri foto belum dapat dimuat saat ini.';
+      }
     }
 
-    tampilkanFoto('Semua');
-  } catch (err) {
-    console.warn('Gagal memuat galeri:', err);
-    petunjuk.textContent = 'Galeri foto belum dapat dimuat saat ini.';
-  }
-}
-
-muatGaleri();
-</script>
+    muatGaleri();
+  </script>
 </body>
+
 </html>
