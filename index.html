@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
 <meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, UMKM, dan homestay di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-<link rel="stylesheet" href="style.css?v=22">
+<!-- Versi CSS dinaikkan agar browser langsung memuat desain terbaru -->
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 
-<!-- ==================== HERO SLIDESHOW OTOMATIS + ANIMASI TEKS ==================== -->
+<!-- ==================== HERO SLIDESHOW: 1 FOTO 2 SUDUT PANDANG (BUKIT & LAUT) ==================== -->
 <header class="hero foto" id="hero">
-  <!-- Wadah slide foto pantai (otomatis berganti & zoom in/out halus) -->
+  <!-- Wadah slide foto pantai (diisi otomatis oleh JS) -->
   <div class="hero-slides" id="hero-slides"></div>
 
-  <!-- Overlay gradasi elegan agar teks putih selalu kontras & jelas -->
+  <!-- Overlay gradasi elegan agar teks putih kontras & air laut tetap segar -->
   <div class="hero-overlay"></div>
 
   <!-- Konten teks utama hero -->
@@ -38,15 +39,15 @@
     </div>
   </div>
 
-  <!-- Tombol navigasi panah kiri & kanan (muncul otomatis jika foto > 1) -->
+  <!-- Tombol navigasi panah (disembunyikan via CSS agar tampilan bersih) -->
   <button class="hero-nav prev" id="hero-prev" aria-label="Foto sebelumnya">&#10094;</button>
   <button class="hero-nav next" id="hero-next" aria-label="Foto berikutnya">&#10095;</button>
 
-  <!-- Indikator titik (dots) simetris di tengah bawah -->
+  <!-- Indikator pearl dot minimalis di tengah bawah hero -->
   <div class="hero-dots" id="hero-dots"></div>
 </header>
 
-<!-- ==================== NAVBAR RAPI DI TENGAH (TANPA TULISAN BRAND) ==================== -->
+<!-- ==================== NAVBAR FLOATING GLASS PILL (TANPA BRAND) ==================== -->
 <nav id="nav">
   <div class="wrap">
     <ul>
@@ -60,7 +61,7 @@
 </nav>
 
 <main>
-  <!-- ==================== BAR CUACA, SUNSET & TINGGI OMBAK ==================== -->
+  <!-- ==================== BAR CUACA, SUNSET & TINGGI OMBAK REAL-TIME ==================== -->
   <div class="wrap cuaca-wrap">
     <div class="cuaca-bar" id="cuaca-bar">
       <div class="cuaca-pill">
@@ -78,39 +79,39 @@
     </div>
   </div>
 
- <!-- ==================== TENTANG PESISIR KANIGORO (ESTETIK & RAPI) ==================== -->
-<section id="tentang" class="narasi-modern">
-  <div class="wrap">
-    <div class="tentang-box">
-      <!-- Ornamen cahaya lembut di sudut kartu agar tidak terlihat kosong -->
-      <div class="tentang-glow glow-kiri"></div>
-      <div class="tentang-glow glow-kanan"></div>
+  <!-- ==================== TENTANG PESISIR KANIGORO (ESTETIK & RAPI) ==================== -->
+  <section id="tentang" class="narasi-modern">
+    <div class="wrap">
+      <div class="tentang-box">
+        <!-- Ornamen cahaya lembut di sudut kartu agar tidak terlihat kosong -->
+        <div class="tentang-glow glow-kiri"></div>
+        <div class="tentang-glow glow-kanan"></div>
 
-      <div class="tentang-inner">
-        <div class="section-head tentang-head">
-          <span class="eyebrow">Jelajahi Pesisir Selatan</span>
-          <h2>Pesisir Kanigoro</h2>
-          <div class="divider-halus"></div>
-        </div>
+        <div class="tentang-inner">
+          <div class="section-head tentang-head">
+            <span class="eyebrow">Jelajahi Pesisir Selatan</span>
+            <h2>Pesisir Kanigoro</h2>
+            <div class="divider-halus"></div>
+          </div>
 
-        <!-- Narasi utama dengan kutipan estetik tipis -->
-        <div class="tentang-teks">
-          <p class="lead">Kalurahan Kanigoro di Kapanewon Saptosari menyimpan gugusan pantai selatan Gunungkidul dengan karakter yang beragam—mulai dari teluk nelayan yang tenang, pantai pasir putih yang landai, hingga tebing-tebing karang alami yang menghadap langsung ke Samudra Hindia.</p>
-          <p>Pilih salah satu dari enam destinasi pantai di bawah ini untuk melihat cerita lengkap, galeri foto, tarif tiket dan parkir, QR petunjuk arah, serta kontak pengelola dan UMKM warga setempat.</p>
-        </div>
+          <!-- Narasi utama -->
+          <div class="tentang-teks">
+            <p class="lead">Kalurahan Kanigoro di Kapanewon Saptosari menyimpan gugusan pantai selatan Gunungkidul dengan karakter yang beragam—mulai dari teluk nelayan yang tenang, pantai pasir putih yang landai, hingga tebing-tebing karang alami yang menghadap langsung ke Samudra Hindia.</p>
+            <p>Pilih salah satu dari enam destinasi pantai di bawah ini untuk melihat cerita lengkap, galeri foto, tarif tiket dan parkir, QR petunjuk arah, serta kontak pengelola dan UMKM warga setempat.</p>
+          </div>
 
-        <!-- Deretan tag suasana pantai (ringan, estetik, membuat kartu tidak kosong) -->
-        <div class="suasana-tags">
-          <span>Teluk Nelayan</span>
-          <span>Pasir Putih</span>
-          <span>Tebing Karang</span>
-          <span>Sunset Pesisir</span>
-          <span>Kuliner Lokal</span>
+          <!-- Deretan tag suasana pantai -->
+          <div class="suasana-tags">
+            <span>Teluk Nelayan</span>
+            <span>Pasir Putih</span>
+            <span>Tebing Karang</span>
+            <span>Sunset Pesisir</span>
+            <span>Kuliner Lokal</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
   <!-- ==================== DAFTAR 6 DESTINASI PANTAI ==================== -->
   <section id="daftar-pantai">
@@ -144,31 +145,25 @@
 
 <!-- ==================== FOOTER AESTHETIC (DOUBLE WAVE + LINK TIKTOK & IG RESMI) ==================== -->
 <footer class="footer-aesthetic">
-  <!-- Ornamen ombak ganda halus sebagai transisi dari halaman ke footer -->
+  <!-- Ornamen ombak ganda halus -->
   <div class="footer-wave" aria-hidden="true">
     <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
-      <!-- Lapisan ombak belakang (transparan lembut) -->
       <path class="wave-back" d="M0,55 C280,10 520,95 820,50 C1100,10 1280,75 1440,40 L1440,100 L0,100 Z"></path>
-      <!-- Lapisan ombak depan (menyatu dengan warna footer) -->
       <path class="wave-front" d="M0,45 C240,95 480,10 720,50 C960,90 1200,15 1440,55 L1440,100 L0,100 Z"></path>
     </svg>
   </div>
 
-  <!-- Ornamen cahaya lembut (mesh glow) agar latar tidak datar -->
+  <!-- Ornamen cahaya lembut (mesh glow) -->
   <div class="footer-glow glow-a" aria-hidden="true"></div>
   <div class="footer-glow glow-b" aria-hidden="true"></div>
 
   <div class="wrap footer-inner">
-    <!-- Judul brand tetap pakai font Allura -->
     <div class="footer-brand">Wisata Pantai Kanigoro</div>
     <p class="footer-lokasi">Kalurahan Kanigoro &middot; Kapanewon Saptosari &middot; Gunungkidul, DIY</p>
-
-    <!-- Label kecil ajakan stalking sosial media -->
     <p class="footer-ajak">Temukan keseruan &amp; dokumentasi terbaru kami</p>
 
     <!-- Kartu tombol sosial media: klik langsung lari ke TikTok & Instagram -->
     <div class="footer-sosmed">
-      <!-- Tombol TikTok resmi @kknt7_kanigoro2026 -->
       <a href="https://www.tiktok.com/@kknt7_kanigoro2026" target="_blank" rel="noopener noreferrer" class="sosmed-card tiktok" aria-label="Buka profil TikTok @kknt7_kanigoro2026">
         <span class="sosmed-ikon">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -182,7 +177,6 @@
         <span class="sosmed-panah" aria-hidden="true">&#8599;</span>
       </a>
 
-      <!-- Tombol Instagram resmi @kaniswara.notes -->
       <a href="https://www.instagram.com/kaniswara.notes" target="_blank" rel="noopener noreferrer" class="sosmed-card instagram" aria-label="Buka profil Instagram @kaniswara.notes">
         <span class="sosmed-ikon">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -208,7 +202,6 @@
 
     <div class="footer-divider"></div>
 
-    <!-- Baris copyright & kredit -->
     <p class="footer-credit">
       &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla &amp; Manda</strong>, KKN Kelompok 7
     </p>
@@ -217,18 +210,17 @@
 
 <script src="sheet.js"></script>
 <script>
-
 // ==================== 1. SLIDESHOW HERO: 1 FOTO, 2 SUDUT PANDANG (BUKIT & LAUT) ====================
 const daftarFotoHero = [
   {
     src: 'assets/hero.jpg?v=2',
-    posisi: 'center 55%', // Slide 1: seimbang (bukit, awan, dan tepi laut pas seperti contoh)
+    posisi: 'center 55%', // Slide 1: seimbang (bukit, awan, dan tepi laut)
     anim: 'in',           // Efek zoom in halus
     alt: 'Bukit Pesisir Kalurahan Kanigoro'
   },
   {
     src: 'assets/hero.jpg?v=2',
-    posisi: 'center 92%', // Slide 2: diturunkan ke bawah agar air laut jernihnya menonjol
+    posisi: 'center 92%', // Slide 2: diturunkan ke bawah agar air laut jernihnya terlihat
     anim: 'out',          // Efek zoom out halus
     alt: 'Air Laut Jernih Pesisir Kanigoro'
   }
@@ -250,11 +242,9 @@ function inisialisasiHeroSlideshow() {
     const slide = document.createElement('div');
     slide.className = 'hero-slide' + (idx === 0 ? ' aktif' : '');
     slide.dataset.anim = item.anim;
-    // Set posisi gambar per slide agar Slide 1 = bukit, Slide 2 = laut
     slide.innerHTML = `<img src="${item.src}" alt="${item.alt}" style="object-position: ${item.posisi} !important;">`;
     slidesWrap.appendChild(slide);
 
-    // Buat indikator geseran (dash progress) di tengah bawah hero
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'hero-dot' + (idx === 0 ? ' aktif' : '');
@@ -266,7 +256,6 @@ function inisialisasiHeroSlideshow() {
     dotsWrap.appendChild(dot);
   });
 
-  // Tampilkan indikator geseran saja (tanpa tombol panah kiri/kanan)
   dotsWrap.style.display = 'flex';
   resetTimerHero();
 }
@@ -290,16 +279,6 @@ function resetTimerHero() {
     if (slides.length > 1) tampilkanSlide(heroIndex + 1);
   }, 6000);
 }
-
-// Navigasi manual panah kiri & kanan
-document.getElementById('hero-prev').addEventListener('click', () => {
-  tampilkanSlide(heroIndex - 1);
-  resetTimerHero();
-});
-document.getElementById('hero-next').addEventListener('click', () => {
-  tampilkanSlide(heroIndex + 1);
-  resetTimerHero();
-});
 
 // ==================== 2. LIGHTBOX SEDERHANA & BERSIH ====================
 const lbEl = document.getElementById('lb');
@@ -413,8 +392,7 @@ async function muatBerandaPantai() {
   }
 }
 
-inisialisasiHeroSlideshow();
-// Animasi teks berganti otomatis pada subjudul hero
+// ==================== 5. ANIMASI TEKS SUBJUDUL HERO ====================
 const daftarTeksHero = [
   '6 Destinasi Pantai Eksotis',
   'Pantai Midodaren',
@@ -437,9 +415,11 @@ if (elTeksJalan) {
     }, 380);
   }, 2800);
 }
+
+// Jalankan semua fungsi utama
+inisialisasiHeroSlideshow();
 muatCuacaKanigoro();
 muatBerandaPantai();
-
 </script>
 </body>
 </html>
