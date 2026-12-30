@@ -14,16 +14,16 @@
 
   <!-- ==================== NAVBAR FLOATING GLASS PILL (TANPA BRAND) ==================== -->
   <nav id="nav">
-  <div class="wrap">
-    <ul>
-      <li><a href="index.html">Beranda</a></li>
-      <li><a href="galeri.html">Galeri</a></li>
-      <li><a href="umkm.html" class="aktif">UMKM</a></li> <!-- class="aktif" pindah ke sini -->
-      <li><a href="homestay.html">Homestay</a></li>
-      <li><a href="info.html">Info</a></li> <!-- hapus class="aktif" dari sini -->
-    </ul>
-  </div>
-</nav>
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="umkm.html" class="aktif">UMKM</a></li> <!-- class="aktif" pindah ke sini -->
+        <li><a href="homestay.html">Homestay</a></li>
+        <li><a href="info.html">Info</a></li> <!-- hapus class="aktif" dari sini -->
+      </ul>
+    </div>
+  </nav>
 
   <main class="halaman-dalam">
     <section id="umkm">
@@ -158,7 +158,7 @@
         <span class="tag">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}${labelLokasi}</span>
         <h3>${amanHTML(item.nama)}</h3>
         <p>${amanHTML(item.menu).replace(/\n/g, '<br>')}</p>
-        ${linkWA ? `<a href="${linkWA}" target="_blank" rel="noopener">Hubungi via WhatsApp &rarr;</a>` : ''}
+        ${linkWA ? `<a href="${linkWA}" target="_blank" rel="noopener">Hubungi via WhatsApp </a>` : ''}
       </article>
     `;
       }).join('');

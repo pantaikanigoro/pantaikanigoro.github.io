@@ -334,8 +334,8 @@ h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.75rem, 3.2vw, 2.
   margin-top: 0 !important;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.56rem 1.2rem;
+  justify-content: center;
+  padding: 0.56rem 1.3rem;
   border-radius: 999px;
   background: linear-gradient(135deg, #1b4d70 0%, #2c6d96 100%);
   color: #ffffff !important;
@@ -344,9 +344,9 @@ h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.75rem, 3.2vw, 2.
   letter-spacing: 0.08em;
   text-transform: uppercase;
   box-shadow: 0 8px 18px rgba(20, 50, 74, 0.2);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, gap 0.25s ease, background 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
-.kartu-pantai:hover .tautan { gap: 0.65rem; background: linear-gradient(135deg, #25648e 0%, #3a85b3 100%); transform: translateY(-2px); }
+.kartu-pantai:hover .tautan { background: linear-gradient(135deg, #25648e 0%, #3a85b3 100%); transform: translateY(-2px); }
 
 .kartu-qr-mini {
   display: flex;
@@ -390,26 +390,28 @@ a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: v
 .fasilitas-list li { position: relative; padding-left: 1.1rem; font-size: 0.86rem; font-weight: 400; line-height: 1.5; color: var(--ink); }
 .fasilitas-list li::before { content: ''; position: absolute; left: 0; top: 0.52em; width: 6px; height: 6px; border-radius: 50%; background: var(--slate-blue); }
 
-/* ==================== KARTU INFO PANTAI (JUDUL ATAS, HARGA BAWAH, POIN FASILITAS, TOMBOL) ==================== */
+/* ==================== KARTU INFO PANTAI (JUDUL CENTER & LEBIH BESAR, TOMBOL TANPA PANAH) ==================== */
 .kartu-info-pantai h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 1.28rem !important;
+  font-size: 1.58rem !important;
+  font-weight: 700;
+  text-align: center;
   color: var(--navy);
-  margin-bottom: 0.1rem;
+  margin-bottom: 0.15rem;
 }
 .tag-tiket {
   display: inline-block;
-  align-self: flex-start;
+  align-self: center;
   font-size: 0.72rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em;
   color: #14324a !important;
   background: #ffffff !important;
   border: 1px solid rgba(44, 87, 120, 0.2) !important;
-  padding: 0.3rem 0.9rem !important;
+  padding: 0.3rem 0.95rem !important;
   border-radius: 999px !important;
   box-shadow: 0 4px 10px rgba(20, 50, 74, 0.06);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.65rem;
 }
 .info-rincian {
   display: grid;
@@ -424,24 +426,24 @@ a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: v
 .kartu-btn-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 0.9rem;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
 }
 .btn-kartu {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.5rem 1.05rem;
+  padding: 0.54rem 1.25rem;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-decoration: none !important;
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 .btn-maps {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--navy) !important;
   border: 1px solid rgba(44, 87, 120, 0.24);
   box-shadow: 0 4px 12px rgba(20, 50, 74, 0.06);

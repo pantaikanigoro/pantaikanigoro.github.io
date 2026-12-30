@@ -8,7 +8,7 @@
   <meta name="description"
     content="Informasi lengkap, galeri foto, tarif tiket, kontak pengelola, dan UMKM di pantai Kalurahan Kanigoro.">
   <!-- Versi CSS v=26 -->
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
 </head>
 
 <body>
@@ -296,7 +296,7 @@
             <span class="tag">${amanHTML(u.kategori || 'UMKM')}</span>
             <h3>${amanHTML(u.nama)}</h3>
             <p>${amanHTML(u.menu).replace(/\n/g, '<br>')}</p>
-            ${linkWa ? `<a href="${linkWa}" target="_blank" rel="noopener">Hubungi via WhatsApp &rarr;</a>` : ''}
+            ${linkWa ? `<a href="${linkWa}" target="_blank" rel="noopener">Hubungi via WhatsApp </a>` : ''}
           </article>
         `;
           }).join('');
