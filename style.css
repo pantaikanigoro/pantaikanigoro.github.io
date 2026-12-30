@@ -390,7 +390,7 @@ a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: v
 .fasilitas-list li { position: relative; padding-left: 1.1rem; font-size: 0.86rem; font-weight: 400; line-height: 1.5; color: var(--ink); }
 .fasilitas-list li::before { content: ''; position: absolute; left: 0; top: 0.52em; width: 6px; height: 6px; border-radius: 50%; background: var(--slate-blue); }
 
-/* ==================== KARTU INFO PANTAI (JUDUL CENTER & LEBIH BESAR, TOMBOL TANPA PANAH) ==================== */
+/* ==================== KARTU INFO PANTAI (JUDUL CENTER, HARGA SEJAJAR DI TENGAH, TOMBOL TANPA PANAH) ==================== */
 .kartu-info-pantai h3 {
   font-family: 'Playfair Display', serif;
   font-size: 1.58rem !important;
@@ -399,9 +399,14 @@ a.kembali:hover { background: var(--slate-blue); color: #ffffff; border-color: v
   color: var(--navy);
   margin-bottom: 0.15rem;
 }
+.kartu-info-pantai .tag.tag-tiket,
+.kartu .tag.tag-tiket,
 .tag-tiket {
-  display: inline-block;
-  align-self: center;
+  display: inline-block !important;
+  align-self: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
   font-size: 0.72rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em;
