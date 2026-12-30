@@ -1,373 +1,352 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
-  <meta name="description"
-    content="Portal resmi informasi wisata pantai, galeri foto, UMKM, dan homestay di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-  <!-- Versi CSS dinaikkan agar browser langsung memuat desain terbaru -->
-  <link rel="stylesheet" href="style.css?v=25">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisata Pantai Kalurahan Kanigoro — Saptosari, Gunungkidul</title>
+<meta name="description" content="Portal resmi informasi wisata pantai, galeri foto, UMKM, dan homestay di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
+<!-- Versi CSS v=26 agar browser langsung memuat desain terbaru -->
+<link rel="stylesheet" href="style.css?v=26">
 </head>
-
 <body>
 
-  <!-- ==================== HERO SLIDESHOW: 1 FOTO 2 SUDUT PANDANG (BUKIT & LAUT) ==================== -->
-  <header class="hero foto" id="hero">
-    <!-- Wadah slide foto pantai (diisi otomatis oleh JS) -->
-    <div class="hero-slides" id="hero-slides"></div>
+<!-- ==================== HERO SLIDESHOW: 1 FOTO 2 SUDUT PANDANG (BUKIT & LAUT) ==================== -->
+<header class="hero foto" id="hero">
+  <div class="hero-slides" id="hero-slides"></div>
+  <div class="hero-overlay"></div>
 
-    <!-- Overlay gradasi elegan agar teks putih kontras & air laut tetap segar -->
-    <div class="hero-overlay"></div>
+  <div class="wrap hero-content">
+    <span class="hero-badge">Gunungkidul &middot; Yogyakarta</span>
+    <h1 class="hero-judul">Wisata Pantai Kanigoro</h1>
 
-    <!-- Konten teks utama hero -->
-    <div class="wrap hero-content">
-      <span class="hero-badge">Gunungkidul &middot; Yogyakarta</span>
-      <h1 class="hero-judul">Wisata Pantai Kanigoro</h1>
-
-      <!-- Subjudul dengan animasi teks pantai berganti otomatis -->
-      <div class="hero-rotator">
-        <span class="hero-static">Pesisir Saptosari &middot;</span>
-        <span class="hero-dynamic" id="hero-teks-jalan">6 Destinasi Pantai Eksotis</span>
-      </div>
-
-      <div class="hero-aksi">
-        <a href="#daftar-pantai" class="tombol tombol-hero-utama">
-          <span>Jelajahi Pantai</span>
-        </a>
-        <a href="galeri.html" class="tombol tombol-hero-garis">
-          <span>Lihat Galeri</span>
-        </a>
-      </div>
+    <div class="hero-rotator">
+      <span class="hero-static">Pesisir Saptosari &middot;</span>
+      <span class="hero-dynamic" id="hero-teks-jalan">6 Destinasi Pantai Eksotis</span>
     </div>
 
-    <!-- Tombol navigasi panah (disembunyikan via CSS agar tampilan bersih) -->
-    <button class="hero-nav prev" id="hero-prev" aria-label="Foto sebelumnya">&#10094;</button>
-    <button class="hero-nav next" id="hero-next" aria-label="Foto berikutnya">&#10095;</button>
+    <div class="hero-aksi">
+      <a href="#daftar-pantai" class="tombol tombol-hero-utama">
+        <span>Jelajahi Pantai</span>
+      </a>
+      <a href="galeri.html" class="tombol tombol-hero-garis">
+        <span>Lihat Galeri</span>
+      </a>
+    </div>
+  </div>
 
-    <!-- Indikator pearl dot minimalis di tengah bawah hero -->
-    <div class="hero-dots" id="hero-dots"></div>
-  </header>
+  <button class="hero-nav prev" id="hero-prev" aria-label="Foto sebelumnya">&#10094;</button>
+  <button class="hero-nav next" id="hero-next" aria-label="Foto berikutnya">&#10095;</button>
+  <div class="hero-dots" id="hero-dots"></div>
+</header>
 
-  <!-- ==================== NAVBAR FLOATING GLASS PILL (TANPA BRAND) ==================== -->
-  <nav id="nav">
+<!-- ==================== NAVBAR FLOATING GLASS PILL ==================== -->
+<nav id="nav">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html" class="aktif">Beranda</a></li>
+      <li><a href="galeri.html">Galeri</a></li>
+      <li><a href="umkm.html">UMKM</a></li>
+      <li><a href="info.html">Info</a></li>
+      <li><a href="homestay.html">Homestay</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== BAR CUACA, SUNSET & TINGGI OMBAK REAL-TIME ==================== -->
+  <div class="wrap cuaca-wrap">
+    <div class="cuaca-bar" id="cuaca-bar">
+      <div class="cuaca-pill">
+        <span class="pulse-dot"></span>
+        <span id="cuaca-suhu">Memuat suhu...</span>
+      </div>
+      <div class="cuaca-pill">
+        <span class="pill-ikon">🌅</span>
+        <span id="cuaca-sunset">Memuat sunset...</span>
+      </div>
+      <div class="cuaca-pill" id="pill-ombak">
+        <span class="pill-ikon">🌊</span>
+        <span id="cuaca-ombak">Memuat tinggi ombak...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TENTANG PESISIR KANIGORO ==================== -->
+  <section id="tentang" class="narasi-modern">
     <div class="wrap">
-      <ul>
-        <li><a href="index.html" class="aktif">Beranda</a></li>
-        <li><a href="galeri.html">Galeri</a></li>
-        <li><a href="umkm.html">UMKM</a></li>
-        <li><a href="info.html">Info</a></li>
-        <li><a href="homestay.html">Homestay</a></li>
-      </ul>
-    </div>
-  </nav>
+      <div class="tentang-box">
+        <div class="tentang-glow glow-kiri"></div>
+        <div class="tentang-glow glow-kanan"></div>
 
-  <main>
-    <!-- ==================== BAR CUACA, SUNSET & TINGGI OMBAK REAL-TIME ==================== -->
-    <div class="wrap cuaca-wrap">
-      <div class="cuaca-bar" id="cuaca-bar">
-        <div class="cuaca-pill">
-          <span class="pulse-dot"></span>
-          <span id="cuaca-suhu">Memuat suhu...</span>
-        </div>
-        <div class="cuaca-pill">
-          <span class="pill-ikon">🌅</span>
-          <span id="cuaca-sunset">Memuat sunset...</span>
-        </div>
-        <div class="cuaca-pill" id="pill-ombak">
-          <span class="pill-ikon">🌊</span>
-          <span id="cuaca-ombak">Memuat tinggi ombak...</span>
-        </div>
-      </div>
-    </div>
+        <div class="tentang-inner">
+          <div class="section-head tentang-head">
+            <span class="eyebrow">Jelajahi Pesisir Selatan</span>
+            <h2>Pesisir Kanigoro</h2>
+            <div class="divider-halus"></div>
+          </div>
 
-    <!-- ==================== TENTANG PESISIR KANIGORO (ESTETIK & RAPI) ==================== -->
-    <section id="tentang" class="narasi-modern">
-      <div class="wrap">
-        <div class="tentang-box">
-          <!-- Ornamen cahaya lembut di sudut kartu agar tidak terlihat kosong -->
-          <div class="tentang-glow glow-kiri"></div>
-          <div class="tentang-glow glow-kanan"></div>
+          <div class="tentang-teks">
+            <p class="lead">Kalurahan Kanigoro di Kapanewon Saptosari menyimpan gugusan pantai selatan Gunungkidul dengan karakter yang beragam—mulai dari teluk nelayan yang tenang, pantai pasir putih yang landai, hingga tebing-tebing karang alami yang menghadap langsung ke Samudra Hindia.</p>
+            <p>Pilih salah satu dari enam destinasi pantai di bawah ini untuk melihat cerita lengkap, galeri foto, tarif tiket dan parkir, QR petunjuk arah, serta kontak pengelola dan UMKM warga setempat.</p>
+          </div>
 
-          <div class="tentang-inner">
-            <div class="section-head tentang-head">
-              <span class="eyebrow">Jelajahi Pesisir Selatan</span>
-              <h2>Pesisir Kanigoro</h2>
-              <div class="divider-halus"></div>
-            </div>
-
-            <!-- Narasi utama -->
-            <div class="tentang-teks">
-              <p class="lead">Kalurahan Kanigoro di Kapanewon Saptosari menyimpan gugusan pantai selatan Gunungkidul
-                dengan karakter yang beragam—mulai dari teluk nelayan yang tenang, pantai pasir putih yang landai,
-                hingga tebing-tebing karang alami yang menghadap langsung ke Samudra Hindia.</p>
-              <p>Pilih salah satu dari enam destinasi pantai di bawah ini untuk melihat cerita lengkap, galeri foto,
-                tarif tiket dan parkir, QR petunjuk arah, serta kontak pengelola dan UMKM warga setempat.</p>
-            </div>
-
-            <!-- Deretan tag suasana pantai -->
-            <div class="suasana-tags">
-              <span>Teluk Nelayan</span>
-              <span>Pasir Putih</span>
-              <span>Tebing Karang</span>
-              <span>Sunset Pesisir</span>
-              <span>Kuliner Lokal</span>
-            </div>
+          <div class="suasana-tags">
+            <span>Teluk Nelayan</span>
+            <span>Pasir Putih</span>
+            <span>Tebing Karang</span>
+            <span>Sunset Pesisir</span>
+            <span>Kuliner Lokal</span>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- ==================== DAFTAR 6 DESTINASI PANTAI ==================== -->
-    <section id="daftar-pantai">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">6 Pilihan Wisata</span>
-          <h2>Destinasi Pantai</h2>
-          <p class="sub" id="sub-pantai">Memuat daftar pantai wisata di Kalurahan Kanigoro...</p>
-          <div class="divider-halus"></div>
-        </div>
-
-        <div class="pantai-grid" id="wadah-pantai">
-          <article class="kartu">
-            <span class="tag">Memuat...</span>
-            <h3>Mengambil data pantai</h3>
-            <p>Mohon tunggu sebentar.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== LIGHTBOX FOTO (KLIK GAMBAR UNTUK PERBESAR) ==================== -->
-  <div id="lb" aria-hidden="true">
-    <button type="button" class="lb-close" id="lb-close" title="Tutup">&times;</button>
-    <div class="lb-stage" id="lb-stage">
-      <img id="lb-img" src="" alt="Perbesar foto pantai">
     </div>
-    <p class="lb-caption" id="lb-caption"></p>
+  </section>
+
+  <!-- ==================== DAFTAR 6 DESTINASI PANTAI ==================== -->
+  <section id="daftar-pantai">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">6 Pilihan Wisata</span>
+        <h2>Destinasi Pantai</h2>
+        <p class="sub" id="sub-pantai">Memuat daftar pantai wisata di Kalurahan Kanigoro...</p>
+        <div class="divider-halus"></div>
+      </div>
+
+      <div class="pantai-grid" id="wadah-pantai">
+        <article class="kartu">
+          <span class="tag">Memuat...</span>
+          <h3>Mengambil data pantai</h3>
+          <p>Mohon tunggu sebentar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== LIGHTBOX FOTO & QR ==================== -->
+<div id="lb" aria-hidden="true">
+  <button type="button" class="lb-close" id="lb-close" title="Tutup">&times;</button>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" src="" alt="Perbesar foto pantai">
+  </div>
+  <p class="lb-caption" id="lb-caption"></p>
+</div>
+
+<!-- ==================== FOOTER AESTHETIC (DOUBLE WAVE + LINK TIKTOK & IG) ==================== -->
+<footer class="footer-aesthetic">
+  <div class="footer-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path class="wave-back" d="M0,55 C280,10 520,95 820,50 C1100,10 1280,75 1440,40 L1440,100 L0,100 Z"></path>
+      <path class="wave-front" d="M0,45 C240,95 480,10 720,50 C960,90 1200,15 1440,55 L1440,100 L0,100 Z"></path>
+    </svg>
   </div>
 
-  <!-- ==================== FOOTER AESTHETIC (DOUBLE WAVE + LINK TIKTOK & IG RESMI) ==================== -->
-  <footer class="footer-aesthetic">
-    <!-- Ornamen ombak ganda halus -->
-    <div class="footer-wave" aria-hidden="true">
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path class="wave-back" d="M0,55 C280,10 520,95 820,50 C1100,10 1280,75 1440,40 L1440,100 L0,100 Z"></path>
-        <path class="wave-front" d="M0,45 C240,95 480,10 720,50 C960,90 1200,15 1440,55 L1440,100 L0,100 Z"></path>
-      </svg>
+  <div class="footer-glow glow-a" aria-hidden="true"></div>
+  <div class="footer-glow glow-b" aria-hidden="true"></div>
+
+  <div class="wrap footer-inner">
+    <div class="footer-brand">Wisata Pantai Kanigoro</div>
+    <p class="footer-lokasi">Kalurahan Kanigoro &middot; Kapanewon Saptosari &middot; Gunungkidul, DIY</p>
+    <p class="footer-ajak">Temukan keseruan &amp; dokumentasi terbaru kami</p>
+
+    <div class="footer-sosmed">
+      <a href="https://www.tiktok.com/@kknt7_kanigoro2026" target="_blank" rel="noopener noreferrer" class="sosmed-card tiktok" aria-label="Buka profil TikTok @kknt7_kanigoro2026">
+        <span class="sosmed-ikon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
+          </svg>
+        </span>
+        <span class="sosmed-info">
+          <small>TikTok</small>
+          <strong>@kknt7_kanigoro2026</strong>
+        </span>
+        <span class="sosmed-panah" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <a href="https://www.instagram.com/kaniswara.notes" target="_blank" rel="noopener noreferrer" class="sosmed-card instagram" aria-label="Buka profil Instagram @kaniswara.notes">
+        <span class="sosmed-ikon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.25-2.15a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/>
+          </svg>
+        </span>
+        <span class="sosmed-info">
+          <small>Instagram</small>
+          <strong>@kaniswara.notes</strong>
+        </span>
+        <span class="sosmed-panah" aria-hidden="true">&#8599;</span>
+      </a>
     </div>
 
-    <!-- Ornamen cahaya lembut (mesh glow) -->
-    <div class="footer-glow glow-a" aria-hidden="true"></div>
-    <div class="footer-glow glow-b" aria-hidden="true"></div>
+    <div class="footer-divider"></div>
 
-    <div class="wrap footer-inner">
-      <div class="footer-brand">Wisata Pantai Kanigoro</div>
-      <p class="footer-lokasi">Kalurahan Kanigoro &middot; Kapanewon Saptosari &middot; Gunungkidul, DIY</p>
-      <p class="footer-ajak">Temukan keseruan &amp; dokumentasi terbaru kami</p>
+    <p class="footer-credit">
+      &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla &amp; Manda</strong>, KKN Kelompok 7
+    </p>
+  </div>
+</footer>
 
-      <!-- Kartu tombol sosial media: klik langsung lari ke TikTok & Instagram -->
-      <div class="footer-sosmed">
-        <a href="https://www.tiktok.com/@kknt7_kanigoro2026" target="_blank" rel="noopener noreferrer"
-          class="sosmed-card tiktok" aria-label="Buka profil TikTok @kknt7_kanigoro2026">
-          <span class="sosmed-ikon">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-              <path
-                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z" />
-            </svg>
-          </span>
-          <span class="sosmed-info">
-            <small>TikTok</small>
-            <strong>@kknt7_kanigoro2026</strong>
-          </span>
-          <span class="sosmed-panah" aria-hidden="true">&#8599;</span>
-        </a>
+<script src="sheet.js"></script>
+<script>
+// ==================== 1. SLIDESHOW HERO: 1 FOTO, 2 SUDUT PANDANG ====================
+const daftarFotoHero = [
+  {
+    src: 'assets/hero.jpg?v=2',
+    posisi: 'center 55%',
+    anim: 'in',
+    alt: 'Bukit Pesisir Kalurahan Kanigoro'
+  },
+  {
+    src: 'assets/hero.jpg?v=2',
+    posisi: 'center 92%',
+    anim: 'out',
+    alt: 'Air Laut Jernih Pesisir Kanigoro'
+  }
+];
 
-        <a href="https://www.instagram.com/kaniswara.notes" target="_blank" rel="noopener noreferrer"
-          class="sosmed-card instagram" aria-label="Buka profil Instagram @kaniswara.notes">
-          <span class="sosmed-ikon">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-              <path
-                d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.25-2.15a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z" />
-            </svg>
-          </span>
-          <span class="sosmed-info">
-            <small>Instagram</small>
-            <strong>@kaniswara.notes</strong>
-          </span>
-          <span class="sosmed-panah" aria-hidden="true">&#8599;</span>
-        </a>
-      </div>
+let heroIndex = 0;
+let heroTimer = null;
 
-      <div class="footer-divider"></div>
+function inisialisasiHeroSlideshow() {
+  const slidesWrap = document.getElementById('hero-slides');
+  const dotsWrap = document.getElementById('hero-dots');
+  if (!slidesWrap || !dotsWrap) return;
 
-      <p class="footer-credit">
-        &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla &amp; Manda</strong>, KKN
-        Kelompok 7
-      </p>
-    </div>
-  </footer>
+  slidesWrap.innerHTML = '';
+  dotsWrap.innerHTML = '';
 
-  <script src="sheet.js"></script>
-  <script>
-    // ==================== 1. SLIDESHOW HERO: 1 FOTO, 2 SUDUT PANDANG (BUKIT & LAUT) ====================
-    const daftarFotoHero = [
-      {
-        src: 'assets/hero.jpg?v=2',
-        posisi: 'center 55%', // Slide 1: seimbang (bukit, awan, dan tepi laut)
-        anim: 'in',           // Efek zoom in halus
-        alt: 'Bukit Pesisir Kalurahan Kanigoro'
-      },
-      {
-        src: 'assets/hero.jpg?v=2',
-        posisi: 'center 92%', // Slide 2: diturunkan ke bawah agar air laut jernihnya terlihat
-        anim: 'out',          // Efek zoom out halus
-        alt: 'Air Laut Jernih Pesisir Kanigoro'
-      }
-    ];
+  daftarFotoHero.forEach((item, idx) => {
+    const slide = document.createElement('div');
+    slide.className = 'hero-slide' + (idx === 0 ? ' aktif' : '');
+    slide.dataset.anim = item.anim;
+    slide.innerHTML = `<img src="${item.src}" alt="${item.alt}" style="object-position: ${item.posisi} !important;">`;
+    slidesWrap.appendChild(slide);
 
-    let heroIndex = 0;
-    let heroTimer = null;
-
-    // Membuat 2 slide dari 1 foto yang sama dengan posisi crop berbeda
-    function inisialisasiHeroSlideshow() {
-      const slidesWrap = document.getElementById('hero-slides');
-      const dotsWrap = document.getElementById('hero-dots');
-      if (!slidesWrap || !dotsWrap) return;
-
-      slidesWrap.innerHTML = '';
-      dotsWrap.innerHTML = '';
-
-      daftarFotoHero.forEach((item, idx) => {
-        const slide = document.createElement('div');
-        slide.className = 'hero-slide' + (idx === 0 ? ' aktif' : '');
-        slide.dataset.anim = item.anim;
-        slide.innerHTML = `<img src="${item.src}" alt="${item.alt}" style="object-position: ${item.posisi} !important;">`;
-        slidesWrap.appendChild(slide);
-
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'hero-dot' + (idx === 0 ? ' aktif' : '');
-        dot.setAttribute('aria-label', `Tampilkan tampilan ${idx + 1}`);
-        dot.addEventListener('click', () => {
-          tampilkanSlide(idx);
-          resetTimerHero();
-        });
-        dotsWrap.appendChild(dot);
-      });
-
-      dotsWrap.style.display = 'flex';
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'hero-dot' + (idx === 0 ? ' aktif' : '');
+    dot.setAttribute('aria-label', `Tampilkan tampilan ${idx + 1}`);
+    dot.addEventListener('click', () => {
+      tampilkanSlide(idx);
       resetTimerHero();
-    }
-
-    // Berpindah slide dengan transisi opacity yang soft
-    function tampilkanSlide(index) {
-      const slides = document.querySelectorAll('.hero-slide');
-      const dots = document.querySelectorAll('.hero-dot');
-      if (slides.length === 0) return;
-
-      heroIndex = (index + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('aktif', i === heroIndex));
-      dots.forEach((d, i) => d.classList.toggle('aktif', i === heroIndex));
-    }
-
-    // Otomatis berganti setiap 6 detik
-    function resetTimerHero() {
-      if (heroTimer) clearInterval(heroTimer);
-      heroTimer = setInterval(() => {
-        const slides = document.querySelectorAll('.hero-slide');
-        if (slides.length > 1) tampilkanSlide(heroIndex + 1);
-      }, 6000);
-    }
-
-    // ==================== 2. LIGHTBOX SEDERHANA & BERSIH ====================
-    const lbEl = document.getElementById('lb');
-    const lbImg = document.getElementById('lb-img');
-    const lbCaption = document.getElementById('lb-caption');
-
-    function bukaLightbox(src, caption) {
-      lbImg.src = src;
-      lbCaption.textContent = caption || '';
-      lbEl.classList.add('buka');
-      lbEl.setAttribute('aria-hidden', 'false');
-    }
-
-    function tutupLightbox() {
-      lbEl.classList.remove('buka');
-      lbEl.setAttribute('aria-hidden', 'true');
-    }
-
-    document.getElementById('lb-close').addEventListener('click', tutupLightbox);
-    lbEl.addEventListener('click', (e) => {
-      if (e.target === lbEl || e.target.id === 'lb-stage') tutupLightbox();
     });
+    dotsWrap.appendChild(dot);
+  });
 
-    // ==================== 3. CUACA, SUNSET & TINGGI OMBAK REAL-TIME ====================
-    async function muatCuacaKanigoro() {
-      const lat = -8.125;
-      const lon = 110.505;
-      try {
-        const [resCuaca, resOmbak] = await Promise.all([
-          fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&daily=sunset&timezone=Asia%2FJakarta`),
-          fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=wave_height`)
-        ]);
-        const dataCuaca = await resCuaca.json();
-        const dataOmbak = await resOmbak.json();
+  dotsWrap.style.display = 'flex';
+  resetTimerHero();
+}
 
-        const suhu = Math.round(dataCuaca.current.temperature_2m);
-        const sunsetRaw = dataCuaca.daily.sunset[0];
-        const jamSunset = sunsetRaw ? sunsetRaw.split('T')[1] : '--:--';
-        const ombak = dataOmbak.current.wave_height;
+function tampilkanSlide(index) {
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  if (slides.length === 0) return;
 
-        const pillOmbak = document.getElementById('pill-ombak');
-        let ketOmbak = 'Ombak tenang';
-        if (ombak >= 2.5) {
-          ketOmbak = 'Ombak tinggi, harap berhati-hati.';
-          pillOmbak.classList.add('waspada-tinggi');
-        } else if (ombak >= 1.5) {
-          ketOmbak = 'Ombak sedang, tetap waspada.';
-          pillOmbak.classList.add('waspada-sedang');
-        }
+  heroIndex = (index + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('aktif', i === heroIndex));
+  dots.forEach((d, i) => d.classList.toggle('aktif', i === heroIndex));
+}
 
-        document.getElementById('cuaca-suhu').textContent = `Hari ini ${suhu}°C`;
-        document.getElementById('cuaca-sunset').textContent = `Matahari terbenam ${jamSunset} WIB`;
-        document.getElementById('cuaca-ombak').textContent = `Ombak ${ombak} m — ${ketOmbak}`;
-      } catch (e) {
-        document.getElementById('cuaca-bar').style.display = 'none';
-      }
+function resetTimerHero() {
+  if (heroTimer) clearInterval(heroTimer);
+  heroTimer = setInterval(() => {
+    const slides = document.querySelectorAll('.hero-slide');
+    if (slides.length > 1) tampilkanSlide(heroIndex + 1);
+  }, 6000);
+}
+
+// ==================== 2. LIGHTBOX SEDERHANA ====================
+const lbEl = document.getElementById('lb');
+const lbImg = document.getElementById('lb-img');
+const lbCaption = document.getElementById('lb-caption');
+
+function bukaLightbox(src, caption) {
+  lbImg.src = src;
+  lbCaption.textContent = caption || '';
+  lbEl.classList.add('buka');
+  lbEl.setAttribute('aria-hidden', 'false');
+}
+
+function tutupLightbox() {
+  lbEl.classList.remove('buka');
+  lbEl.setAttribute('aria-hidden', 'true');
+}
+
+document.getElementById('lb-close').addEventListener('click', tutupLightbox);
+lbEl.addEventListener('click', (e) => {
+  if (e.target === lbEl || e.target.id === 'lb-stage') tutupLightbox();
+});
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') tutupLightbox();
+});
+
+// ==================== 3. CUACA, SUNSET & TINGGI OMBAK ====================
+async function muatCuacaKanigoro() {
+  const lat = -8.125;
+  const lon = 110.505;
+  try {
+    const [resCuaca, resOmbak] = await Promise.all([
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&daily=sunset&timezone=Asia%2FJakarta`),
+      fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=wave_height`)
+    ]);
+    const dataCuaca = await resCuaca.json();
+    const dataOmbak = await resOmbak.json();
+
+    const suhu = Math.round(dataCuaca.current.temperature_2m);
+    const sunsetRaw = dataCuaca.daily.sunset[0];
+    const jamSunset = sunsetRaw ? sunsetRaw.split('T')[1] : '--:--';
+    const ombak = dataOmbak.current.wave_height;
+
+    const pillOmbak = document.getElementById('pill-ombak');
+    let ketOmbak = 'Ombak tenang';
+    if (ombak >= 2.5) {
+      ketOmbak = 'Ombak tinggi, harap berhati-hati.';
+      pillOmbak.classList.add('waspada-tinggi');
+    } else if (ombak >= 1.5) {
+      ketOmbak = 'Ombak sedang, tetap waspada.';
+      pillOmbak.classList.add('waspada-sedang');
     }
 
-    // ==================== 4. MUAT DAFTAR 6 DESTINASI PANTAI ====================
-    async function muatBerandaPantai() {
-      const wadah = document.getElementById('wadah-pantai');
-      const sub = document.getElementById('sub-pantai');
+    document.getElementById('cuaca-suhu').textContent = `Hari ini ${suhu}°C`;
+    document.getElementById('cuaca-sunset').textContent = `Matahari terbenam ${jamSunset} WIB`;
+    document.getElementById('cuaca-ombak').textContent = `Ombak ${ombak} m — ${ketOmbak}`;
+  } catch (e) {
+    document.getElementById('cuaca-bar').style.display = 'none';
+  }
+}
 
-      try {
-        const daftar = await ambilDaftarPantai();
+// ==================== 4. MUAT DAFTAR 6 DESTINASI PANTAI + QR MINI ====================
+async function muatBerandaPantai() {
+  const wadah = document.getElementById('wadah-pantai');
+  const sub = document.getElementById('sub-pantai');
 
-        if (daftar.length === 0) {
-          sub.textContent = 'Daftar pantai wisata Kalurahan Kanigoro sedang diperbarui.';
-          wadah.innerHTML = `
+  try {
+    const daftar = await ambilDaftarPantai();
+
+    if (daftar.length === 0) {
+      sub.textContent = 'Daftar pantai wisata Kalurahan Kanigoro sedang diperbarui.';
+      wadah.innerHTML = `
         <article class="kartu">
           <span class="tag">Segera Hadir</span>
           <h3>Pendataan Pantai Berlangsung</h3>
           <p>Informasi lengkap masing-masing pantai di Kalurahan Kanigoro akan segera tampil di halaman ini.</p>
         </article>
       `;
-          return;
-        }
+      return;
+    }
 
-        sub.textContent = `Menampilkan ${daftar.length} destinasi pantai wisata yang dapat dikunjungi di Kalurahan Kanigoro.`;
+    sub.textContent = `Menampilkan ${daftar.length} destinasi pantai wisata yang dapat dikunjungi di Kalurahan Kanigoro.`;
 
-        wadah.innerHTML = daftar.map((p, idx) => {
-          const nomor = String(idx + 1).padStart(2, '0');
-          const fotoIsi = p.fotoUtama
-            ? `<img class="kartu-pantai-sampul" src="${amanHTML(p.fotoUtama)}" alt="${amanHTML(p.nama)}" loading="lazy" onclick="event.preventDefault(); event.stopPropagation(); bukaLightbox('${amanHTML(p.fotoUtama)}', '${amanHTML(p.nama)}');" onerror="this.remove()">`
-            : '';
+    wadah.innerHTML = daftar.map((p, idx) => {
+      const nomor = String(idx + 1).padStart(2, '0');
+      const fotoIsi = p.fotoUtama
+        ? `<img class="kartu-pantai-sampul" src="${amanHTML(p.fotoUtama)}" alt="${amanHTML(p.nama)}" loading="lazy" onclick="event.preventDefault(); event.stopPropagation(); bukaLightbox('${amanHTML(p.fotoUtama)}', '${amanHTML(p.nama)}');" onerror="this.remove()">`
+        : '';
 
-          return `
+      // Link halaman detail pantai ini untuk dibuatkan QR Code otomatis
+      const urlDetail = `https://pantaikanigoro.github.io/pantai.html?id=${encodeURIComponent(p.id)}`;
+      const qrDetail = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(urlDetail)}`;
+
+      return `
         <a class="kartu-pantai" href="pantai.html?id=${encodeURIComponent(p.id)}" style="animation-delay: ${idx * 0.08}s">
           <div class="kartu-pantai-sampul-wrap">
             ${fotoIsi}
@@ -376,53 +355,57 @@
           <div class="kartu-pantai-isi">
             <h3>${amanHTML(p.nama)}</h3>
             <p>${amanHTML(p.tagline || 'Destinasi wisata pesisir di Kalurahan Kanigoro, Saptosari.')}</p>
-            <span class="tautan">Lihat detail &rarr;</span>
+            <div class="kartu-pantai-aksi">
+              <span class="tautan">Lihat detail &rarr;</span>
+              <div class="kartu-qr-mini" title="Pindai untuk buka detail ${amanHTML(p.nama)}" onclick="event.preventDefault(); event.stopPropagation(); bukaLightbox('${qrDetail}', 'QR Detail ${amanHTML(p.nama)}');">
+                <img src="${qrDetail}" alt="QR ${amanHTML(p.nama)}" loading="lazy">
+                <span>Scan</span>
+              </div>
+            </div>
           </div>
         </a>
       `;
-        }).join('');
-      } catch (err) {
-        console.warn('Gagal memuat daftar pantai:', err);
-        sub.textContent = 'Informasi pantai belum dapat dimuat saat ini.';
-        wadah.innerHTML = `
+    }).join('');
+  } catch (err) {
+    console.warn('Gagal memuat daftar pantai:', err);
+    sub.textContent = 'Informasi pantai belum dapat dimuat saat ini.';
+    wadah.innerHTML = `
       <article class="kartu">
         <span class="tag">Info</span>
         <h3>Gagal memuat data</h3>
         <p>Silakan periksa koneksi internet Anda lalu muat ulang halaman ini.</p>
       </article>
     `;
-      }
-    }
+  }
+}
 
-    // ==================== 5. ANIMASI TEKS SUBJUDUL HERO ====================
-    const daftarTeksHero = [
-      '6 Destinasi Pantai Eksotis',
-      'Pantai Midodaren',
-      'Pantai Ngrawah',
-      'Pantai Torohudan',
-      'Pantai Ngrenehan',
-      'Pantai Ngobaran',
-      'Pantai Nguyahan'
-    ];
-    let idxTeksHero = 0;
-    const elTeksJalan = document.getElementById('hero-teks-jalan');
+// ==================== 5. ANIMASI TEKS SUBJUDUL HERO ====================
+const daftarTeksHero = [
+  '6 Destinasi Pantai Eksotis',
+  'Pantai Midodaren',
+  'Pantai Ngrawah',
+  'Pantai Torohudan',
+  'Pantai Ngrenehan',
+  'Pantai Ngobaran',
+  'Pantai Nguyahan'
+];
+let idxTeksHero = 0;
+const elTeksJalan = document.getElementById('hero-teks-jalan');
 
-    if (elTeksJalan) {
-      setInterval(() => {
-        elTeksJalan.classList.add('ganti');
-        setTimeout(() => {
-          idxTeksHero = (idxTeksHero + 1) % daftarTeksHero.length;
-          elTeksJalan.textContent = daftarTeksHero[idxTeksHero];
-          elTeksJalan.classList.remove('ganti');
-        }, 380);
-      }, 2800);
-    }
+if (elTeksJalan) {
+  setInterval(() => {
+    elTeksJalan.classList.add('ganti');
+    setTimeout(() => {
+      idxTeksHero = (idxTeksHero + 1) % daftarTeksHero.length;
+      elTeksJalan.textContent = daftarTeksHero[idxTeksHero];
+      elTeksJalan.classList.remove('ganti');
+    }, 380);
+  }, 2800);
+}
 
-    // Jalankan semua fungsi utama
-    inisialisasiHeroSlideshow();
-    muatCuacaKanigoro();
-    muatBerandaPantai();
-  </script>
+inisialisasiHeroSlideshow();
+muatCuacaKanigoro();
+muatBerandaPantai();
+</script>
 </body>
-
 </html>
