@@ -7,8 +7,8 @@
   <title>Detail Pantai — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Informasi lengkap, galeri foto, tarif tiket, kontak pengelola, dan UMKM di pantai Kalurahan Kanigoro.">
-  <!-- Menggunakan CSS v=54 agar gaya biru lembut, animasi slow & responsif HP aktif -->
-  <link rel="stylesheet" href="style.css?v=54">
+  <!-- Menggunakan CSS v=55 agar info kunjungan bersih tanpa kontainer bertumpuk -->
+  <link rel="stylesheet" href="style.css?v=55">
 </head>
 
 <body class="layout-sticky-footer page-pantai">
@@ -78,12 +78,11 @@
             <h2>Info kunjungan dan pengelola</h2>
           </div>
 
-          <!-- Daftar rincian info kunjungan (lokasi, jam buka, tiket, parkir, fasilitas) -->
-          <dl class="info pnt-info-grid" id="daftar-info"></dl>
+          <!-- Daftar rincian info kunjungan (baris bersih tanpa kotak bertumpuk) -->
+          <dl class="pnt-info-list" id="daftar-info"></dl>
 
-          <!-- Tombol aksi utama: Maps, WhatsApp & Instagram -->
-          <div class="pnt-aksi-utama">
-            <a class="btn-kartu btn-maps" id="btn-maps" href="#" target="_blank" rel="noopener">Petunjuk arah</a>
+          <!-- Tombol kontak pengelola (WhatsApp & Instagram saja; Maps sudah ada di blok QR) -->
+          <div class="pnt-aksi-utama" id="wadah-aksi-kontak" style="display:none">
             <a class="btn-kartu btn-wa" id="btn-wa" href="#" target="_blank" rel="noopener" style="display:none">WhatsApp pengelola</a>
             <a class="btn-kartu btn-detail" id="btn-ig" href="#" target="_blank" rel="noopener" style="display:none">Instagram</a>
           </div>
@@ -249,19 +248,18 @@
           { label: 'Waktu terbaik', nilai: amanHTML(pantai.waktuTerbaik || 'Pagi dan sore hari') },
           { label: 'Fasilitas', nilai: htmlFasilitas, full: true }
         ];
-        document.getElementById('daftar-info').innerHTML = itemInfo.map(i => `
-          <div class="pnt-info-item${i.full ? ' is-full' : ''}">
+        document.getElementById('daftar-info').innerHTML = itemInfo.map((i, idx) => `
+          <div class="pnt-row${i.full ? ' is-full' : ''} pnt-slow-in" style="--d:${260 + idx * 55}ms">
             <dt>${amanHTML(i.label)}</dt>
             <dd>${i.nilai}</dd>
           </div>
         `).join('');
 
-        // Tautan Google Maps & rute
+        // Tautan Google Maps & rute untuk blok QR Code
         const linkMaps = (pantai.mapsLink && pantai.mapsLink.trim() !== '')
           ? pantai.mapsLink.trim()
           : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pantai.nama + ' Gunungkidul')}`;
         const linkRute = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(pantai.nama + ' Gunungkidul')}`;
-        document.getElementById('btn-maps').href = linkMaps;
 
         // QR Code Google Maps
         const wadahTiket = document.getElementById('wadah-tiket-maps');
@@ -284,23 +282,26 @@
           `;
         }
 
-        // Tombol WhatsApp pengelola
+        // Tombol kontak pengelola (WhatsApp & Instagram)
+        let adaKontak = false;
         const waBersih = rapikanNomorWA(pantai.waPengelola);
         if (waBersih) {
           const btnWa = document.getElementById('btn-wa');
           const pesan = encodeURIComponent(`Halo pengelola ${pantai.nama}, saya ingin bertanya informasi kunjungan.`);
           btnWa.href = `https://wa.me/${waBersih}?text=${pesan}`;
           btnWa.style.display = 'inline-flex';
+          adaKontak = true;
         }
 
-        // Tombol Instagram pengelola
         if (pantai.instagram) {
           const btnIg = document.getElementById('btn-ig');
           btnIg.href = pantai.instagram.startsWith('http')
             ? pantai.instagram
             : `https://instagram.com/${pantai.instagram.replace('@', '')}`;
           btnIg.style.display = 'inline-flex';
+          adaKontak = true;
         }
+        document.getElementById('wadah-aksi-kontak').style.display = adaKontak ? 'flex' : 'none';
 
         // Embed peta Google Maps
         if (pantai.mapsEmbed) {

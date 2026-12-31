@@ -4579,3 +4579,88 @@ body.layout-sticky-footer main.halaman-dalam {
     animation: none !important;
   }
 }
+
+/* ==================== DETAIL PANTAI CLEAN EDITORIAL (v=55) ==================== */
+.page-pantai .pnt-info-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 1rem;
+  border-radius: 1.15rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(58, 124, 173, 0.16);
+}
+
+.page-pantai .pnt-info-list .pnt-row {
+  position: relative;
+  padding: 0.9rem 0.4rem;
+  border-bottom: 1px solid rgba(58, 124, 173, 0.12);
+}
+
+.page-pantai .pnt-info-list .pnt-row::before,
+.page-pantai .pnt-info-list .pnt-row::after {
+  content: none !important;
+  display: none !important;
+}
+
+.page-pantai .pnt-info-list .pnt-row:nth-child(odd):not(.is-full) {
+  padding-right: 1rem;
+}
+
+.page-pantai .pnt-info-list .pnt-row:nth-child(even):not(.is-full) {
+  padding-left: 1rem;
+}
+
+.page-pantai .pnt-info-list .pnt-row.is-full {
+  grid-column: 1 / -1;
+  border-bottom: 0;
+}
+
+.page-pantai .pnt-info-list dt {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #36729f;
+  margin-bottom: 0.25rem;
+}
+
+.page-pantai .pnt-info-list dd {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--navy);
+}
+
+.page-pantai .pnt-aksi-utama {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.page-pantai .pnt-aksi-utama .btn-kartu {
+  flex: 1 1 160px;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .page-pantai .pnt-info-list {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 0.85rem;
+  }
+
+  .page-pantai .pnt-info-list .pnt-row:nth-child(odd):not(.is-full),
+  .page-pantai .pnt-info-list .pnt-row:nth-child(even):not(.is-full) {
+    padding-inline: 0.25rem;
+  }
+
+  .page-pantai .pnt-info-list .pnt-row:last-child {
+    border-bottom: 0;
+  }
+
+  .page-pantai .pnt-aksi-utama .btn-kartu {
+    flex: 1 1 100%;
+  }
+}
