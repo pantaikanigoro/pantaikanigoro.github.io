@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UMKM Pesisir — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description" content="Daftar warung, jajanan, dan layanan warga di seluruh pantai Kalurahan Kanigoro.">
-  <!-- Naikkan versi CSS ke v=40 agar layout foto & keterangan di dalam card ter-load -->
-  <link rel="stylesheet" href="style.css?v=40">
+  <!-- Naikkan versi CSS ke v=41 agar kartu destinasi, QR WA, dan modal detail ter-load -->
+  <link rel="stylesheet" href="style.css?v=41">
 </head>
 
 <body>
@@ -33,7 +33,7 @@
           <h2>UMKM Pesisir Kanigoro</h2>
           <div class="divider-halus"></div>
           <p class="sub" style="margin-top: 1rem;">Warung, jajanan, oleh-oleh, dan layanan warga di kawasan pantai.
-            Klik foto menu untuk memperbesar, lalu hubungi langsung lewat WhatsApp.</p>
+            Klik Lihat Detail untuk info lengkap atau scan QR untuk WhatsApp.</p>
         </div>
 
         <!-- Filter berdasarkan lokasi pantai -->
@@ -54,6 +54,14 @@
       </div>
     </section>
   </main>
+
+  <!-- ==================== MODAL DETAIL LENGKAP UMKM ==================== -->
+  <div class="umkm-modal" id="modal-umkm" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="umkm-modal-panel">
+      <button type="button" class="umkm-modal-close" id="modal-umkm-close" aria-label="Tutup detail">&times;</button>
+      <div id="modal-umkm-konten"></div>
+    </div>
+  </div>
 
   <!-- ==================== LIGHTBOX FOTO MENU & TEMPAT ==================== -->
   <div id="lb" role="dialog" aria-label="Foto diperbesar" aria-hidden="true">
@@ -164,61 +172,113 @@
     function normalisasiDataUmkm(daftar) {
       const terlarang = ['nama usaha/warung', 'jenis pengajuan', 'kategori usaha', 'foto produk/tempat usaha', '#ref!'];
       return (daftar || [])
-        .map(item => ({
-          nama: (item.nama || '').trim(),
-          kategori: (item.kategori || '').trim(),
-          menu: (item.menu || '').trim(),
-          wa: (item.wa || '').trim(),
-          fotos: ambilDaftarFoto(item.foto),
-          pantai: rapikanNamaPantai(item.pantai)
-        }))
+        .map(item => {
+          const waBersih = rapikanNomorWA(item.wa);
+          const pesanWA = encodeURIComponent(`Halo ${item.nama}, saya melihat info usaha Anda di website Wisata Pantai Kalurahan Kanigoro.`);
+          const linkWA = waBersih ? `https://wa.me/${waBersih}?text=${pesanWA}` : '';
+          return {
+            nama: (item.nama || '').trim(),
+            kategori: (item.kategori || '').trim(),
+            menu: (item.menu || '').trim(),
+            wa: (item.wa || '').trim(),
+            waBersih,
+            linkWA,
+            qrWA: linkWA ? `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(linkWA)}` : '',
+            fotos: ambilDaftarFoto(item.foto),
+            pantai: rapikanNamaPantai(item.pantai)
+          };
+        })
         .filter(item => {
           const namaLower = item.nama.toLowerCase();
           return item.nama && !terlarang.includes(namaLower) && !namaLower.includes('saya setuju');
         });
     }
 
-    // Mengubah satu item UMKM menjadi markup kartu dengan foto lainnya & keterangan di dalam card
-    function buatKartuUmkm(item) {
-      const waBersih = rapikanNomorWA(item.wa);
-      const pesanWA = encodeURIComponent(`Halo ${item.nama}, saya melihat info usaha Anda di website Wisata Pantai Kalurahan Kanigoro.`);
-      const linkWA = waBersih ? `https://wa.me/${waBersih}?text=${pesanWA}` : '';
-      const fotos = item.fotos || [];
-      const fotoUtama = fotos[0] || '';
-      const fotoLain = fotos.slice(1, 3); // Tampilkan maksimal 2 foto tambahan di dalam card agar tetap ringkas
+    // Membuka modal detail lengkap UMKM (semua foto, menu, lokasi, tombol WA, dan QR WA)
+    function bukaDetailUmkm(indexGlobal) {
+      const item = semuaUmkm[indexGlobal];
+      if (!item) return;
 
-      const bagianFoto = fotoUtama
+      const modal = document.getElementById('modal-umkm');
+      const konten = document.getElementById('modal-umkm-konten');
+
+      const galeriHTML = item.fotos.length > 0
         ? `
-          <div class="kartu-foto-grid">
-            <img class="kartu-foto kartu-foto-utama" src="${amanHTML(fotoUtama)}" alt="${amanHTML(item.nama)}"
-              loading="lazy" onclick="bukaLightbox(this.src)" onerror="this.remove()">
-            ${fotoLain.map((url, i) => `
-              <img class="kartu-foto-mini" src="${amanHTML(url)}" alt="Foto menu/tempat ${i + 2} ${amanHTML(item.nama)}"
+          <div class="umkm-modal-galeri">
+            ${item.fotos.map((url, i) => `
+              <img src="${amanHTML(url)}" alt="Foto ${i + 1} ${amanHTML(item.nama)}"
                 loading="lazy" onclick="bukaLightbox(this.src)" onerror="this.remove()">
             `).join('')}
           </div>
         `
         : '';
 
-      const chipWA = waBersih
-        ? `<span class="kartu-meta-chip">WA: ${amanHTML(item.wa)}</span>`
-        : `<span class="kartu-meta-chip">Kontak: Belum ada</span>`;
-      const chipFoto = fotos.length > 0
-        ? `<span class="kartu-meta-chip">${fotos.length} foto</span>`
+      const qrHTML = item.qrWA
+        ? `
+          <div class="umkm-modal-qr">
+            <img src="${amanHTML(item.qrWA)}" alt="QR WhatsApp ${amanHTML(item.nama)}">
+            <small>Scan QR untuk chat langsung ke WhatsApp usaha.</small>
+          </div>
+        `
+        : '';
+
+      konten.innerHTML = `
+        ${galeriHTML}
+        <div class="umkm-modal-head">
+          <span class="tag">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}</span>
+          <h3>${amanHTML(item.nama)}</h3>
+          <div class="umkm-modal-meta">📍 ${amanHTML(item.pantai)} &middot; ${item.fotos.length} foto</div>
+        </div>
+        <div class="umkm-modal-menu">${amanHTML(item.menu || 'Informasi menu belum dicantumkan.').replace(/\n/g, '<br>')}</div>
+        <div class="umkm-modal-footer">
+          ${item.linkWA ? `<a href="${item.linkWA}" target="_blank" rel="noopener" class="umkm-btn-detail">Chat via WhatsApp</a>` : '<span class="umkm-modal-meta">Kontak WA belum tersedia</span>'}
+          ${qrHTML}
+        </div>
+      `;
+
+      modal.classList.add('buka');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function tutupDetailUmkm() {
+      const modal = document.getElementById('modal-umkm');
+      modal.classList.remove('buka');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('modal-umkm-close').addEventListener('click', tutupDetailUmkm);
+    document.getElementById('modal-umkm').addEventListener('click', e => {
+      if (e.target.id === 'modal-umkm') tutupDetailUmkm();
+    });
+
+    // Mengubah satu item UMKM menjadi kartu gaya destinasi (nomor, foto, LIHAT DETAIL, QR WA)
+    function buatKartuUmkm(item, nomorUrut, indexGlobal) {
+      const fotoUtama = item.fotos[0] || '';
+      const nomorLabel = String(nomorUrut).padStart(2, '0');
+      const qrCard = item.qrWA
+        ? `
+          <div class="umkm-qr-box" title="Scan QR untuk WhatsApp ${amanHTML(item.nama)}">
+            <img src="${amanHTML(item.qrWA)}" alt="QR WA ${amanHTML(item.nama)}" loading="lazy" onerror="this.parentElement.remove()">
+          </div>
+        `
         : '';
 
       return `
-        <article class="kartu">
-          ${bagianFoto}
-          <span class="tag">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}</span>
-          <h3>${amanHTML(item.nama)}</h3>
-          <p>${amanHTML(item.menu).replace(/\n/g, '<br>')}</p>
-          <div class="kartu-meta-box">
-            <span class="kartu-meta-chip">📍 ${amanHTML(item.pantai)}</span>
-            ${chipWA}
-            ${chipFoto}
+        <article class="umkm-card-destinasi" onclick="bukaDetailUmkm(${indexGlobal})" style="cursor:pointer;">
+          <div class="umkm-card-media">
+            ${fotoUtama ? `<img src="${amanHTML(fotoUtama)}" alt="${amanHTML(item.nama)}" loading="lazy" onerror="this.remove()">` : ''}
+            <span class="umkm-card-nomor">${nomorLabel}</span>
           </div>
-          ${linkWA ? `<a href="${linkWA}" target="_blank" rel="noopener">Hubungi via WhatsApp</a>` : ''}
+          <div class="umkm-card-body">
+            <h3>${amanHTML(item.nama)}</h3>
+            <p class="umkm-card-desc">${amanHTML(item.menu || `${item.kategori || 'UMKM'} di ${item.pantai}.`)}</p>
+            <div class="umkm-card-foot">
+              <button type="button" class="umkm-btn-detail" onclick="event.stopPropagation(); bukaDetailUmkm(${indexGlobal})">
+                Lihat Detail
+              </button>
+              ${qrCard}
+            </div>
+          </div>
         </article>
       `;
     }
@@ -243,9 +303,9 @@
     // Mengelompokkan kartu UMKM berdasarkan pantai untuk tata letak geser samping di HP
     function tampilkanKartu(pantaiDipilih = 'Semua') {
       const wadah = document.getElementById('daftar-umkm');
-      const hasil = pantaiDipilih === 'Semua'
-        ? semuaUmkm
-        : semuaUmkm.filter(item => item.pantai.toLowerCase() === pantaiDipilih.toLowerCase());
+      const hasil = semuaUmkm
+        .map((item, indexGlobal) => ({ item, indexGlobal }))
+        .filter(({ item }) => pantaiDipilih === 'Semua' || item.pantai.toLowerCase() === pantaiDipilih.toLowerCase());
 
       if (hasil.length === 0) {
         tampilkanKosong(
@@ -258,17 +318,17 @@
       }
 
       const grupMap = new Map();
-      hasil.forEach(item => {
-        const namaPantai = item.pantai || 'Kanigoro';
+      hasil.forEach(entry => {
+        const namaPantai = entry.item.pantai || 'Kanigoro';
         if (!grupMap.has(namaPantai)) grupMap.set(namaPantai, []);
-        grupMap.get(namaPantai).push(item);
+        grupMap.get(namaPantai).push(entry);
       });
 
-      wadah.innerHTML = [...grupMap.entries()].map(([namaPantai, daftarItem]) => `
+      wadah.innerHTML = [...grupMap.entries()].map(([namaPantai, daftarEntry]) => `
         <div class="grup-geser-pantai">
           <h3 class="grup-geser-judul">${amanHTML(namaPantai)}</h3>
           <div class="umkm">
-            ${daftarItem.map(buatKartuUmkm).join('')}
+            ${daftarEntry.map((entry, idx) => buatKartuUmkm(entry.item, idx + 1, entry.indexGlobal)).join('')}
           </div>
         </div>
       `).join('');
