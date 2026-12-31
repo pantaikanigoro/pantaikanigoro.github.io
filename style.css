@@ -1941,3 +1941,159 @@ body.layout-sticky-footer main.halaman-dalam {
     padding: 0.6rem 0.9rem;
   }
 }
+
+/* ==================== ANIMASI SOFT & AESTHETIC GALERI (UI/UX OLEH MANDA) ==================== */
+/* Kurva gerak lembut khas transisi pesisir */
+:root {
+  --ease-pesisir: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Orb cahaya bergerak pelan dan luas agar latar tidak kaku */
+.galeri-orb {
+  opacity: 0.38;
+  filter: blur(68px);
+  animation: galeriDriftSoft 18s var(--ease-pesisir) infinite alternate;
+}
+
+.galeri-orb-1 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #a8daf5 0%, rgba(168, 218, 245, 0) 72%);
+}
+
+.galeri-orb-2 {
+  width: 330px;
+  height: 330px;
+  background: radial-gradient(circle, #d4eefc 0%, rgba(212, 238, 252, 0) 72%);
+  animation-delay: -9s;
+}
+
+/* Denyut sangat halus pada titik penanda nama pantai */
+.galeri-judul-dot {
+  animation: galeriPulseSoft 3.6s ease-in-out infinite;
+}
+
+/* Sapuan cahaya lembut (sheen) saat kartu di-hover */
+.galeri-card-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.95s var(--ease-pesisir);
+  pointer-events: none;
+}
+
+.galeri-card-item:hover .galeri-card-img-wrap::after {
+  transform: translateX(130%);
+}
+
+.galeri-card-item {
+  animation: galeriEaseIn 0.8s var(--ease-pesisir) both;
+  transition: transform 0.45s var(--ease-pesisir), box-shadow 0.45s var(--ease-pesisir), border-color 0.45s var(--ease-pesisir);
+}
+
+.galeri-card-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(44, 87, 120, 0.32);
+  box-shadow: 0 20px 38px rgba(20, 50, 74, 0.13);
+}
+
+.galeri-card-img-wrap img {
+  transition: transform 0.85s var(--ease-pesisir), filter 0.65s var(--ease-pesisir);
+}
+
+.galeri-card-item:hover .galeri-card-img-wrap img {
+  transform: scale(1.045);
+  filter: saturate(1.06);
+}
+
+/* Kotak petunjuk bawah dengan kilau tipis berjalan pelan */
+.galeri-hint-box {
+  position: relative;
+  overflow: hidden;
+  animation: galeriEaseIn 0.9s var(--ease-pesisir) both;
+}
+
+.galeri-hint-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(168, 218, 245, 0.32), transparent);
+  animation: galeriHintSweep 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.galeri-hint-icon {
+  animation: galeriFloatIcon 3.2s ease-in-out infinite;
+}
+
+@keyframes galeriEaseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes galeriDriftSoft {
+  0% {
+    transform: translate3d(-12px, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(8px, 14px, 0) scale(0.98);
+  }
+}
+
+@keyframes galeriPulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 4px rgba(107, 179, 220, 0.22);
+  }
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 8px rgba(107, 179, 220, 0.08);
+  }
+}
+
+@keyframes galeriHintSweep {
+  0% {
+    left: -55%;
+  }
+  55%, 100% {
+    left: 120%;
+  }
+}
+
+@keyframes galeriFloatIcon {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeri-orb,
+  .galeri-judul-dot,
+  .galeri-card-item,
+  .galeri-hint-box,
+  .galeri-hint-box::before,
+  .galeri-hint-icon {
+    animation: none !important;
+  }
+}
