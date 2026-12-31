@@ -101,6 +101,7 @@ async function ambilGaleriPantai() {
 /**
  * Mengambil data UMKM dari tab "Publik".
  * Urutan kolom: A=Nama_Usaha, B=Kategori, C=Menu, D=WA, E=Foto, F=Lokasi_Pantai
+ * Mengembalikan foto (utama/pertama) dan fotos (array seluruh foto tanpa terpotong).
  */
 async function ambilDaftarUMKM() {
   const baris = await ambilDataSheet('Publik');
@@ -109,18 +110,22 @@ async function ambilDaftarUMKM() {
       const nama = String(kol[0] || '').trim().toLowerCase();
       return nama && !nama.includes('nama usaha') && nama !== '#n/a';
     })
-    .map(kol => ({
-      nama: String(kol[0] || '').trim(),
-      kategori: String(kol[1] || 'UMKM').trim(),
-      menu: String(kol[2] || '').trim(),
-      wa: String(kol[3] || '').trim(),
-      foto: ubahLinkFotoDrive(kol[4]),
-      pantai: String(kol[5] || '').trim()
-    }));
+    .map(kol => {
+      const semuaFoto = ubahBanyakLinkFotoDrive(kol[4]);
+      return {
+        nama: String(kol[0] || '').trim(),
+        kategori: String(kol[1] || 'UMKM').trim(),
+        menu: String(kol[2] || '').trim(),
+        wa: String(kol[3] || '').trim(),
+        foto: semuaFoto[0] || '',      // Foto pertama sebagai sampul utama
+        fotos: semuaFoto,              // Semua foto (usaha/menu/fasilitas) dalam bentuk array
+        pantai: String(kol[5] || '').trim()
+      };
+    });
 }
 
 /**
- * Mengubah link berbagi Google Drive menjadi link gambar langsung agar tampil di tag <img>.
+ * Mengubah satu link berbagi Google Drive menjadi link gambar langsung agar tampil di tag <img>.
  */
 function ubahLinkFotoDrive(url) {
   if (!url) return '';
@@ -130,6 +135,21 @@ function ubahLinkFotoDrive(url) {
     return `https://lh3.googleusercontent.com/d/${cocok[1]}=w1000`;
   }
   return teksUrl;
+}
+
+/**
+ * Memecah banyak link foto dari satu sel (dipisah koma, titik koma, atau baris baru)
+ * lalu mengubah masing-masing link Google Drive menjadi URL gambar langsung tanpa duplikat.
+ */
+function ubahBanyakLinkFotoDrive(raw) {
+  if (!raw) return [];
+  const hasil = String(raw)
+    .split(/[\n,;]+/)
+    .map(bagian => bagian.trim())
+    .filter(bagian => bagian && bagian !== '-')
+    .map(ubahLinkFotoDrive)
+    .filter(Boolean);
+  return [...new Set(hasil)];
 }
 
 /**
@@ -150,7 +170,12 @@ function amanHTML(teks) {
   return div.innerHTML;
 }
 
-// Ambil data homestay dari tab "Homestay" di Google Sheets
+/**
+ * Mengambil data homestay dari tab "Homestay" di Google Sheets.
+ * Urutan kolom: A=Tampilkan, B=Nama Homestay, C=Pantai Terdekat,
+ * D=Jarak ke Pantai, E=Tipe & Kapasitas, F=Harga per Malam,
+ * G=Fasilitas, H=Check-in/out, I=No. WA, J=Maps, K=Foto, L=Catatan
+ */
 async function ambilDaftarHomestay() {
   const namaTab = 'Homestay';
   const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(namaTab)}`;
@@ -159,10 +184,6 @@ async function ambilDaftarHomestay() {
   const json = JSON.parse(text.substring(47).slice(0, -2));
   const rows = json.table.rows || [];
 
-  // Urutan kolom sesuai GForm + kolom A (Tampilkan):
-  // A: Tampilkan (TRUE/centang), B: Nama Homestay, C: Pantai Terdekat,
-  // D: Jarak ke Pantai, E: Tipe & Kapasitas, F: Harga per Malam,
-  // G: Fasilitas, H: Check-in/out, I: No. WA, J: Maps, K: Foto, L: Catatan
   return rows
     .map(r => {
       const c = r.c || [];

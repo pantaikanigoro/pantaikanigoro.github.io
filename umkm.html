@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UMKM Pesisir — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description" content="Daftar warung, jajanan, dan layanan warga di seluruh pantai Kalurahan Kanigoro.">
-  <!-- Naikkan versi CSS ke v=43 agar galeri foto usaha, menu & fasilitas di halaman detail ter-load -->
+  <!-- Sinkronkan versi CSS dengan revisi galeri detail UMKM -->
   <link rel="stylesheet" href="style.css?v=43">
 </head>
 
@@ -136,36 +136,54 @@
       return '🏪';
     }
 
-    // Memecah daftar link foto (dipisah koma) dan mengubah link Google Drive menjadi URL thumbnail
-    function ambilDaftarFoto(fotoRaw) {
-      if (!fotoRaw) return [];
-      return String(fotoRaw)
-        .split(',')
-        .map(bagian => bagian.trim())
-        .filter(Boolean)
-        .map(url => {
-          const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-          return match && match[1]
-            ? `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`
-            : url;
-        });
+    // Mengubah satu URL/ID Google Drive menjadi URL thumbnail yang bisa dimuat di browser
+    function keThumbnailDrive(urlAtauId) {
+      const teks = String(urlAtauId || '').trim();
+      if (!teks) return '';
+      const match = teks.match(/\/d\/([a-zA-Z0-9_-]+)/) || teks.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+      }
+      return teks;
     }
 
-    // Mengelompokkan foto UMKM agar bisa difilter per jenis (Usaha, Menu, Fasilitas)
+    // Memecah daftar link foto (koma, titik koma, atau baris baru) menjadi array URL unik
+    function ambilDaftarFoto(fotoRaw) {
+      if (!fotoRaw) return [];
+      const raw = Array.isArray(fotoRaw) ? fotoRaw.join(',') : String(fotoRaw);
+      const hasil = raw
+        .split(/[\n,;]+/)
+        .map(bagian => bagian.trim())
+        .filter(bagian => bagian && bagian !== '-')
+        .map(keThumbnailDrive)
+        .filter(Boolean);
+      return [...new Set(hasil)];
+    }
+
+    // Mengumpulkan semua foto UMKM (mendukung array foto dari sheet.js maupun kolom terpisah)
     function kelompokkanGaleriUmkm(item) {
       const galeri = [];
-      const fotoUtama = ambilDaftarFoto(item.foto);
+      const sumberUtama = item.fotos || item.fotoList || item.foto || '';
+      const fotoUtama = ambilDaftarFoto(sumberUtama);
       const fotoMenu = ambilDaftarFoto(item.fotoMenu || item.menuFoto || '');
       const fotoFasilitas = ambilDaftarFoto(item.fotoFasilitas || item.fasilitasFoto || '');
 
       fotoUtama.forEach((url, i) => {
-        galeri.push({ url, tipe: 'usaha', label: i === 0 ? 'Foto Usaha' : `Foto ${i + 1}` });
+        galeri.push({
+          url,
+          tipe: i === 0 ? 'usaha' : 'lainnya',
+          label: i === 0 ? 'Foto Usaha' : `Foto ${i + 1}`
+        });
       });
       fotoMenu.forEach((url, i) => {
-        galeri.push({ url, tipe: 'menu', label: `Menu ${i + 1}` });
+        if (!galeri.some(g => g.url === url)) {
+          galeri.push({ url, tipe: 'menu', label: `Menu ${i + 1}` });
+        }
       });
       fotoFasilitas.forEach((url, i) => {
-        galeri.push({ url, tipe: 'fasilitas', label: `Fasilitas ${i + 1}` });
+        if (!galeri.some(g => g.url === url)) {
+          galeri.push({ url, tipe: 'fasilitas', label: `Fasilitas ${i + 1}` });
+        }
       });
 
       return galeri;
@@ -240,19 +258,20 @@
         : item.galeri.filter(g => g.tipe === tipeDipilih);
 
       if (daftar.length === 0) {
-        grid.innerHTML = `<div class="umkm-info-box"><div>Belum ada foto untuk kategori ini.</div></div>`;
+        grid.innerHTML = `<div class="umkm-info-box"><div>Belum ada foto terpisah untuk kategori ini. Semua foto yang di-upload tampil di tab <strong>Semua</strong>.</div></div>`;
         return;
       }
 
       grid.innerHTML = daftar.map(g => `
         <div class="umkm-galeri-item" onclick="bukaLightbox('${amanHTML(g.url)}')">
-          <img src="${amanHTML(g.url)}" alt="${amanHTML(g.label)} ${amanHTML(item.nama)}" loading="lazy" onerror="this.closest('.umkm-galeri-item').remove()">
+          <img src="${amanHTML(g.url)}" alt="${amanHTML(g.label)} ${amanHTML(item.nama)}" loading="lazy"
+            onerror="this.closest('.umkm-galeri-item').style.opacity='0.45'; this.alt='Foto belum dapat diakses (cek izin Drive)';">
           <span class="umkm-galeri-tag">${amanHTML(g.label)}</span>
         </div>
       `).join('');
     }
 
-    // Merender halaman detail penuh untuk satu UMKM (foto usaha, menu, fasilitas, info & QR WA)
+    // Merender halaman detail penuh untuk satu UMKM
     function tampilkanHalamanDetail(indexGlobal) {
       const item = semuaUmkm[indexGlobal];
       const wadah = document.getElementById('daftar-umkm');
@@ -288,7 +307,7 @@
             <div class="umkm-galeri-top">
               <span class="umkm-galeri-label">Galeri Foto (${item.galeri.length})</span>
               <div class="umkm-galeri-tabs" id="umkm-galeri-tabs">
-                <button type="button" class="umkm-galeri-tab aktif" data-tipe="semua">Semua</button>
+                <button type="button" class="umkm-galeri-tab aktif" data-tipe="semua">Semua (${item.galeri.length})</button>
                 <button type="button" class="umkm-galeri-tab" data-tipe="usaha">Usaha</button>
                 ${adaMenu ? `<button type="button" class="umkm-galeri-tab" data-tipe="menu">Menu</button>` : ''}
                 ${adaFasilitas ? `<button type="button" class="umkm-galeri-tab" data-tipe="fasilitas">Fasilitas</button>` : ''}
