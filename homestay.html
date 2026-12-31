@@ -4,10 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Homestay & Penginapan — Wisata Pantai Kalurahan Kanigoro</title>
+  <!-- Judul halaman diubah dari simbol & menjadi kata 'dan' agar lebih rapi -->
+  <title>Homestay dan Penginapan — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Daftar homestay dan penginapan nyaman di sekitar pantai Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-  <!-- Naikkan versi CSS ke v=47 agar desain baru & animasi soft langsung ter-load -->
+  <!-- Menggunakan CSS v=48 agar desain elegan dan animasi halus langsung aktif -->
   <link rel="stylesheet" href="style.css?v=48">
 </head>
 
@@ -27,7 +28,7 @@
   </nav>
 
   <main class="halaman-dalam hs-page-bg">
-    <!-- Dekorasi cahaya lembut bergerak agar latar tidak polos -->
+    <!-- Dekorasi cahaya lembut di latar belakang agar tampilan tidak kaku -->
     <div class="hs-orb hs-orb-1" aria-hidden="true"></div>
     <div class="hs-orb hs-orb-2" aria-hidden="true"></div>
 
@@ -35,7 +36,8 @@
       <div class="wrap hs-wrap">
         <div class="section-head hs-anim-in">
           <span class="eyebrow">Akomodasi Wisata</span>
-          <h2>Homestay & Penginapan</h2>
+          <!-- Judul utama tanpa simbol & keriting -->
+          <h2>Homestay dan Penginapan</h2>
           <div class="divider-halus"></div>
           <p class="sub" id="sub-homestay" style="margin-top: 1rem;">
             Memuat daftar homestay di sekitar pantai Kalurahan Kanigoro...
@@ -45,14 +47,14 @@
         <!-- Ringkasan jumlah homestay & pantai (tampil otomatis setelah data termuat) -->
         <div class="hs-stats-bar hs-anim-in" id="hs-stats" style="display:none"></div>
 
-        <!-- Tombol Filter Berdasarkan Pantai Terdekat -->
+        <!-- Tombol filter berdasarkan pantai terdekat -->
         <div class="filter-bar hs-anim-in" id="filter-homestay" style="display:none">
           <button type="button" class="filter-btn aktif" data-pantai="semua">Semua Pantai</button>
         </div>
 
-        <!-- Wadah kelompok kartu Homestay per pantai -->
+        <!-- Wadah utama untuk menampilkan daftar kartu homestay per pantai -->
         <div id="wadah-homestay">
-          <!-- Skeleton shimmer sementara data dimuat agar tidak kosong -->
+          <!-- Skeleton loading sementara data dari Google Sheets dimuat -->
           <div class="hs-skeleton-grid" aria-hidden="true">
             <div class="hs-skeleton-card"></div>
             <div class="hs-skeleton-card"></div>
@@ -60,7 +62,7 @@
           </div>
         </div>
 
-        <!-- Kotak catatan pendaftaran homestay dengan kilau tipis -->
+        <!-- Kotak catatan pendaftaran homestay bagi warga -->
         <div class="hs-note-box hs-anim-in">
           <span class="hs-note-icon" aria-hidden="true">🏡</span>
           <span>Ingin mendaftarkan homestay atau penginapan Anda? Hubungi pengelola wisata atau tim KKN Kalurahan Kanigoro.</span>
@@ -170,13 +172,13 @@
           <p>${amanHTML(pesan)}</p>
           <div class="umkm-empty-actions">
             <a href="index.html" class="btn-kartu btn-detail">Kembali ke Beranda</a>
-            <a href="info.html" class="btn-kartu btn-maps">Info &amp; Kontak Pantai</a>
+            <a href="info.html" class="btn-kartu btn-maps">Info dan Kontak Pantai</a>
           </div>
         </div>
       `;
     }
 
-    // Mengubah satu item homestay menjadi string HTML kartu aesthetic
+    // Mengubah satu item homestay menjadi string HTML kartu
     function buatKartuHomestay(h, animIndex) {
       const fotoUrl = rapikanFoto(h.foto);
       const delay = Math.min(animIndex * 85, 595);
