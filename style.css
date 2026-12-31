@@ -4664,3 +4664,160 @@ body.layout-sticky-footer main.halaman-dalam {
     flex: 1 1 100%;
   }
 }
+
+/* ==================== FOOTER OMBAK BERJALAN & KALIMAT LEMBUT (v=57) ==================== */
+.footer-ocean-v2 {
+  position: relative;
+  overflow: hidden;
+  padding-top: 4.5rem !important;
+  background: linear-gradient(180deg, #0b2c46 0%, #082237 60%, #061b2c 100%) !important;
+}
+
+/* Ombak 2 lapis berjalan mulus (seamless loop) */
+.footer-ocean-v2 .footer-wave-animated {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.footer-ocean-v2 .wave-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 200%;
+  height: 100%;
+}
+
+.footer-ocean-v2 .wave-track svg {
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+  display: block;
+}
+
+.footer-ocean-v2 .wave-track-back {
+  opacity: 0.35;
+  animation: ombakJalanKiri 16s linear infinite;
+}
+
+.footer-ocean-v2 .wave-track-back path {
+  fill: #6db8e3;
+}
+
+.footer-ocean-v2 .wave-track-front {
+  opacity: 1;
+  animation: ombakJalanKanan 11s linear infinite;
+}
+
+.footer-ocean-v2 .wave-track-front path {
+  fill: #0b2c46;
+}
+
+/* Cahaya ambient lembut di belakang footer */
+.footer-ocean-v2 .footer-glow {
+  animation: glowMengambang 8s ease-in-out infinite alternate;
+}
+
+/* Pill kalimat berjalan lembut */
+.footer-ocean-v2 .footer-marquee-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  margin: 0.9rem auto 0.55rem;
+  padding: 0.44rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(154, 211, 242, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e6f4fc;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.footer-ocean-v2 .footer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #7cc9f0;
+  box-shadow: 0 0 0 0 rgba(124, 201, 240, 0.6);
+  animation: dotDenyut 2.4s ease-out infinite;
+}
+
+.footer-ocean-v2 #footer-teks-jalan {
+  display: inline-block;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.footer-ocean-v2 #footer-teks-jalan.ganti {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Kartu sosmed sedikit lebih halus saat hover */
+.footer-ocean-v2 .sosmed-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.35s ease;
+}
+
+.footer-ocean-v2 .sosmed-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(154, 211, 242, 0.5);
+  box-shadow: 0 12px 26px rgba(3, 18, 30, 0.35);
+}
+
+@keyframes ombakJalanKiri {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes ombakJalanKanan {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes dotDenyut {
+  0% { box-shadow: 0 0 0 0 rgba(124, 201, 240, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(124, 201, 240, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 201, 240, 0); }
+}
+
+@keyframes glowMengambang {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-10px) scale(1.06); }
+}
+
+@media (max-width: 640px) {
+  .footer-ocean-v2 {
+    padding-top: 3.8rem !important;
+  }
+
+  .footer-ocean-v2 .footer-wave-animated {
+    height: 56px;
+  }
+
+  .footer-ocean-v2 .footer-marquee-pill {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-ocean-v2 .wave-track-back,
+  .footer-ocean-v2 .wave-track-front,
+  .footer-ocean-v2 .footer-glow,
+  .footer-ocean-v2 .footer-dot {
+    animation: none !important;
+  }
+}

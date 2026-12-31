@@ -138,22 +138,43 @@
     <p class="lb-caption" id="lb-caption"></p>
   </div>
 
-  <!-- ==================== FOOTER AESTHETIC ==================== -->
-  <footer class="footer-aesthetic">
-    <div class="footer-wave" aria-hidden="true">
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path class="wave-back" d="M0,55 C280,10 520,95 820,50 C1100,10 1280,75 1440,40 L1440,100 L0,100 Z"></path>
-        <path class="wave-front" d="M0,45 C240,95 480,10 720,50 C960,90 1200,15 1440,55 L1440,100 L0,100 Z"></path>
-      </svg>
+  <!-- ==================== FOOTER AESTHETIC + OMBAK BERJALAN ==================== -->
+  <footer class="footer-aesthetic footer-ocean-v2">
+    <!-- Ombak 2 lapis yang berjalan mulus tanpa putus -->
+    <div class="footer-wave footer-wave-animated" aria-hidden="true">
+      <div class="wave-track wave-track-back">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,60 C240,10 480,110 720,60 C960,10 1200,110 1440,60 L1440,120 L0,120 Z"></path>
+        </svg>
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,60 C240,10 480,110 720,60 C960,10 1200,110 1440,60 L1440,120 L0,120 Z"></path>
+        </svg>
+      </div>
+      <div class="wave-track wave-track-front">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,48 C240,102 480,12 720,56 C960,100 1200,12 1440,48 L1440,120 L0,120 Z"></path>
+        </svg>
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,48 C240,102 480,12 720,56 C960,100 1200,12 1440,48 L1440,120 L0,120 Z"></path>
+        </svg>
+      </div>
     </div>
 
+    <!-- Cahaya biru lembut di latar belakang footer -->
     <div class="footer-glow glow-a" aria-hidden="true"></div>
     <div class="footer-glow glow-b" aria-hidden="true"></div>
 
     <div class="wrap footer-inner">
       <div class="footer-brand">Wisata Pantai Kanigoro</div>
       <p class="footer-lokasi">Kalurahan Kanigoro &middot; Kapanewon Saptosari &middot; Gunungkidul, DIY</p>
-      <p class="footer-ajak">Temukan keseruan &amp; dokumentasi terbaru kami</p>
+
+      <!-- Kalimat berjalan lembut di footer (otomatis berganti) -->
+      <div class="footer-marquee-pill" aria-live="polite">
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span id="footer-teks-jalan">Jaga kebersihan pantai untuk kenyamanan bersama</span>
+      </div>
+
+      <p class="footer-ajak">Temukan keseruan dan dokumentasi terbaru kami</p>
 
       <div class="footer-sosmed">
         <a href="https://www.tiktok.com/@kknt7_kanigoro2026" target="_blank" rel="noopener noreferrer"
@@ -190,7 +211,7 @@
       <div class="footer-divider"></div>
 
       <p class="footer-credit">
-        &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla &amp; Manda</strong>, KKN
+        &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla dan Manda</strong>, KKN
         Kelompok 7
       </p>
     </div>
@@ -198,6 +219,28 @@
 
   <script src="sheet.js"></script>
   <script>
+
+    // ==================== 6. ANIMASI KALIMAT BERJALAN FOOTER ====================
+    const daftarTeksFooter = [
+      'Jaga kebersihan pantai untuk kenyamanan bersama',
+      '6 destinasi pesisir selatan Saptosari, Gunungkidul',
+      'Selamat menikmati senja dan debur ombak Kanigoro',
+      'Dukung UMKM warga dan kelestarian alam pesisir'
+    ];
+    let idxTeksFooter = 0;
+    const elTeksFooter = document.getElementById('footer-teks-jalan');
+
+    if (elTeksFooter) {
+      setInterval(() => {
+        elTeksFooter.classList.add('ganti');
+        setTimeout(() => {
+          idxTeksFooter = (idxTeksFooter + 1) % daftarTeksFooter.length;
+          elTeksFooter.textContent = daftarTeksFooter[idxTeksFooter];
+          elTeksFooter.classList.remove('ganti');
+        }, 420);
+      }, 3600);
+    }
+
     // ==================== 1. SLIDESHOW HERO ====================
     const daftarFotoHero = [
       { src: 'assets/hero.jpg?v=2', posisi: 'center 55%', anim: 'in', alt: 'Bukit Pesisir Kalurahan Kanigoro' },
