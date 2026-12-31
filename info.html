@@ -8,8 +8,8 @@
   <title>Info dan Tarif — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Kontak pengelola resmi, tarif tiket masuk, parkir, jam buka, dan fasilitas pantai di Kalurahan Kanigoro.">
-  <!-- Naikkan versi CSS ke v=50 agar override lebar kontainer & layout HP langsung aktif -->
-  <link rel="stylesheet" href="style.css?v=50">
+  <!-- Naikkan ke v=51 agar override kontainer full-width & stagger delay aktif -->
+  <link rel="stylesheet" href="style.css?v=51">
 </head>
 
 <body class="layout-sticky-footer page-info">
@@ -30,7 +30,7 @@
   <main class="halaman-dalam info-page-bg">
     <section>
       <div class="wrap info-wrap">
-        <div class="section-head info-anim-in">
+        <div class="section-head info-anim-in" style="--d: 0ms;">
           <span class="eyebrow">Direktori Resmi</span>
           <!-- Judul utama tanpa simbol & -->
           <h2>Kontak Pengelola dan Tarif per Pantai</h2>
@@ -41,13 +41,13 @@
         </div>
 
         <!-- Ringkasan jumlah pantai terdaftar (tampil otomatis setelah data dimuat) -->
-        <div class="info-stats-bar info-anim-in" id="info-stats" style="display:none"></div>
+        <div class="info-stats-bar info-anim-in" id="info-stats" style="display:none; --d: 90ms;"></div>
 
-        <!-- Wadah grid kartu info pantai (bukan .umkm agar tidak tertimpa CSS lama) -->
+        <!-- Wadah kartu info pantai (dipaksa full-width di CSS v=51) -->
         <div class="info-grid-elegan" id="wadah-info-pantai">
           <!-- Skeleton loading sementara data dari Google Sheets dimuat -->
-          <div class="info-skeleton-card" aria-hidden="true"></div>
-          <div class="info-skeleton-card" aria-hidden="true"></div>
+          <div class="info-skeleton-card" style="--d: 0ms;" aria-hidden="true"></div>
+          <div class="info-skeleton-card" style="--d: 120ms;" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -112,10 +112,10 @@
 
   <script src="sheet.js"></script>
   <script>
-    // Menampilkan kartu kosong yang melebar rapi saat data tidak tersedia / gagal dimuat
+    // Menampilkan kartu kosong full-width saat data belum tersedia atau gagal dimuat
     function tampilkanKosongInfo(badge, judul, pesan) {
       document.getElementById('wadah-info-pantai').innerHTML = `
-        <div class="info-empty-card info-anim-in">
+        <div class="info-empty-card info-anim-in" style="--d: 120ms;">
           <span class="umkm-empty-badge">${amanHTML(badge)}</span>
           <h3>${amanHTML(judul)}</h3>
           <p>${amanHTML(pesan)}</p>
@@ -123,7 +123,7 @@
       `;
     }
 
-    // Mengambil data pantai dari Google Sheets lalu merender kartu melebar yang elegan
+    // Mengambil data pantai dari Google Sheets lalu merender kartu full-width dengan delay soft
     async function muatInfoPantai() {
       const wadah = document.getElementById('wadah-info-pantai');
       const statsBar = document.getElementById('info-stats');
@@ -141,16 +141,17 @@
           return;
         }
 
-        // Tampilkan ringkasan jumlah pantai terdaftar
+        // Toggle kelas tunggal bila jumlah pantai 1 agar melebar penuh 100% di desktop maupun HP
+        wadah.classList.toggle('is-single', daftar.length === 1);
+
         statsBar.style.display = 'flex';
         statsBar.innerHTML = `
           <span class="info-stat-chip"><strong>${daftar.length}</strong> Pantai Terdaftar</span>
           <span class="info-stat-chip">Tarif dan Kontak Resmi</span>
         `;
 
-        // Render kartu pantai dengan tata letak melebar dan animasi masuk yang lembut
         wadah.innerHTML = daftar.map((p, idx) => {
-          const delay = Math.min(idx * 75, 450);
+          const baseDelay = 120 + Math.min(idx * 140, 560);
           const hargaTiket = p.tiketMasuk || 'Menyesuaikan retribusi';
           const linkMaps = (p.mapsLink && p.mapsLink.trim() !== '')
             ? p.mapsLink.trim()
@@ -163,12 +164,12 @@
           const teksFasilitas = p.fasilitas || 'Area parkir, toilet, mushola, warung';
           const htmlFasilitas = `<div class="info-fasilitas-chips">` +
             teksFasilitas.split(',').map(f => f.trim()).filter(Boolean)
-              .map(f => `<span class="info-chip">${amanHTML(f)}</span>`).join('') +
+              .map((f, i) => `<span class="info-chip" style="--d:${baseDelay + 240 + i * 35}ms">${amanHTML(f)}</span>`).join('') +
             `</div>`;
 
           return `
-            <article class="info-card" style="animation-delay:${delay}ms">
-              <div class="info-card-head">
+            <article class="info-card" style="--d:${baseDelay}ms">
+              <div class="info-card-head" style="--d:${baseDelay + 80}ms">
                 <div class="info-title-group">
                   <span class="info-kicker">Pantai Kanigoro</span>
                   <h3>${amanHTML(p.nama)}</h3>
@@ -176,7 +177,7 @@
                 <span class="info-tiket-badge">${amanHTML(hargaTiket)}</span>
               </div>
 
-              <div class="info-rincian-grid">
+              <div class="info-rincian-grid" style="--d:${baseDelay + 160}ms">
                 <div class="info-rincian-box">
                   <span class="info-meta-label">Jam Buka</span>
                   <p class="info-meta-val">${amanHTML(p.jamBuka || '24 Jam')}</p>
@@ -187,12 +188,12 @@
                 </div>
               </div>
 
-              <div class="info-fasilitas-wrap">
+              <div class="info-fasilitas-wrap" style="--d:${baseDelay + 220}ms">
                 <span class="info-meta-label">Fasilitas</span>
                 ${htmlFasilitas}
               </div>
 
-              <div class="info-card-actions">
+              <div class="info-card-actions" style="--d:${baseDelay + 300}ms">
                 <a href="${amanHTML(linkMaps)}" target="_blank" rel="noopener" class="btn-kartu btn-maps">Maps</a>
                 <a href="pantai.html?id=${encodeURIComponent(p.id)}" class="btn-kartu btn-detail">Detail Pantai</a>
                 ${linkWa ? `<a href="${linkWa}" target="_blank" rel="noopener" class="btn-kartu btn-wa">WhatsApp</a>` : ''}

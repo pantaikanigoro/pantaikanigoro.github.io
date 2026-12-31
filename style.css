@@ -3589,3 +3589,269 @@ body.layout-sticky-footer main.halaman-dalam {
     transition: none !important;
   }
 }
+
+/* ==================== INFO FULL-WIDTH & STAGGER DELAY SOFT (v=51) ==================== */
+.page-info .info-page-bg {
+  background: radial-gradient(circle at 50% 0%, #e6f2fa 0%, #f4f9fc 48%, #ebf3f9 100%);
+}
+
+.page-info .wrap.info-wrap {
+  width: 100% !important;
+  max-width: 1040px !important;
+  margin-inline: auto !important;
+}
+
+/* Animasi masuk dengan delay lembut (stagger) */
+.page-info .info-anim-in {
+  animation: infoSoftLift 0.75s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)) var(--d, 0ms) both;
+}
+
+/* Paksa wadah melebar penuh ke kanan & kiri (anti jomplang) */
+.page-info #wadah-info-pantai.info-grid-elegan {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.35rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.page-info #wadah-info-pantai.info-grid-elegan.is-single {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Kartu Info Pantai full-width */
+.page-info #wadah-info-pantai .info-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 1.5rem 1.6rem 1.4rem;
+  background: linear-gradient(160deg, #ffffff 0%, #f8fcff 65%, #eef6fc 100%);
+  border: 1px solid rgba(20, 50, 74, 0.12);
+  border-radius: 1.45rem;
+  box-shadow: 0 12px 32px rgba(20, 50, 74, 0.06);
+  overflow: hidden;
+  animation: infoSoftLift 0.8s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)) var(--d, 120ms) both;
+  transition: transform 0.38s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)),
+              box-shadow 0.38s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)),
+              border-color 0.3s ease;
+}
+
+.page-info #wadah-info-pantai .info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #14324a 0%, #2c5778 52%, #86c7eb 100%);
+}
+
+.page-info #wadah-info-pantai .info-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(44, 87, 120, 0.3);
+  box-shadow: 0 18px 38px rgba(20, 50, 74, 0.1);
+}
+
+/* Elemen di dalam kartu ikut masuk dengan delay halus */
+.page-info .info-card-head,
+.page-info .info-rincian-grid,
+.page-info .info-fasilitas-wrap,
+.page-info .info-card-actions {
+  animation: infoSoftLift 0.7s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)) var(--d, 0ms) both;
+}
+
+.page-info .info-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid rgba(20, 50, 74, 0.09);
+}
+
+.page-info .info-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--slate-blue);
+  margin-bottom: 0.22rem;
+}
+
+.page-info .info-card-head h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 0;
+  text-align: left;
+}
+
+.page-info .info-tiket-badge {
+  flex-shrink: 0;
+  padding: 0.38rem 0.98rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(44, 87, 120, 0.2);
+  box-shadow: 0 4px 12px rgba(20, 50, 74, 0.05);
+  color: #14324a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Rincian 2 kolom sejajar */
+.page-info .info-rincian-grid {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.page-info .info-rincian-box {
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(20, 50, 74, 0.09);
+  border-radius: 1.05rem;
+}
+
+.page-info .info-meta-label {
+  display: block;
+  color: var(--slate-blue);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.3rem;
+}
+
+.page-info .info-meta-val {
+  color: var(--navy);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Fasilitas */
+.page-info .info-fasilitas-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.page-info .info-fasilitas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.page-info .info-chip {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 50, 74, 0.13);
+  color: var(--navy);
+  font-size: 0.78rem;
+  animation: infoSoftLift 0.6s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)) var(--d, 0ms) both;
+}
+
+/* Tombol aksi */
+.page-info .info-card-actions {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.page-info .info-card-actions .btn-kartu {
+  flex: 1 1 140px;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Kartu kosong & skeleton full-width */
+.page-info .info-empty-card {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 2.2rem 1.6rem;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid rgba(20, 50, 74, 0.12);
+  border-radius: 1.4rem;
+  box-shadow: 0 10px 26px rgba(20, 50, 74, 0.05);
+}
+
+.page-info .info-skeleton-card {
+  height: 240px;
+  width: 100%;
+  border-radius: 1.4rem;
+  background: linear-gradient(90deg, #e7f0f7 25%, #f4f8fc 50%, #e7f0f7 75%);
+  background-size: 200% 100%;
+  animation: infoShimmer 1.4s infinite linear var(--d, 0ms);
+}
+
+@keyframes infoSoftLift {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes infoShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Di HP: full ke kiri-kanan tanpa menyisakan ruang kosong di kanan */
+@media (max-width: 820px) {
+  .page-info #wadah-info-pantai.info-grid-elegan {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.05rem !important;
+  }
+
+  .page-info #wadah-info-pantai .info-card {
+    padding: 1.25rem 1.15rem;
+    border-radius: 1.25rem;
+  }
+
+  .page-info .info-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .page-info .info-card-head h3 {
+    font-size: 1.38rem;
+  }
+
+  .page-info .info-rincian-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-info .info-anim-in,
+  .page-info #wadah-info-pantai .info-card,
+  .page-info .info-card-head,
+  .page-info .info-rincian-grid,
+  .page-info .info-fasilitas-wrap,
+  .page-info .info-card-actions,
+  .page-info .info-chip,
+  .page-info .info-skeleton-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
