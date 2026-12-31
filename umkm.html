@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UMKM Pesisir — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description" content="Daftar warung, jajanan, dan layanan warga di seluruh pantai Kalurahan Kanigoro.">
-  <!-- Versi CSS disamakan agar perubahan terbaru ikut ter-load -->
-  <link rel="stylesheet" href="style.css?v=36">
+  <!-- Naikkan versi CSS ke v=37 agar gaya empty state terbaru langsung ter-load -->
+  <link rel="stylesheet" href="style.css?v=37">
 </head>
 
 <body>
@@ -39,18 +39,18 @@
         <!-- Filter berdasarkan lokasi pantai -->
         <div class="filter-bar" id="filter-pantai" style="display:none"></div>
 
-        <!-- Wadah kelompok kartu UMKM per pantai -->
+        <!-- Wadah utama kartu UMKM (full-width saat kosong, geser samping per pantai saat ada data) -->
         <div id="daftar-umkm">
-          <div class="umkm">
-            <article class="kartu">
-              <span class="tag">Memuat...</span>
-              <h3>Sedang mengambil data UMKM</h3>
-              <p>Mohon tunggu sebentar.</p>
-            </article>
+          <div class="umkm-empty-card">
+            <div class="umkm-empty-icon">⏳</div>
+            <span class="umkm-empty-badge">Memuat...</span>
+            <h3>Sedang mengambil data UMKM</h3>
+            <p>Mohon tunggu sebentar, kami sedang menyiapkan daftar warung dan layanan warga.</p>
           </div>
         </div>
 
-        <p class="catatan" id="catatan-umkm"></p>
+        <!-- Kotak catatan jumlah data di bagian bawah -->
+        <p class="umkm-note-box" id="catatan-umkm" style="display:none"></p>
       </div>
     </section>
   </main>
@@ -148,6 +148,23 @@
       `;
     }
 
+    // Menampilkan empty state estetik full-width agar tidak kepotong setengah layar
+    function tampilkanKosong(ikon, badge, judul, pesan) {
+      const wadah = document.getElementById('daftar-umkm');
+      wadah.innerHTML = `
+        <div class="umkm-empty-card">
+          <div class="umkm-empty-icon">${ikon}</div>
+          <span class="umkm-empty-badge">${amanHTML(badge)}</span>
+          <h3>${amanHTML(judul)}</h3>
+          <p>${amanHTML(pesan)}</p>
+          <div class="umkm-empty-actions">
+            <a href="index.html" class="btn-kartu btn-detail">Kembali ke Beranda</a>
+            <a href="info.html" class="btn-kartu btn-maps">Info &amp; Kontak Pantai</a>
+          </div>
+        </div>
+      `;
+    }
+
     // Mengelompokkan dan merender kartu UMKM per pantai agar bisa digeser samping di HP
     function tampilkanKartu(pantaiDipilih = 'Semua') {
       const wadah = document.getElementById('daftar-umkm');
@@ -156,15 +173,12 @@
         : semuaUmkm.filter(item => (item.pantai || '').toLowerCase() === pantaiDipilih.toLowerCase());
 
       if (hasil.length === 0) {
-        wadah.innerHTML = `
-          <div class="umkm">
-            <article class="kartu">
-              <span class="tag">Info</span>
-              <h3>Belum ada data UMKM pada pantai ini</h3>
-              <p>Silakan pilih lokasi pantai lain untuk melihat UMKM warga sekitar.</p>
-            </article>
-          </div>
-        `;
+        tampilkanKosong(
+          '🏪',
+          'Belum Tersedia',
+          'Belum ada data UMKM pada pantai ini',
+          'Silakan pilih lokasi pantai lain atau kembali ke halaman utama untuk melihat destinasi wisata lainnya.'
+        );
         return;
       }
 
@@ -187,23 +201,20 @@
 
     // Memuat data UMKM dari Google Sheets dan menyusun tombol filter pantai
     async function muatUMKM() {
-      const wadah = document.getElementById('daftar-umkm');
       const catatan = document.getElementById('catatan-umkm');
 
       try {
         semuaUmkm = await ambilDaftarUMKM();
 
         if (semuaUmkm.length === 0) {
-          wadah.innerHTML = `
-            <div class="umkm">
-              <article class="kartu">
-                <span class="tag">Segera Hadir</span>
-                <h3>Data UMKM sedang didata</h3>
-                <p>Daftar warung dan layanan warga di kawasan pantai Kalurahan Kanigoro akan segera tampil di sini.</p>
-              </article>
-            </div>
-          `;
-          catatan.textContent = 'Belum ada UMKM yang dipublikasikan.';
+          tampilkanKosong(
+            '🏪',
+            'Segera Hadir',
+            'Data UMKM sedang didata',
+            'Daftar warung, kuliner lokal, dan layanan warga di kawasan pantai Kalurahan Kanigoro akan segera tampil di sini.'
+          );
+          catatan.textContent = 'Belum ada UMKM yang dipublikasikan. Pantau terus pembaruan dari KKN Kelompok 7.';
+          catatan.style.display = 'block';
           return;
         }
 
@@ -228,17 +239,16 @@
 
         tampilkanKartu('Semua');
         catatan.textContent = `Menampilkan ${semuaUmkm.length} UMKM terverifikasi di kawasan wisata pantai Kalurahan Kanigoro.`;
+        catatan.style.display = 'block';
       } catch (err) {
         console.warn('Gagal memuat data UMKM:', err);
-        wadah.innerHTML = `
-          <div class="umkm">
-            <article class="kartu">
-              <span class="tag">Info</span>
-              <h3>Data UMKM belum dapat dimuat</h3>
-              <p>Silakan periksa koneksi internet Anda lalu muat ulang halaman ini.</p>
-            </article>
-          </div>
-        `;
+        tampilkanKosong(
+          '⚠️',
+          'Koneksi Terkendala',
+          'Data UMKM belum dapat dimuat',
+          'Silakan periksa koneksi internet Anda lalu muat ulang halaman ini.'
+        );
+        catatan.style.display = 'none';
       }
     }
 
