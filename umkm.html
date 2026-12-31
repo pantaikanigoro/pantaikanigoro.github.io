@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UMKM Pesisir — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description" content="Daftar warung, jajanan, dan layanan warga di seluruh pantai Kalurahan Kanigoro.">
-  <!-- Sinkronkan versi CSS agar perubahan terbaru tidak terblokir cache -->
-  <link rel="stylesheet" href="style.css?v=38">
+  <!-- Naikkan versi CSS ke v=40 agar layout foto & keterangan di dalam card ter-load -->
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
 
 <body>
@@ -33,7 +33,7 @@
           <h2>UMKM Pesisir Kanigoro</h2>
           <div class="divider-halus"></div>
           <p class="sub" style="margin-top: 1rem;">Warung, jajanan, oleh-oleh, dan layanan warga di kawasan pantai.
-            Hubungi langsung lewat WhatsApp.</p>
+            Klik foto menu untuk memperbesar, lalu hubungi langsung lewat WhatsApp.</p>
         </div>
 
         <!-- Filter berdasarkan lokasi pantai -->
@@ -54,6 +54,14 @@
       </div>
     </section>
   </main>
+
+  <!-- ==================== LIGHTBOX FOTO MENU & TEMPAT ==================== -->
+  <div id="lb" role="dialog" aria-label="Foto diperbesar" aria-hidden="true">
+    <button type="button" class="lb-close" id="lb-close" title="Tutup">&times;</button>
+    <div class="lb-stage" id="lb-stage">
+      <img id="lb-img" src="" alt="Perbesar foto UMKM">
+    </div>
+  </div>
 
   <!-- ==================== FOOTER AESTHETIC ==================== -->
   <footer class="footer-aesthetic">
@@ -127,15 +135,19 @@
       return '🏪';
     }
 
-    // Mengubah link Google Drive (bisa lebih dari satu, dipisah koma) menjadi URL gambar pertama
-    function ambilFotoPertama(fotoRaw) {
-      if (!fotoRaw) return '';
-      const pertama = String(fotoRaw).split(',')[0].trim();
-      const match = pertama.match(/\/d\/([a-zA-Z0-9_-]+)/) || pertama.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (match && match[1]) {
-        return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
-      }
-      return pertama;
+    // Memecah daftar link foto (dipisah koma) dan mengubah link Google Drive menjadi URL thumbnail
+    function ambilDaftarFoto(fotoRaw) {
+      if (!fotoRaw) return [];
+      return String(fotoRaw)
+        .split(',')
+        .map(bagian => bagian.trim())
+        .filter(Boolean)
+        .map(url => {
+          const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+          return match && match[1]
+            ? `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`
+            : url;
+        });
     }
 
     // Merapikan nama pantai agar #REF!, URL, atau kalimat persetujuan tidak jadi judul grup
@@ -157,7 +169,7 @@
           kategori: (item.kategori || '').trim(),
           menu: (item.menu || '').trim(),
           wa: (item.wa || '').trim(),
-          foto: ambilFotoPertama(item.foto),
+          fotos: ambilDaftarFoto(item.foto),
           pantai: rapikanNamaPantai(item.pantai)
         }))
         .filter(item => {
@@ -166,22 +178,46 @@
         });
     }
 
-    // Mengubah satu item UMKM menjadi markup kartu
+    // Mengubah satu item UMKM menjadi markup kartu dengan foto lainnya & keterangan di dalam card
     function buatKartuUmkm(item) {
       const waBersih = rapikanNomorWA(item.wa);
       const pesanWA = encodeURIComponent(`Halo ${item.nama}, saya melihat info usaha Anda di website Wisata Pantai Kalurahan Kanigoro.`);
       const linkWA = waBersih ? `https://wa.me/${waBersih}?text=${pesanWA}` : '';
-      const bagianFoto = item.foto
-        ? `<img class="kartu-foto" src="${amanHTML(item.foto)}" alt="${amanHTML(item.nama)}" loading="lazy" onerror="this.remove()">`
+      const fotos = item.fotos || [];
+      const fotoUtama = fotos[0] || '';
+      const fotoLain = fotos.slice(1, 3); // Tampilkan maksimal 2 foto tambahan di dalam card agar tetap ringkas
+
+      const bagianFoto = fotoUtama
+        ? `
+          <div class="kartu-foto-grid">
+            <img class="kartu-foto kartu-foto-utama" src="${amanHTML(fotoUtama)}" alt="${amanHTML(item.nama)}"
+              loading="lazy" onclick="bukaLightbox(this.src)" onerror="this.remove()">
+            ${fotoLain.map((url, i) => `
+              <img class="kartu-foto-mini" src="${amanHTML(url)}" alt="Foto menu/tempat ${i + 2} ${amanHTML(item.nama)}"
+                loading="lazy" onclick="bukaLightbox(this.src)" onerror="this.remove()">
+            `).join('')}
+          </div>
+        `
         : '';
-      const labelLokasi = item.pantai ? ` &middot; ${amanHTML(item.pantai)}` : '';
+
+      const chipWA = waBersih
+        ? `<span class="kartu-meta-chip">WA: ${amanHTML(item.wa)}</span>`
+        : `<span class="kartu-meta-chip">Kontak: Belum ada</span>`;
+      const chipFoto = fotos.length > 0
+        ? `<span class="kartu-meta-chip">${fotos.length} foto</span>`
+        : '';
 
       return `
         <article class="kartu">
           ${bagianFoto}
-          <span class="tag">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}${labelLokasi}</span>
+          <span class="tag">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}</span>
           <h3>${amanHTML(item.nama)}</h3>
           <p>${amanHTML(item.menu).replace(/\n/g, '<br>')}</p>
+          <div class="kartu-meta-box">
+            <span class="kartu-meta-chip">📍 ${amanHTML(item.pantai)}</span>
+            ${chipWA}
+            ${chipFoto}
+          </div>
           ${linkWA ? `<a href="${linkWA}" target="_blank" rel="noopener">Hubungi via WhatsApp</a>` : ''}
         </article>
       `;
@@ -237,6 +273,22 @@
         </div>
       `).join('');
     }
+
+    // Mengontrol buka/tutup lightbox untuk melihat foto menu lebih besar
+    const lb = document.getElementById('lb');
+    function bukaLightbox(src) {
+      document.getElementById('lb-img').src = src;
+      lb.classList.add('buka');
+      lb.setAttribute('aria-hidden', 'false');
+    }
+    function tutupLightbox() {
+      lb.classList.remove('buka');
+      lb.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('lb-close').addEventListener('click', tutupLightbox);
+    lb.addEventListener('click', e => {
+      if (e.target === lb || e.target.id === 'lb-stage') tutupLightbox();
+    });
 
     // Mengambil data UMKM dari Google Sheets dan menginisialisasi filter lokasi
     async function muatUMKM() {

@@ -968,3 +968,65 @@ body.page-info .umkm,
     padding: 0.6rem 0.9rem;
   }
 }
+
+/* ==================== FOTO LAINNYA & KETERANGAN DI DALAM KARTU UMKM ==================== */
+/* Wadah foto utama + foto tambahan (menu/tempat) di dalam card */
+.kartu-foto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+
+/* Foto pertama dibuat penuh 2 kolom sebagai sampul card */
+.kartu-foto-grid .kartu-foto-utama {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+  height: 150px;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+/* Foto menu / tempat lainnya di dalam card */
+.kartu-foto-mini {
+  width: 100%;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(44, 87, 120, 0.16);
+  cursor: zoom-in;
+  display: block;
+}
+
+/* Kotak keterangan tambahan (lokasi, WA, jumlah foto) di dalam card */
+.kartu-meta-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.55rem 0 0.7rem;
+}
+
+.kartu-meta-chip {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(44, 87, 120, 0.18);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+}
+
+@media (max-width: 720px) {
+  .kartu-foto-grid .kartu-foto-utama {
+    height: 118px;
+  }
+
+  .kartu-foto-mini {
+    height: 54px;
+  }
+
+  .kartu-meta-chip {
+    font-size: 0.66rem;
+    padding: 0.18rem 0.5rem;
+  }
+}
