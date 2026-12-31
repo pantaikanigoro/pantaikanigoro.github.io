@@ -4664,3 +4664,54 @@ body.layout-sticky-footer main.halaman-dalam {
     flex: 1 1 100%;
   }
 }
+
+/* ==================== HALUSKAN BINGKAI NAVBAR HALAMAN DALAM (TANPA UBAH GAYA PILL) ==================== */
+/* Menargetkan halaman selain Beranda agar tepi bawah bar gelap tidak terpotong kaku */
+.page-galeri #nav,
+.page-umkm #nav,
+.page-homestay #nav,
+.page-info #nav,
+.page-pantai #nav {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 35, 54, 0.96) 0%,
+    rgba(8, 35, 54, 0.86) 68%,
+    rgba(8, 35, 54, 0) 100%
+  ) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  padding-bottom: 0.9rem;
+}
+
+/* Samakan outline tipis di wrapper luar agar tidak ada garis kotak ganda di sudut */
+.page-galeri #nav .wrap,
+.page-umkm #nav .wrap,
+.page-homestay #nav .wrap,
+.page-info #nav .wrap,
+.page-pantai #nav .wrap {
+  border: 0 !important;
+  outline: 0 !important;
+}
+
+/* Transisi lembut saat berpindah menu atau hover tanpa mengubah bentuk pill aktif */
+.page-galeri #nav a,
+.page-umkm #nav a,
+.page-homestay #nav a,
+.page-info #nav a,
+.page-pantai #nav a {
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+/* Penyesuaian jarak tepi di HP supaya kapsul tetap lega */
+@media (max-width: 640px) {
+  .page-galeri #nav,
+  .page-umkm #nav,
+  .page-homestay #nav,
+  .page-info #nav,
+  .page-pantai #nav {
+    padding-inline: 0.55rem;
+  }
+}
