@@ -7,11 +7,11 @@
   <title>Galeri Foto — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Kumpulan foto suasana deretan pantai di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-  <!-- Versi CSS disamakan agar perubahan terbaru ikut ter-load -->
-  <link rel="stylesheet" href="style.css?v=36">
+  <!-- Naikkan versi CSS ke v=44 agar tampilan galeri aesthetic & animasi baru langsung ter-load -->
+  <link rel="stylesheet" href="style.css?v=44">
 </head>
 
-<body>
+<body class="layout-sticky-footer">
 
   <!-- ==================== NAVBAR FLOATING GLASS PILL ==================== -->
   <nav id="nav">
@@ -26,24 +26,41 @@
     </div>
   </nav>
 
-  <main class="halaman-dalam">
+  <main class="halaman-dalam galeri-page-bg">
+    <!-- Dekorasi cahaya lembut bergerak agar halaman tidak terasa kosong -->
+    <div class="galeri-orb galeri-orb-1" aria-hidden="true"></div>
+    <div class="galeri-orb galeri-orb-2" aria-hidden="true"></div>
+
     <section id="foto">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap galeri-wrap">
+        <div class="section-head galeri-anim-in">
           <span class="eyebrow">Dokumentasi Visual</span>
           <h2>Galeri Pesisir Kanigoro</h2>
           <div class="divider-halus"></div>
-          <p class="sub" style="margin-top: 1rem;">Kumpulan potret suasana dari berbagai pantai di Kalurahan Kanigoro.
-          </p>
+          <p class="sub" style="margin-top: 1rem;">Kumpulan potret suasana dari berbagai pantai di Kalurahan Kanigoro.</p>
         </div>
 
+        <!-- Ringkasan jumlah foto & pantai (tampil otomatis setelah data termuat) -->
+        <div class="galeri-stats-bar galeri-anim-in" id="galeri-stats" style="display:none"></div>
+
         <!-- Tombol filter per pantai -->
-        <div class="filter-bar" id="filter-galeri" style="display:none"></div>
+        <div class="filter-bar galeri-filter-bar galeri-anim-in" id="filter-galeri" style="display:none"></div>
 
         <!-- Wadah kelompok galeri per pantai -->
-        <div id="wadah-galeri"></div>
+        <div id="wadah-galeri">
+          <!-- Skeleton shimmer sementara data dimuat agar tidak kosong -->
+          <div class="galeri-skeleton-grid" aria-hidden="true">
+            <div class="galeri-skeleton-card"></div>
+            <div class="galeri-skeleton-card"></div>
+            <div class="galeri-skeleton-card"></div>
+          </div>
+        </div>
 
-        <p class="petunjuk" id="petunjuk-galeri">Memuat galeri foto...</p>
+        <!-- Kotak petunjuk aesthetic -->
+        <div class="galeri-hint-box" id="petunjuk-galeri">
+          <span class="galeri-hint-icon">⏳</span>
+          <span id="petunjuk-galeri-teks">Memuat galeri foto...</span>
+        </div>
       </div>
     </section>
   </main>
@@ -145,17 +162,28 @@
 
     let semuaFoto = [];
 
-    // Mengelompokkan foto berdasarkan nama pantai agar tiap pantai punya baris geser samping sendiri
+    // Memperbarui teks & ikon pada kotak petunjuk di bawah galeri
+    function setPetunjuk(ikon, teks) {
+      const box = document.getElementById('petunjuk-galeri');
+      box.innerHTML = `<span class="galeri-hint-icon">${ikon}</span><span id="petunjuk-galeri-teks">${amanHTML(teks)}</span>`;
+    }
+
+    // Mengelompokkan foto berdasarkan nama pantai dan memberi animasi bertahap (stagger)
     function tampilkanFoto(pantaiDipilih = 'Semua') {
       const wadah = document.getElementById('wadah-galeri');
-      const petunjuk = document.getElementById('petunjuk-galeri');
       const hasil = pantaiDipilih === 'Semua'
         ? semuaFoto
         : semuaFoto.filter(f => (f.pantai || '').toLowerCase() === pantaiDipilih.toLowerCase());
 
       if (hasil.length === 0) {
-        wadah.innerHTML = '';
-        petunjuk.textContent = 'Belum ada foto yang dipublikasikan untuk kategori ini.';
+        wadah.innerHTML = `
+          <div class="galeri-empty-state">
+            <div class="galeri-empty-icon">📷</div>
+            <h3>Belum ada foto untuk kategori ini</h3>
+            <p>Silakan pilih lokasi pantai lain untuk melihat dokumentasi suasana pesisir Kanigoro.</p>
+          </div>
+        `;
+        setPetunjuk('ℹ️', 'Pilih tombol pantai lain di atas untuk melihat foto lainnya.');
         return;
       }
 
@@ -166,47 +194,78 @@
         grupMap.get(namaPantai).push(item);
       });
 
-      petunjuk.textContent = 'Geser ke samping pada tiap pantai, lalu ketuk foto untuk memperbesar.';
+      setPetunjuk('✨', 'Geser ke samping pada tiap pantai (HP), lalu ketuk foto untuk memperbesar.');
+
+      let delayGlobal = 0;
       wadah.innerHTML = [...grupMap.entries()].map(([namaPantai, daftarFoto]) => `
-        <div class="galeri-grup">
-          <h3 class="galeri-grup-judul">${amanHTML(namaPantai)}</h3>
-          <div class="galeri-grid">
-            ${daftarFoto.map(item => `
-              <figure>
-                <img src="${amanHTML(item.url)}" alt="${amanHTML(item.ket)}" loading="lazy" onerror="this.parentElement.remove()">
-                <figcaption>${amanHTML(item.ket)}</figcaption>
-              </figure>
-            `).join('')}
+        <section class="galeri-grup-aesthetic">
+          <div class="galeri-grup-header">
+            <h3 class="galeri-grup-judul">
+              <span class="galeri-judul-dot" aria-hidden="true"></span>
+              ${amanHTML(namaPantai)}
+            </h3>
+            <span class="galeri-count-badge">${daftarFoto.length} foto</span>
           </div>
-        </div>
+          <div class="galeri-grid-aesthetic">
+            ${daftarFoto.map(item => {
+              const delay = (delayGlobal++ * 65);
+              return `
+                <figure class="galeri-card-item" style="animation-delay:${delay}ms">
+                  <div class="galeri-card-img-wrap">
+                    <img src="${amanHTML(item.url)}" alt="${amanHTML(item.ket)}" loading="lazy"
+                      onerror="this.closest('.galeri-card-item').remove()">
+                    <span class="galeri-zoom-pill" aria-hidden="true">⤢ Lihat</span>
+                  </div>
+                  <figcaption>
+                    <span>${amanHTML(item.ket)}</span>
+                  </figcaption>
+                </figure>
+              `;
+            }).join('')}
+          </div>
+        </section>
       `).join('');
 
-      wadah.querySelectorAll('figure').forEach(fig => {
+      wadah.querySelectorAll('.galeri-card-item').forEach(fig => {
         const foto = fig.querySelector('img');
-        const cap = fig.querySelector('figcaption');
+        const cap = fig.querySelector('figcaption span');
         if (!foto) return;
-        foto.addEventListener('click', () => {
+        fig.addEventListener('click', () => {
           bukaLightbox(foto.src, cap ? cap.textContent : foto.alt);
         });
       });
     }
 
-    // Memuat data galeri dari Google Sheets dan membuat tombol filter pantai
+    // Memuat data galeri dari Google Sheets dan membuat ringkasan + tombol filter pantai
     async function muatGaleri() {
-      const petunjuk = document.getElementById('petunjuk-galeri');
       try {
         semuaFoto = await ambilGaleriPantai();
 
         if (semuaFoto.length === 0) {
-          petunjuk.textContent = 'Galeri foto pantai sedang dalam proses pengisian.';
+          document.getElementById('wadah-galeri').innerHTML = `
+            <div class="galeri-empty-state">
+              <div class="galeri-empty-icon">🌊</div>
+              <h3>Galeri sedang dipersiapkan</h3>
+              <p>Dokumentasi foto pantai di Kalurahan Kanigoro sedang dalam proses pengisian.</p>
+            </div>
+          `;
+          setPetunjuk('📷', 'Pantau terus pembaruan galeri dari KKN Kelompok 7.');
           return;
         }
 
-        const daftarPantai = ['Semua', ...new Set(semuaFoto.map(f => f.pantai).filter(Boolean))];
+        const daftarNamaPantai = [...new Set(semuaFoto.map(f => f.pantai).filter(Boolean))];
+        const statsBar = document.getElementById('galeri-stats');
+        statsBar.style.display = 'flex';
+        statsBar.innerHTML = `
+          <span class="galeri-stat-chip">📸 <strong>${semuaFoto.length}</strong> Foto</span>
+          <span class="galeri-stat-chip">🏖️ <strong>${daftarNamaPantai.length}</strong> Pantai</span>
+        `;
+
+        const daftarFilter = ['Semua', ...daftarNamaPantai];
         const wadahFilter = document.getElementById('filter-galeri');
-        if (daftarPantai.length > 2) {
+        if (daftarFilter.length > 2) {
           wadahFilter.style.display = 'flex';
-          wadahFilter.innerHTML = daftarPantai.map((nama, idx) => `
+          wadahFilter.innerHTML = daftarFilter.map((nama, idx) => `
             <button type="button" class="filter-btn ${idx === 0 ? 'aktif' : ''}" data-pantai="${amanHTML(nama)}">
               ${amanHTML(nama)}
             </button>
@@ -224,7 +283,14 @@
         tampilkanFoto('Semua');
       } catch (err) {
         console.warn('Gagal memuat galeri:', err);
-        petunjuk.textContent = 'Galeri foto belum dapat dimuat saat ini.';
+        document.getElementById('wadah-galeri').innerHTML = `
+          <div class="galeri-empty-state">
+            <div class="galeri-empty-icon">⚠️</div>
+            <h3>Koneksi sedang terkendala</h3>
+            <p>Galeri foto belum dapat dimuat saat ini. Silakan periksa koneksi internet lalu muat ulang halaman.</p>
+          </div>
+        `;
+        setPetunjuk('↻', 'Muat ulang halaman untuk mencoba lagi.');
       }
     }
 
