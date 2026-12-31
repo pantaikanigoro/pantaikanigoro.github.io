@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UMKM Pesisir — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description" content="Daftar warung, jajanan, dan layanan warga di seluruh pantai Kalurahan Kanigoro.">
-  <!-- Sinkronkan versi CSS dengan revisi galeri detail UMKM -->
-  <link rel="stylesheet" href="style.css?v=43">
+  <!-- Naikkan versi CSS ke v=46 agar desain baru, animasi soft & sticky footer langsung ter-load -->
+  <link rel="stylesheet" href="style.css?v=46">
 </head>
 
-<body>
+<body class="layout-sticky-footer page-umkm">
 
   <!-- ==================== NAVBAR FLOATING GLASS PILL ==================== -->
   <nav id="nav">
@@ -25,32 +25,41 @@
     </div>
   </nav>
 
-  <main class="halaman-dalam">
+  <main class="halaman-dalam umkm-page-bg">
+    <!-- Dekorasi cahaya lembut bergerak agar latar belakang tidak kaku -->
+    <div class="umkm-orb umkm-orb-1" aria-hidden="true"></div>
+    <div class="umkm-orb umkm-orb-2" aria-hidden="true"></div>
+
     <section id="umkm">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap umkm-wrap">
+        <div class="section-head umkm-anim-in">
           <span class="eyebrow">Dari Warga Kanigoro</span>
           <h2 id="judul-halaman-umkm">UMKM Pesisir Kanigoro</h2>
           <div class="divider-halus"></div>
-          <p class="sub" id="sub-halaman-umkm" style="margin-top: 1rem;">Warung, jajanan, oleh-oleh, dan layanan warga di kawasan pantai.
-            Klik Lihat Detail untuk masuk ke halaman lengkap atau scan QR untuk WhatsApp.</p>
+          <p class="sub" id="sub-halaman-umkm" style="margin-top: 1rem;">
+            Warung, jajanan, oleh-oleh, dan layanan warga di kawasan pantai.
+            Klik Lihat Detail untuk info lengkap atau scan QR untuk WhatsApp.
+          </p>
         </div>
 
+        <!-- Ringkasan jumlah UMKM & pantai (otomatis tampil di mode daftar) -->
+        <div class="umkm-stats-bar umkm-anim-in" id="umkm-stats" style="display:none"></div>
+
         <!-- Filter berdasarkan lokasi pantai (hanya tampil di mode daftar) -->
-        <div class="filter-bar" id="filter-pantai" style="display:none"></div>
+        <div class="filter-bar umkm-anim-in" id="filter-pantai" style="display:none"></div>
 
         <!-- Wadah utama daftar kartu ATAU halaman detail UMKM -->
         <div id="daftar-umkm">
-          <div class="umkm-empty-card">
-            <div class="umkm-empty-icon">⏳</div>
-            <span class="umkm-empty-badge">Memuat...</span>
-            <h3>Sedang mengambil data UMKM</h3>
-            <p>Mohon tunggu sebentar, kami sedang menyiapkan daftar warung dan layanan warga.</p>
+          <!-- Skeleton shimmer sementara data dimuat agar tidak kosong -->
+          <div class="umkm-skeleton-grid" aria-hidden="true">
+            <div class="umkm-skeleton-card"></div>
+            <div class="umkm-skeleton-card"></div>
+            <div class="umkm-skeleton-card"></div>
           </div>
         </div>
 
         <!-- Kotak catatan jumlah data di bagian bawah -->
-        <p class="umkm-note-box" id="catatan-umkm" style="display:none"></p>
+        <p class="umkm-note-box umkm-note-aesthetic" id="catatan-umkm" style="display:none"></p>
       </div>
     </section>
   </main>
@@ -61,6 +70,7 @@
     <div class="lb-stage" id="lb-stage">
       <img id="lb-img" src="" alt="Perbesar foto UMKM">
     </div>
+    <p class="lb-caption" id="lb-caption"></p>
   </div>
 
   <!-- ==================== FOOTER AESTHETIC ==================== -->
@@ -136,7 +146,7 @@
       return '🏪';
     }
 
-    // Mengubah satu URL/ID Google Drive menjadi URL thumbnail yang bisa dimuat di browser
+    // Mengubah satu URL/ID Google Drive menjadi URL thumbnail yang stabil di browser
     function keThumbnailDrive(urlAtauId) {
       const teks = String(urlAtauId || '').trim();
       if (!teks) return '';
@@ -160,7 +170,7 @@
       return [...new Set(hasil)];
     }
 
-    // Mengumpulkan semua foto UMKM (mendukung array foto dari sheet.js maupun kolom terpisah)
+    // Mengumpulkan seluruh foto UMKM (Usaha, Menu, Fasilitas, maupun foto tambahan)
     function kelompokkanGaleriUmkm(item) {
       const galeri = [];
       const sumberUtama = item.fotos || item.fotoList || item.foto || '';
@@ -189,7 +199,7 @@
       return galeri;
     }
 
-    // Merapikan nama pantai agar #REF!, URL, atau kalimat persetujuan tidak jadi judul grup
+    // Merapikan nama pantai agar #REF!, URL, atau teks persetujuan tidak jadi judul grup
     function rapikanNamaPantai(pantai) {
       const teks = (pantai || '').trim();
       const rendah = teks.toLowerCase();
@@ -199,7 +209,7 @@
       return teks;
     }
 
-    // Menyaring baris sisa header, error formula, atau kalimat persetujuan
+    // Menyaring baris sisa header, error formula, atau teks persetujuan
     function normalisasiDataUmkm(daftar) {
       const terlarang = ['nama usaha/warung', 'jenis pengajuan', 'kategori usaha', 'foto produk/tempat usaha', '#ref!'];
       return (daftar || [])
@@ -228,7 +238,7 @@
         });
     }
 
-    // Membuka tampilan halaman detail UMKM menggunakan query param ?id=index
+    // Membuka halaman detail UMKM menggunakan query param ?id=index
     function bukaHalamanDetail(indexGlobal) {
       const url = new URL(window.location.href);
       url.searchParams.set('id', String(indexGlobal));
@@ -237,7 +247,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Kembali ke halaman daftar utama UMKM
+    // Kembali ke daftar utama UMKM
     function kembaliKeDaftar() {
       detailAktifIndex = null;
       const url = new URL(window.location.href);
@@ -247,7 +257,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Merender ulang grid foto di halaman detail sesuai tab yang dipilih
+    // Merender grid galeri di halaman detail sesuai tab kategori yang dipilih
     function renderGridGaleriDetail(tipeDipilih = 'semua') {
       const item = semuaUmkm[detailAktifIndex];
       const grid = document.getElementById('umkm-detail-galeri-grid');
@@ -262,11 +272,12 @@
         return;
       }
 
-      grid.innerHTML = daftar.map(g => `
-        <div class="umkm-galeri-item" onclick="bukaLightbox('${amanHTML(g.url)}')">
+      grid.innerHTML = daftar.map((g, i) => `
+        <div class="umkm-galeri-item" style="animation-delay:${Math.min(i * 75, 450)}ms" onclick="bukaLightbox('${amanHTML(g.url)}', '${amanHTML(g.label)} — ${amanHTML(item.nama)}')">
           <img src="${amanHTML(g.url)}" alt="${amanHTML(g.label)} ${amanHTML(item.nama)}" loading="lazy"
             onerror="this.closest('.umkm-galeri-item').style.opacity='0.45'; this.alt='Foto belum dapat diakses (cek izin Drive)';">
           <span class="umkm-galeri-tag">${amanHTML(g.label)}</span>
+          <span class="umkm-zoom-pill" aria-hidden="true">⤢</span>
         </div>
       `).join('');
     }
@@ -276,12 +287,14 @@
       const item = semuaUmkm[indexGlobal];
       const wadah = document.getElementById('daftar-umkm');
       const filterBar = document.getElementById('filter-pantai');
+      const statsBar = document.getElementById('umkm-stats');
       const catatan = document.getElementById('catatan-umkm');
       const judulHalaman = document.getElementById('judul-halaman-umkm');
       const subHalaman = document.getElementById('sub-halaman-umkm');
 
       detailAktifIndex = indexGlobal;
       filterBar.style.display = 'none';
+      statsBar.style.display = 'none';
       catatan.style.display = 'none';
 
       if (!item) {
@@ -322,17 +335,19 @@
         ? `
           <div class="umkm-detail-qr">
             <img src="${amanHTML(item.qrWA)}" alt="QR WhatsApp ${amanHTML(item.nama)}">
-            <small>Scan QR untuk membuka chat WhatsApp usaha.</small>
+            <small>Scan QR untuk chat langsung ke WhatsApp usaha.</small>
           </div>
         `
         : '';
 
       wadah.innerHTML = `
-        <div class="umkm-detail-page">
+        <div class="umkm-detail-page umkm-anim-in">
           <a href="umkm.html" class="umkm-detail-back" onclick="event.preventDefault(); kembaliKeDaftar();">&larr; Kembali ke Daftar UMKM</a>
-          <span class="tag">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}</span>
-          <h3 class="umkm-detail-title">${amanHTML(item.nama)}</h3>
-          <div class="umkm-detail-meta">📍 ${amanHTML(item.pantai)}</div>
+          <div class="umkm-detail-head">
+            <span class="umkm-badge-kat">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}</span>
+            <h3 class="umkm-detail-title">${amanHTML(item.nama)}</h3>
+            <div class="umkm-detail-meta">📍 ${amanHTML(item.pantai)} &middot; ${item.galeri.length} foto terdokumentasi</div>
+          </div>
 
           ${galeriPanelHTML}
 
@@ -366,21 +381,24 @@
       }
     }
 
-    // Mengubah satu item UMKM menjadi kartu gaya destinasi (tanpa nomor urut)
-    function buatKartuUmkm(item, indexGlobal) {
+    // Mengubah satu item UMKM menjadi kartu gaya destinasi (tanpa nomor urut) + animasi bertahap
+    function buatKartuUmkm(item, indexGlobal, animIndex) {
       const fotoUtama = item.fotos[0] || '';
+      const delay = Math.min(animIndex * 85, 595);
       const qrCard = item.qrWA
         ? `
-          <div class="umkm-qr-box" title="Scan QR untuk WhatsApp ${amanHTML(item.nama)}">
+          <div class="umkm-qr-box" title="Scan QR untuk WhatsApp ${amanHTML(item.nama)}" onclick="event.stopPropagation()">
             <img src="${amanHTML(item.qrWA)}" alt="QR WA ${amanHTML(item.nama)}" loading="lazy" onerror="this.parentElement.remove()">
           </div>
         `
         : '';
 
       return `
-        <article class="umkm-card-destinasi" onclick="bukaHalamanDetail(${indexGlobal})" style="cursor:pointer;">
+        <article class="umkm-card-destinasi" style="animation-delay:${delay}ms" onclick="bukaHalamanDetail(${indexGlobal})">
           <div class="umkm-card-media">
             ${fotoUtama ? `<img src="${amanHTML(fotoUtama)}" alt="${amanHTML(item.nama)}" loading="lazy" onerror="this.remove()">` : ''}
+            <span class="umkm-media-chip">${ikonKategori(item.kategori)} ${amanHTML(item.kategori || 'UMKM')}</span>
+            ${item.fotos.length > 1 ? `<span class="umkm-media-count">📷 ${item.fotos.length}</span>` : ''}
           </div>
           <div class="umkm-card-body">
             <h3>${amanHTML(item.nama)}</h3>
@@ -400,7 +418,7 @@
     function tampilkanKosong(ikon, badge, judul, pesan) {
       const wadah = document.getElementById('daftar-umkm');
       wadah.innerHTML = `
-        <div class="umkm-empty-card">
+        <div class="umkm-empty-card umkm-anim-in">
           <div class="umkm-empty-icon">${ikon}</div>
           <span class="umkm-empty-badge">${amanHTML(badge)}</span>
           <h3>${amanHTML(judul)}</h3>
@@ -413,7 +431,7 @@
       `;
     }
 
-    // Mengelompokkan kartu UMKM berdasarkan pantai untuk tata letak geser samping di HP
+    // Mengelompokkan kartu UMKM berdasarkan pantai (grid di web, geser samping di HP)
     function tampilkanKartu(pantaiDipilih = 'Semua') {
       const wadah = document.getElementById('daftar-umkm');
       const hasil = semuaUmkm
@@ -437,25 +455,35 @@
         grupMap.get(namaPantai).push(entry);
       });
 
+      let animCounter = 0;
       wadah.innerHTML = [...grupMap.entries()].map(([namaPantai, daftarEntry]) => `
-        <div class="grup-geser-pantai">
-          <h3 class="grup-geser-judul">${amanHTML(namaPantai)}</h3>
-          <div class="umkm">
-            ${daftarEntry.map(entry => buatKartuUmkm(entry.item, entry.indexGlobal)).join('')}
+        <section class="umkm-grup-section">
+          <div class="umkm-grup-header">
+            <h3 class="umkm-grup-judul">
+              <span class="umkm-judul-dot" aria-hidden="true"></span>
+              ${amanHTML(namaPantai)}
+            </h3>
+            <span class="umkm-count-badge">${daftarEntry.length} UMKM</span>
           </div>
-        </div>
+          <div class="umkm-grid-aesthetic">
+            ${daftarEntry.map(entry => buatKartuUmkm(entry.item, entry.indexGlobal, animCounter++)).join('')}
+          </div>
+        </section>
       `).join('');
     }
 
-    // Menampilkan mode daftar utama UMKM + filter lokasi
+    // Menampilkan mode daftar utama UMKM + ringkasan & filter lokasi
     function tampilkanDaftarUtama() {
       const catatan = document.getElementById('catatan-umkm');
       const wadahFilter = document.getElementById('filter-pantai');
+      const statsBar = document.getElementById('umkm-stats');
+
       document.title = 'UMKM Pesisir — Wisata Pantai Kalurahan Kanigoro';
       document.getElementById('judul-halaman-umkm').textContent = 'UMKM Pesisir Kanigoro';
-      document.getElementById('sub-halaman-umkm').textContent = 'Warung, jajanan, oleh-oleh, dan layanan warga di kawasan pantai. Klik Lihat Detail untuk masuk ke halaman lengkap atau scan QR untuk WhatsApp.';
+      document.getElementById('sub-halaman-umkm').textContent = 'Warung, jajanan, oleh-oleh, dan layanan warga di kawasan pantai. Klik Lihat Detail untuk info lengkap atau scan QR untuk WhatsApp.';
 
       if (semuaUmkm.length === 0) {
+        statsBar.style.display = 'none';
         tampilkanKosong(
           '🏪',
           'Segera Hadir',
@@ -467,7 +495,14 @@
         return;
       }
 
-      const daftarPantai = ['Semua', ...new Set(semuaUmkm.map(u => u.pantai).filter(Boolean))];
+      const daftarNamaPantai = [...new Set(semuaUmkm.map(u => u.pantai).filter(Boolean))];
+      statsBar.style.display = 'flex';
+      statsBar.innerHTML = `
+        <span class="umkm-stat-chip">🏪 <strong>${semuaUmkm.length}</strong> UMKM</span>
+        <span class="umkm-stat-chip">🏖️ <strong>${daftarNamaPantai.length}</strong> Pantai</span>
+      `;
+
+      const daftarPantai = ['Semua', ...daftarNamaPantai];
       if (daftarPantai.length > 2) {
         wadahFilter.style.display = 'flex';
         wadahFilter.innerHTML = daftarPantai.map((nama, idx) => `
@@ -483,17 +518,23 @@
             tampilkanKartu(btn.dataset.pantai);
           });
         });
+      } else {
+        wadahFilter.style.display = 'none';
       }
 
       tampilkanKartu('Semua');
-      catatan.textContent = `Menampilkan ${semuaUmkm.length} UMKM terverifikasi di kawasan wisata pantai Kalurahan Kanigoro.`;
+      catatan.textContent = '✨ Ketuk kartu untuk info lengkap · scan QR untuk WhatsApp.';
       catatan.style.display = 'block';
     }
 
     // Mengontrol buka/tutup lightbox untuk melihat foto menu/fasilitas lebih besar
     const lb = document.getElementById('lb');
-    function bukaLightbox(src) {
-      document.getElementById('lb-img').src = src;
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+
+    function bukaLightbox(src, caption = '') {
+      lbImg.src = src;
+      lbCaption.textContent = caption;
       lb.classList.add('buka');
       lb.setAttribute('aria-hidden', 'false');
     }
@@ -504,6 +545,9 @@
     document.getElementById('lb-close').addEventListener('click', tutupLightbox);
     lb.addEventListener('click', e => {
       if (e.target === lb || e.target.id === 'lb-stage') tutupLightbox();
+    });
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape') tutupLightbox();
     });
 
     // Mendukung tombol Back/Forward browser saat berpindah antara daftar dan halaman detail
