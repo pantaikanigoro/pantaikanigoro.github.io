@@ -7,11 +7,11 @@
   <title>Detail Pantai — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Informasi lengkap, galeri foto, tarif tiket, kontak pengelola, dan UMKM di pantai Kalurahan Kanigoro.">
-  <!-- Versi CSS v=29 -->
-  <link rel="stylesheet" href="style.css?v=36">
+  <!-- Menggunakan CSS v=54 agar gaya biru lembut, animasi slow & responsif HP aktif -->
+  <link rel="stylesheet" href="style.css?v=54">
 </head>
 
-<body>
+<body class="layout-sticky-footer page-pantai">
 
   <!-- ==================== NAVBAR FLOATING GLASS PILL ==================== -->
   <nav id="nav">
@@ -21,61 +21,93 @@
         <li><a href="galeri.html">Galeri</a></li>
         <li><a href="umkm.html">UMKM</a></li>
         <li><a href="homestay.html">Homestay</a></li>
-        <li><a href="info.html">Info</a></li>
+        <li><a href="info.html" class="aktif">Info</a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="halaman-dalam">
-    <!-- HEADER & NARASI PANTAI -->
-    <section style="padding-bottom:2rem">
-      <div class="wrap">
-        <!-- Tombol kembali bersih tanpa tanda panah -->
-        <a href="index.html" class="kembali">Kembali ke daftar semua pantai</a>
-        <h2 id="judul-pantai">Memuat data pantai...</h2>
-        <p class="sub" id="tagline-pantai"></p>
+  <main class="halaman-dalam pnt-page-bg">
+    <!-- Nuansa cahaya biru pesisir lembut di latar belakang -->
+    <div class="pnt-blue-wash" aria-hidden="true"></div>
 
-        <div id="wadah-sampul" style="margin-bottom:2rem"></div>
-        <div class="teks" id="wadah-narasi"></div>
-      </div>
-    </section>
-
-    <!-- GALERI FOTO KHUSUS PANTAI INI -->
-    <section id="bagian-galeri" style="padding-inline:0; padding-top:1rem; display:none">
-      <div class="wrap">
-        <h2>Galeri foto</h2>
-        <p class="sub">Suasana dan sudut menarik di sekitar pantai ini.</p>
-      </div>
-      <div class="galeri" id="wadah-galeri"></div>
-      <div class="wrap">
-        <p class="petunjuk" style="text-align:left">Geser ke samping, ketuk foto untuk memperbesar.</p>
-      </div>
-    </section>
-
-    <!-- INFO KUNJUNGAN, TIKET QR MAPS & KONTAK PENGELOLA -->
-    <section id="bagian-info" style="padding-top:2rem; display:none">
-      <div class="wrap">
-        <h2>Info kunjungan &amp; pengelola</h2>
-        <dl class="info" id="daftar-info"></dl>
-
-        <div class="aksi" style="margin-top:1.8rem;">
-          <a class="tombol" id="btn-maps" href="#" target="_blank" rel="noopener">Petunjuk arah</a>
-          <a class="tombol garis" id="btn-wa" href="#" target="_blank" rel="noopener" style="display:none">WhatsApp
-            pengelola</a>
-          <a class="tombol garis" id="btn-ig" href="#" target="_blank" rel="noopener" style="display:none">Instagram</a>
+    <!-- ==================== HEADER, SAMPUL & NARASI PANTAI ==================== -->
+    <section class="pnt-section">
+      <div class="wrap pnt-wrap">
+        <div class="pnt-topbar pnt-slow-in" style="--d: 0ms;">
+          <a href="index.html" class="btn-kartu btn-maps pnt-back-btn">Kembali ke daftar semua pantai</a>
         </div>
 
-        <div id="wadah-tiket-maps"></div>
-        <div id="wadah-peta"></div>
+        <article class="pnt-surface pnt-hero-card pnt-slow-in" style="--d: 120ms;">
+          <div class="pnt-hero-head">
+            <span class="pnt-kicker">Wisata Pantai Kanigoro</span>
+            <h2 id="judul-pantai">Memuat data pantai...</h2>
+            <p class="sub" id="tagline-pantai"></p>
+          </div>
+
+          <!-- Wadah foto sampul utama pantai -->
+          <div id="wadah-sampul" class="pnt-sampul-wrap"></div>
+
+          <!-- Wadah narasi deskripsi pantai -->
+          <div class="teks pnt-narasi" id="wadah-narasi"></div>
+        </article>
       </div>
     </section>
 
-    <!-- UMKM DI SEKITAR PANTAI INI -->
-    <section id="bagian-umkm" style="padding-top:2rem; display:none">
-      <div class="wrap">
-        <h2>UMKM di pantai ini</h2>
-        <p class="sub">Warung dan layanan warga yang tersedia di area pantai ini.</p>
-        <div class="umkm" id="wadah-umkm"></div>
+    <!-- ==================== GALERI FOTO KHUSUS PANTAI INI ==================== -->
+    <section id="bagian-galeri" class="pnt-section" style="display:none">
+      <div class="wrap pnt-wrap">
+        <div class="pnt-surface pnt-slow-in" style="--d: 220ms;">
+          <div class="pnt-section-head">
+            <span class="pnt-kicker">Dokumentasi</span>
+            <h2>Galeri foto</h2>
+            <p class="sub">Suasana dan sudut menarik di sekitar pantai ini.</p>
+          </div>
+
+          <div class="galeri pnt-galeri-strip" id="wadah-galeri"></div>
+          <p class="petunjuk pnt-galeri-hint">Geser ke samping, ketuk foto untuk memperbesar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INFO KUNJUNGAN, QR MAPS & PENGELOLA ==================== -->
+    <section id="bagian-info" class="pnt-section" style="display:none">
+      <div class="wrap pnt-wrap">
+        <div class="pnt-surface pnt-slow-in" style="--d: 280ms;">
+          <div class="pnt-section-head">
+            <span class="pnt-kicker">Direktori Resmi</span>
+            <h2>Info kunjungan dan pengelola</h2>
+          </div>
+
+          <!-- Daftar rincian info kunjungan (lokasi, jam buka, tiket, parkir, fasilitas) -->
+          <dl class="info pnt-info-grid" id="daftar-info"></dl>
+
+          <!-- Tombol aksi utama: Maps, WhatsApp & Instagram -->
+          <div class="pnt-aksi-utama">
+            <a class="btn-kartu btn-maps" id="btn-maps" href="#" target="_blank" rel="noopener">Petunjuk arah</a>
+            <a class="btn-kartu btn-wa" id="btn-wa" href="#" target="_blank" rel="noopener" style="display:none">WhatsApp pengelola</a>
+            <a class="btn-kartu btn-detail" id="btn-ig" href="#" target="_blank" rel="noopener" style="display:none">Instagram</a>
+          </div>
+
+          <!-- Wadah QR Code Google Maps -->
+          <div id="wadah-tiket-maps"></div>
+
+          <!-- Wadah iframe peta Google Maps -->
+          <div id="wadah-peta"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UMKM DI SEKITAR PANTAI INI ==================== -->
+    <section id="bagian-umkm" class="pnt-section" style="display:none">
+      <div class="wrap pnt-wrap">
+        <div class="pnt-surface pnt-slow-in" style="--d: 340ms;">
+          <div class="pnt-section-head">
+            <span class="pnt-kicker">Ekonomi Lokal</span>
+            <h2>UMKM di pantai ini</h2>
+            <p class="sub">Warung dan layanan warga yang tersedia di area pantai ini.</p>
+          </div>
+          <div class="pnt-umkm-grid" id="wadah-umkm"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -102,7 +134,7 @@
     <div class="wrap footer-inner">
       <div class="footer-brand">Wisata Pantai Kanigoro</div>
       <p class="footer-lokasi">Kalurahan Kanigoro &middot; Kapanewon Saptosari &middot; Gunungkidul, DIY</p>
-      <p class="footer-ajak">Temukan keseruan &amp; dokumentasi terbaru kami</p>
+      <p class="footer-ajak">Temukan keseruan dan dokumentasi terbaru kami</p>
 
       <div class="footer-sosmed">
         <a href="https://www.tiktok.com/@kknt7_kanigoro2026" target="_blank" rel="noopener noreferrer"
@@ -139,7 +171,7 @@
       <div class="footer-divider"></div>
 
       <p class="footer-credit">
-        &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla &amp; Manda</strong>, KKN
+        &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla dan Manda</strong>, KKN
         Kelompok 7
       </p>
     </div>
@@ -147,6 +179,7 @@
 
   <script src="sheet.js"></script>
   <script>
+    // Mengontrol buka/tutup lightbox foto galeri
     const lb = document.getElementById('lb');
     const lbImg = document.getElementById('lb-img');
     function tutupLightbox() {
@@ -157,8 +190,11 @@
     lb.addEventListener('click', e => {
       if (e.target === lb || e.target.id === 'lb-stage') tutupLightbox();
     });
-    addEventListener('keydown', e => { if (e.key === 'Escape') tutupLightbox(); });
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape') tutupLightbox();
+    });
 
+    // Mengambil data pantai, galeri, dan UMKM dari Google Sheets lalu merender ke halaman
     async function muatDetailPantai() {
       const params = new URLSearchParams(window.location.search);
       const idDicari = (params.get('id') || '').trim().toLowerCase();
@@ -175,104 +211,123 @@
           return;
         }
 
+        // Judul & tagline utama
         document.title = `${pantai.nama} — Wisata Pantai Kalurahan Kanigoro`;
         document.getElementById('judul-pantai').textContent = pantai.nama;
         document.getElementById('tagline-pantai').textContent = pantai.tagline || 'Kalurahan Kanigoro, Saptosari, Gunungkidul';
 
+        // Foto sampul utama
         if (pantai.fotoUtama) {
           document.getElementById('wadah-sampul').innerHTML = `
-        <img src="${amanHTML(pantai.fotoUtama)}" alt="${amanHTML(pantai.nama)}"
-          style="width:100%;max-height:460px;object-fit:cover;border-radius:1.2rem;border:1px solid var(--line)"
-          onerror="this.remove()">
-      `;
+            <div class="pnt-sampul-frame">
+              <img src="${amanHTML(pantai.fotoUtama)}" alt="${amanHTML(pantai.nama)}" loading="lazy" onerror="this.closest('.pnt-sampul-frame').remove()">
+            </div>
+          `;
         }
 
+        // Narasi pantai
         if (pantai.narasi) {
           const paragraf = pantai.narasi.split(/\n+/).filter(Boolean);
           document.getElementById('wadah-narasi').innerHTML = paragraf.map(t => `<p>${amanHTML(t)}</p>`).join('');
         }
 
+        // Tampilkan bagian info kunjungan
         document.getElementById('bagian-info').style.display = 'block';
 
-        // Ubah teks fasilitas menjadi poin-poin rapi (bullet list)
+        // Ubah daftar fasilitas menjadi chip kecil yang rapi
         const teksFasilitas = pantai.fasilitas || 'Area parkir, toilet, mushola, warung';
-        const htmlFasilitas = `<ul class="fasilitas-list">` +
+        const htmlFasilitas = `<div class="pnt-chip-list">` +
           teksFasilitas.split(',').map(f => f.trim()).filter(Boolean)
-            .map(f => `<li>${amanHTML(f)}</li>`).join('') +
-          `</ul>`;
+            .map(f => `<span class="pnt-chip">${amanHTML(f)}</span>`).join('') +
+          `</div>`;
 
         const itemInfo = [
           { label: 'Lokasi', nilai: amanHTML(`${pantai.nama}, Kalurahan Kanigoro, Saptosari`) },
           { label: 'Jam buka', nilai: amanHTML(pantai.jamBuka || 'Setiap hari (24 Jam)') },
           { label: 'Tiket masuk', nilai: amanHTML(pantai.tiketMasuk || 'Menyesuaikan retribusi kawasan') },
           { label: 'Parkir', nilai: amanHTML(pantai.parkir || 'Tersedia area parkir') },
-          { label: 'Fasilitas', nilai: htmlFasilitas },
-          { label: 'Waktu terbaik', nilai: amanHTML(pantai.waktuTerbaik || 'Pagi & sore hari') }
+          { label: 'Waktu terbaik', nilai: amanHTML(pantai.waktuTerbaik || 'Pagi dan sore hari') },
+          { label: 'Fasilitas', nilai: htmlFasilitas, full: true }
         ];
         document.getElementById('daftar-info').innerHTML = itemInfo.map(i => `
-      <div><dt>${amanHTML(i.label)}</dt><dd>${i.nilai}</dd></div>
-    `).join('');
+          <div class="pnt-info-item${i.full ? ' is-full' : ''}">
+            <dt>${amanHTML(i.label)}</dt>
+            <dd>${i.nilai}</dd>
+          </div>
+        `).join('');
 
+        // Tautan Google Maps & rute
         const linkMaps = (pantai.mapsLink && pantai.mapsLink.trim() !== '')
           ? pantai.mapsLink.trim()
           : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pantai.nama + ' Gunungkidul')}`;
         const linkRute = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(pantai.nama + ' Gunungkidul')}`;
-
         document.getElementById('btn-maps').href = linkMaps;
 
+        // QR Code Google Maps
         const wadahTiket = document.getElementById('wadah-tiket-maps');
         if (wadahTiket) {
           const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(linkMaps)}`;
           wadahTiket.innerHTML = `
-        <div class="tiket-maps">
-          <div class="tiket-qr-box">
-            <img src="${qrUrl}" alt="QR Code Google Maps ${amanHTML(pantai.nama)}" loading="lazy">
-            <span>Pindai untuk Google Maps</span>
-          </div>
-          <div class="tiket-aksi">
-            <a href="${amanHTML(linkMaps)}" target="_blank" rel="noopener" class="tombol-coral">Buka di Google Maps</a>
-            <a href="${amanHTML(linkRute)}" target="_blank" rel="noopener" class="tombol-coral">Rute ke sini</a>
-          </div>
-        </div>
-      `;
+            <div class="pnt-qr-card">
+              <div class="pnt-qr-img-box">
+                <img src="${qrUrl}" alt="QR Code Google Maps ${amanHTML(pantai.nama)}" loading="lazy">
+              </div>
+              <div class="pnt-qr-info">
+                <strong>Pindai untuk Google Maps</strong>
+                <p>Arahkan kamera ponsel Anda ke kode QR untuk membuka lokasi langsung di Google Maps.</p>
+                <div class="pnt-qr-actions">
+                  <a href="${amanHTML(linkMaps)}" target="_blank" rel="noopener" class="btn-kartu btn-maps">Buka Maps</a>
+                  <a href="${amanHTML(linkRute)}" target="_blank" rel="noopener" class="btn-kartu btn-detail">Rute ke sini</a>
+                </div>
+              </div>
+            </div>
+          `;
         }
 
+        // Tombol WhatsApp pengelola
         const waBersih = rapikanNomorWA(pantai.waPengelola);
         if (waBersih) {
           const btnWa = document.getElementById('btn-wa');
           const pesan = encodeURIComponent(`Halo pengelola ${pantai.nama}, saya ingin bertanya informasi kunjungan.`);
           btnWa.href = `https://wa.me/${waBersih}?text=${pesan}`;
-          btnWa.style.display = 'inline-block';
+          btnWa.style.display = 'inline-flex';
         }
 
+        // Tombol Instagram pengelola
         if (pantai.instagram) {
           const btnIg = document.getElementById('btn-ig');
-          btnIg.href = pantai.instagram.startsWith('http') ? pantai.instagram : `https://instagram.com/${pantai.instagram.replace('@', '')}`;
-          btnIg.style.display = 'inline-block';
+          btnIg.href = pantai.instagram.startsWith('http')
+            ? pantai.instagram
+            : `https://instagram.com/${pantai.instagram.replace('@', '')}`;
+          btnIg.style.display = 'inline-flex';
         }
 
+        // Embed peta Google Maps
         if (pantai.mapsEmbed) {
           let srcPeta = pantai.mapsEmbed;
           const cocokSrc = srcPeta.match(/src=["']([^"']+)["']/);
           if (cocokSrc) srcPeta = cocokSrc[1];
           if (srcPeta.startsWith('https://')) {
             document.getElementById('wadah-peta').innerHTML = `
-          <iframe class="peta" src="${amanHTML(srcPeta)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta ${amanHTML(pantai.nama)}"></iframe>
-        `;
+              <div class="pnt-peta-wrap">
+                <iframe class="peta" src="${amanHTML(srcPeta)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta ${amanHTML(pantai.nama)}"></iframe>
+              </div>
+            `;
           }
         }
 
+        // Galeri foto khusus pantai ini
         const semuaGaleri = await ambilGaleriPantai();
         const galeriPantaiIni = semuaGaleri.filter(g => g.pantai.toLowerCase() === pantai.nama.toLowerCase());
         if (galeriPantaiIni.length > 0) {
           document.getElementById('bagian-galeri').style.display = 'block';
           const wadahGaleri = document.getElementById('wadah-galeri');
           wadahGaleri.innerHTML = galeriPantaiIni.map(g => `
-        <figure>
-          <img src="${amanHTML(g.url)}" alt="${amanHTML(g.ket)}" loading="lazy" onerror="this.parentElement.remove()">
-          <figcaption>${amanHTML(g.ket)}</figcaption>
-        </figure>
-      `).join('');
+            <figure class="pnt-galeri-item">
+              <img src="${amanHTML(g.url)}" alt="${amanHTML(g.ket)}" loading="lazy" onerror="this.parentElement.remove()">
+              <figcaption>${amanHTML(g.ket)}</figcaption>
+            </figure>
+          `).join('');
           wadahGaleri.querySelectorAll('img').forEach(foto => {
             foto.addEventListener('click', () => {
               lbImg.src = foto.src;
@@ -283,23 +338,31 @@
           });
         }
 
+        // Daftar UMKM di sekitar pantai ini
         const semuaUmkm = await ambilDaftarUMKM();
         const umkmPantaiIni = semuaUmkm.filter(u => u.pantai.toLowerCase() === pantai.nama.toLowerCase());
         if (umkmPantaiIni.length > 0) {
           document.getElementById('bagian-umkm').style.display = 'block';
-          document.getElementById('wadah-umkm').innerHTML = umkmPantaiIni.map(u => {
+          document.getElementById('wadah-umkm').innerHTML = umkmPantaiIni.map((u, idx) => {
+            const delay = Math.min(idx * 100, 400);
             const waUmkm = rapikanNomorWA(u.wa);
-            const linkWa = waUmkm ? `https://wa.me/${waUmkm}?text=${encodeURIComponent(`Halo ${u.nama}, saya melihat info usaha Anda di website Wisata Pantai Kalurahan Kanigoro.`)}` : '';
-            const fotoUmkm = u.foto ? `<img class="kartu-foto" src="${amanHTML(u.foto)}" alt="${amanHTML(u.nama)}" loading="lazy" onerror="this.remove()">` : '';
+            const linkWa = waUmkm
+              ? `https://wa.me/${waUmkm}?text=${encodeURIComponent(`Halo ${u.nama}, saya melihat info usaha Anda di website Wisata Pantai Kalurahan Kanigoro.`)}`
+              : '';
+            const fotoUmkm = u.foto
+              ? `<div class="pnt-umkm-media"><img src="${amanHTML(u.foto)}" alt="${amanHTML(u.nama)}" loading="lazy" onerror="this.parentElement.remove()"></div>`
+              : '';
             return `
-          <article class="kartu">
-            ${fotoUmkm}
-            <span class="tag">${amanHTML(u.kategori || 'UMKM')}</span>
-            <h3>${amanHTML(u.nama)}</h3>
-            <p>${amanHTML(u.menu).replace(/\n/g, '<br>')}</p>
-            ${linkWa ? `<a href="${linkWa}" target="_blank" rel="noopener">Hubungi via WhatsApp</a>` : ''}
-          </article>
-        `;
+              <article class="pnt-umkm-card pnt-slow-in" style="--d:${delay}ms">
+                ${fotoUmkm}
+                <div class="pnt-umkm-body">
+                  <span class="pnt-chip">${amanHTML(u.kategori || 'UMKM')}</span>
+                  <h3>${amanHTML(u.nama)}</h3>
+                  <p>${amanHTML(u.menu).replace(/\n/g, '<br>')}</p>
+                  ${linkWa ? `<a href="${linkWa}" target="_blank" rel="noopener" class="btn-kartu btn-wa">Hubungi via WhatsApp</a>` : ''}
+                </div>
+              </article>
+            `;
           }).join('');
         }
       } catch (err) {
