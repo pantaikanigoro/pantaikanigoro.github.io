@@ -7,27 +7,27 @@
   <title>Homestay &amp; Penginapan — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Daftar homestay dan penginapan nyaman di sekitar pantai Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-  <!-- Versi CSS disamakan dengan index.html -->
+  <!-- Versi CSS disamakan dengan halaman lain -->
   <link rel="stylesheet" href="style.css?v=36">
 </head>
 
 <body>
 
-  <!-- ==================== NAVBAR FLOATING GLASS PILL (TANPA BRAND) ==================== -->
+  <!-- ==================== NAVBAR FLOATING GLASS PILL ==================== -->
   <nav id="nav">
     <div class="wrap">
       <ul>
         <li><a href="index.html">Beranda</a></li>
         <li><a href="galeri.html">Galeri</a></li>
         <li><a href="umkm.html">UMKM</a></li>
-        <li><a href="homestay.html" class="aktif">Homestay</a></li> <!-- class="aktif" di sini -->
+        <li><a href="homestay.html" class="aktif">Homestay</a></li>
         <li><a href="info.html">Info</a></li>
       </ul>
     </div>
   </nav>
 
   <main class="halaman-dalam">
-    <section style="padding-top: 2.5rem;">
+    <section>
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Akomodasi Wisata</span>
@@ -41,13 +41,15 @@
           <button class="filter-btn aktif" data-pantai="semua">Semua Pantai</button>
         </div>
 
-        <!-- Wadah Kartu Homestay -->
-        <div class="umkm" id="wadah-homestay">
-          <article class="kartu">
-            <span class="tag">Memuat...</span>
-            <h3>Mengambil data homestay</h3>
-            <p>Mohon tunggu sebentar.</p>
-          </article>
+        <!-- Wadah kelompok kartu Homestay per pantai -->
+        <div id="wadah-homestay">
+          <div class="umkm">
+            <article class="kartu">
+              <span class="tag">Memuat...</span>
+              <h3>Mengambil data homestay</h3>
+              <p>Mohon tunggu sebentar.</p>
+            </article>
+          </div>
         </div>
 
         <p class="catatan">Ingin mendaftarkan homestay atau penginapan Anda? Hubungi pengelola wisata atau tim KKN
@@ -64,7 +66,7 @@
     </div>
   </div>
 
-  <!-- ==================== FOOTER AESTHETIC (DOUBLE WAVE + LINK TIKTOK & IG RESMI) ==================== -->
+  <!-- ==================== FOOTER AESTHETIC ==================== -->
   <footer class="footer-aesthetic">
     <div class="footer-wave" aria-hidden="true">
       <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
@@ -125,7 +127,7 @@
   <script>
     let semuaHomestay = [];
 
-    // Fungsi bantu format nomor WA ke wa.me
+    // Memformat nomor WhatsApp menjadi tautan wa.me siap pakai
     function buatLinkWA(nomor, namaHomestay) {
       if (!nomor) return '';
       let bersih = String(nomor).replace(/[^0-9]/g, '');
@@ -135,7 +137,7 @@
       return `https://wa.me/${bersih}?text=${pesan}`;
     }
 
-    // Fungsi bantu ubah URL foto Google Drive menjadi link thumbnail langsung
+    // Mengubah URL Google Drive menjadi thumbnail yang bisa ditampilkan langsung
     function rapikanFoto(url) {
       if (!url) return '';
       const teks = String(url).trim().split(',')[0].trim();
@@ -146,7 +148,43 @@
       return teks;
     }
 
-    // Render daftar kartu homestay sesuai filter pantai
+    // Mengubah satu item homestay menjadi string HTML kartu
+    function buatKartuHomestay(h) {
+      const fotoUrl = rapikanFoto(h.foto);
+      const fotoEl = fotoUrl
+        ? `<img class="kartu-foto" src="${amanHTML(fotoUrl)}" alt="${amanHTML(h.nama)}" loading="lazy" style="cursor:zoom-in;" onclick="bukaLightbox('${amanHTML(fotoUrl)}')" onerror="this.remove()">`
+        : '';
+
+      const linkWA = buatLinkWA(h.wa, h.nama);
+      const tombolWA = linkWA
+        ? `<a href="${linkWA}" target="_blank" rel="noopener">💬 Hubungi WhatsApp</a>`
+        : '';
+      const tombolMaps = h.maps
+        ? `<a href="${amanHTML(h.maps)}" target="_blank" rel="noopener" style="margin-left: .9rem;">📍 Lokasi Maps</a>`
+        : '';
+
+      return `
+        <article class="kartu">
+          ${fotoEl}
+          <span class="tag">🏡 ${amanHTML(h.pantai || 'Kanigoro')}</span>
+          <h3>${amanHTML(h.nama)}</h3>
+          <p>
+            ${h.harga ? `<strong>Harga:</strong> ${amanHTML(h.harga)}<br>` : ''}
+            ${h.jarak ? `<strong>Jarak ke Pantai:</strong> ${amanHTML(h.jarak)}<br>` : ''}
+            ${h.tipe ? `<strong>Kamar:</strong> ${amanHTML(h.tipe)}<br>` : ''}
+            ${h.fasilitas ? `<strong>Fasilitas:</strong> ${amanHTML(h.fasilitas)}<br>` : ''}
+            ${h.jam ? `<strong>Check-in/out:</strong> ${amanHTML(h.jam)}<br>` : ''}
+            ${h.catatan ? `<em>${amanHTML(h.catatan)}</em>` : ''}
+          </p>
+          <div style="margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .4rem;">
+            ${tombolWA}
+            ${tombolMaps}
+          </div>
+        </article>
+      `;
+    }
+
+    // Mengelompokkan dan merender kartu homestay per pantai sesuai filter aktif
     function tampilkanHomestay(filterPantai) {
       const wadah = document.getElementById('wadah-homestay');
       const data = filterPantai === 'semua'
@@ -155,52 +193,35 @@
 
       if (data.length === 0) {
         wadah.innerHTML = `
-      <article class="kartu">
-        <span class="tag">Info</span>
-        <h3>Belum ada data homestay</h3>
-        <p>Daftar penginapan untuk pilihan pantai ini sedang dalam proses pendataan.</p>
-      </article>
-    `;
+          <div class="umkm">
+            <article class="kartu">
+              <span class="tag">Info</span>
+              <h3>Belum ada data homestay</h3>
+              <p>Daftar penginapan untuk pilihan pantai ini sedang dalam proses pendataan.</p>
+            </article>
+          </div>
+        `;
         return;
       }
 
-      wadah.innerHTML = data.map(h => {
-        const fotoUrl = rapikanFoto(h.foto);
-        const fotoEl = fotoUrl
-          ? `<img class="kartu-foto" src="${amanHTML(fotoUrl)}" alt="${amanHTML(h.nama)}" loading="lazy" style="cursor:zoom-in;" onclick="bukaLightbox('${amanHTML(fotoUrl)}')" onerror="this.remove()">`
-          : '';
+      const grupMap = new Map();
+      data.forEach(item => {
+        const namaPantai = (item.pantai || 'Lainnya').trim();
+        if (!grupMap.has(namaPantai)) grupMap.set(namaPantai, []);
+        grupMap.get(namaPantai).push(item);
+      });
 
-        const linkWA = buatLinkWA(h.wa, h.nama);
-        const tombolWA = linkWA
-          ? `<a href="${linkWA}" target="_blank" rel="noopener">💬 Hubungi WhatsApp</a>`
-          : '';
-        const tombolMaps = h.maps
-          ? `<a href="${amanHTML(h.maps)}" target="_blank" rel="noopener" style="margin-left: .9rem;">📍 Lokasi Maps</a>`
-          : '';
-
-        return `
-      <article class="kartu">
-        ${fotoEl}
-        <span class="tag">🏡 ${amanHTML(h.pantai || 'Kanigoro')}</span>
-        <h3>${amanHTML(h.nama)}</h3>
-        <p>
-          ${h.harga ? `<strong>Harga:</strong> ${amanHTML(h.harga)}<br>` : ''}
-          ${h.jarak ? `<strong>Jarak ke Pantai:</strong> ${amanHTML(h.jarak)}<br>` : ''}
-          ${h.tipe ? `<strong>Kamar:</strong> ${amanHTML(h.tipe)}<br>` : ''}
-          ${h.fasilitas ? `<strong>Fasilitas:</strong> ${amanHTML(h.fasilitas)}<br>` : ''}
-          ${h.jam ? `<strong>Check-in/out:</strong> ${amanHTML(h.jam)}<br>` : ''}
-          ${h.catatan ? `<em>${amanHTML(h.catatan)}</em>` : ''}
-        </p>
-        <div style="margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .4rem;">
-          ${tombolWA}
-          ${tombolMaps}
+      wadah.innerHTML = [...grupMap.entries()].map(([namaPantai, daftarItem]) => `
+        <div class="grup-geser-pantai">
+          <h3 class="grup-geser-judul">${amanHTML(namaPantai)}</h3>
+          <div class="umkm">
+            ${daftarItem.map(buatKartuHomestay).join('')}
+          </div>
         </div>
-      </article>
-    `;
-      }).join('');
+      `).join('');
     }
 
-    // Kontrol Lightbox
+    // Mengontrol buka/tutup lightbox foto
     const lb = document.getElementById('lb');
     function bukaLightbox(src) {
       document.getElementById('lb-img').src = src;
@@ -216,7 +237,7 @@
       if (e.target === lb || e.target.id === 'lb-stage') tutupLightbox();
     });
 
-    // Buat tombol filter otomatis berdasarkan pantai
+    // Membuat tombol filter unik berdasarkan daftar pantai di data homestay
     function buatTombolFilter(daftar) {
       const bar = document.getElementById('filter-homestay');
       const daftarPantai = [...new Set(daftar.map(h => h.pantai).filter(Boolean))];
@@ -238,7 +259,7 @@
       });
     }
 
-    // Ambil data dari tab "Homestay" di Google Sheets
+    // Mengambil data homestay dari Google Sheets dan menginisialisasi tampilan
     async function muatHalamanHomestay() {
       const sub = document.getElementById('sub-homestay');
       const wadah = document.getElementById('wadah-homestay');
@@ -249,12 +270,14 @@
         if (semuaHomestay.length === 0) {
           sub.textContent = 'Daftar homestay dan penginapan di Kalurahan Kanigoro sedang diperbarui.';
           wadah.innerHTML = `
-        <article class="kartu">
-          <span class="tag">Segera Hadir</span>
-          <h3>Pendataan Homestay Berlangsung</h3>
-          <p>Informasi lengkap penginapan, harga per malam, dan fasilitas akan segera tampil di halaman ini setelah survei selesai.</p>
-        </article>
-      `;
+            <div class="umkm">
+              <article class="kartu">
+                <span class="tag">Segera Hadir</span>
+                <h3>Pendataan Homestay Berlangsung</h3>
+                <p>Informasi lengkap penginapan, harga per malam, dan fasilitas akan segera tampil di halaman ini setelah survei selesai.</p>
+              </article>
+            </div>
+          `;
           return;
         }
 
@@ -265,12 +288,14 @@
         console.warn('Gagal memuat data homestay:', err);
         sub.textContent = 'Informasi homestay belum dapat dimuat saat ini.';
         wadah.innerHTML = `
-      <article class="kartu">
-        <span class="tag">Info</span>
-        <h3>Gagal memuat data</h3>
-        <p>Pastikan tab "Homestay" sudah tersedia di Google Sheets dan koneksi internet aktif.</p>
-      </article>
-    `;
+          <div class="umkm">
+            <article class="kartu">
+              <span class="tag">Info</span>
+              <h3>Gagal memuat data</h3>
+              <p>Pastikan tab "Homestay" sudah tersedia di Google Sheets dan koneksi internet aktif.</p>
+            </article>
+          </div>
+        `;
       }
     }
 
