@@ -759,3 +759,90 @@ footer.footer-aesthetic {
     line-height: 1.35;
   }
 }
+
+/* ==================== KARTU GESER SAMPING (SEMUA HALAMAN KECUALI INFO) ==================== */
+/* Memberi jarak antar kelompok pantai pada daftar geser samping */
+.grup-geser-pantai {
+  margin-bottom: 1.5rem;
+}
+
+/* Judul pantai di atas deretan kartu horizontal */
+.grup-geser-judul {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.55rem;
+}
+
+/* Halaman Info: memaksa kartu tersusun vertikal 2-3 kolom per baris (tidak geser samping) */
+body.page-info .umkm,
+#wadah-info-pantai {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 1.15rem !important;
+  overflow-x: visible !important;
+}
+
+@media (max-width: 960px) {
+  /* Tablet: 2 kartu per baris pada halaman Info */
+  body.page-info .umkm,
+  #wadah-info-pantai {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Mengubah daftar kartu UMKM, Homestay, Galeri, dan Pantai menjadi geser samping di HP */
+  .pantai-grid,
+  .galeri-grid,
+  .umkm:not(#wadah-info-pantai) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 0.7rem !important;
+    padding: 0.25rem 0.15rem 0.85rem !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .pantai-grid::-webkit-scrollbar,
+  .galeri-grid::-webkit-scrollbar,
+  .umkm:not(#wadah-info-pantai)::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Menjaga ukuran tiap kartu agar pas 2 kartu per frame saat digeser */
+  .pantai-grid > *,
+  .galeri-grid > figure,
+  .umkm:not(#wadah-info-pantai) > .kartu {
+    flex: 0 0 calc(50% - 0.35rem) !important;
+    min-width: 0;
+    scroll-snap-align: start;
+    transform: none !important;
+  }
+
+  /* Halaman Info di HP: 2 kartu per baris & scroll ke bawah */
+  body.page-info .umkm,
+  #wadah-info-pantai {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+    overflow-x: visible !important;
+  }
+
+  body.page-info .kartu-info-pantai {
+    padding: 0.85rem 0.75rem !important;
+  }
+
+  body.page-info .kartu-info-pantai h3 {
+    font-size: 1.05rem !important;
+  }
+
+  body.page-info .kartu-btn-group .btn-kartu {
+    padding: 0.42rem 0.75rem !important;
+    font-size: 0.65rem !important;
+  }
+}
