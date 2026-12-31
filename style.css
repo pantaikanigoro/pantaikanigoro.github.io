@@ -2964,3 +2964,102 @@ body.layout-sticky-footer main.halaman-dalam {
     animation: none !important;
   }
 }
+
+/* ==================== ELEGAN & TENANG (NO LEBAY — v=48) ==================== */
+:root {
+  --ease-elegan: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Matikan kilau/sweep berulang dari revisi sebelumnya agar lebih dewasa */
+.galeri-orb,
+.umkm-orb,
+.hs-orb {
+  opacity: 0.14 !important;
+  filter: blur(90px) !important;
+  animation: none !important;
+}
+
+.galeri-card-img-wrap::after,
+.page-umkm .umkm-card-media::after,
+.hs-card-media::after,
+.galeri-hint-box::before,
+.umkm-note-aesthetic::before,
+.hs-note-box::before {
+  content: none !important;
+  animation: none !important;
+}
+
+/* Titik judul cukup tenang, tanpa ring denyut besar */
+.galeri-judul-dot,
+.umkm-judul-dot,
+.hs-judul-dot {
+  width: 7px;
+  height: 7px;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Gerak masuk halus (hanya opacity + sedikit geser Y) */
+.galeri-card-item,
+.page-umkm .umkm-card-destinasi,
+.hs-card {
+  animation: eleganMasuk 0.6s var(--ease-elegan) both !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(20, 50, 74, 0.11) !important;
+  box-shadow: 0 6px 20px rgba(20, 50, 74, 0.05) !important;
+  transition: transform 0.35s var(--ease-elegan), box-shadow 0.35s var(--ease-elegan), border-color 0.3s ease !important;
+}
+
+.galeri-card-item:hover,
+.page-umkm .umkm-card-destinasi:hover,
+.hs-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(44, 87, 120, 0.28) !important;
+  box-shadow: 0 14px 30px rgba(20, 50, 74, 0.09) !important;
+}
+
+/* Zoom foto sangat pelan saat hover */
+.galeri-card-img-wrap img,
+.page-umkm .umkm-card-media img,
+.hs-card-media img {
+  transition: transform 0.7s var(--ease-elegan) !important;
+}
+
+.galeri-card-item:hover .galeri-card-img-wrap img,
+.page-umkm .umkm-card-destinasi:hover .umkm-card-media img,
+.hs-card:hover .hs-card-media img {
+  transform: scale(1.03) !important;
+}
+
+/* Pill catatan & stat lebih tajam, bersih, tanpa shimmer */
+.galeri-hint-box,
+.umkm-note-aesthetic,
+.hs-note-box {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(20, 50, 74, 0.12) !important;
+  box-shadow: 0 4px 14px rgba(20, 50, 74, 0.04) !important;
+  animation: eleganMasuk 0.65s var(--ease-elegan) both !important;
+}
+
+@keyframes eleganMasuk {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeri-card-item,
+  .page-umkm .umkm-card-destinasi,
+  .hs-card,
+  .galeri-hint-box,
+  .umkm-note-aesthetic,
+  .hs-note-box {
+    animation: none !important;
+    transition: none !important;
+  }
+}
