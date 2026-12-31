@@ -8,8 +8,8 @@
   <title>Info dan Tarif — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Kontak pengelola resmi, tarif tiket masuk, parkir, jam buka, dan fasilitas pantai di Kalurahan Kanigoro.">
-  <!-- Naikkan ke v=51 agar override kontainer full-width & stagger delay aktif -->
-  <link rel="stylesheet" href="style.css?v=51">
+  <!-- Naikkan ke v=52 agar lebar kontainer proporsional & nuansa biru lembut aktif -->
+  <link rel="stylesheet" href="style.css?v=52">
 </head>
 
 <body class="layout-sticky-footer page-info">
@@ -28,6 +28,9 @@
   </nav>
 
   <main class="halaman-dalam info-page-bg">
+    <!-- Nuansa cahaya biru pesisir lembut di latar belakang -->
+    <div class="info-blue-wash" aria-hidden="true"></div>
+
     <section>
       <div class="wrap info-wrap">
         <div class="section-head info-anim-in" style="--d: 0ms;">
@@ -43,11 +46,10 @@
         <!-- Ringkasan jumlah pantai terdaftar (tampil otomatis setelah data dimuat) -->
         <div class="info-stats-bar info-anim-in" id="info-stats" style="display:none; --d: 90ms;"></div>
 
-        <!-- Wadah kartu info pantai (dipaksa full-width di CSS v=51) -->
+        <!-- Wadah kartu info pantai dengan lebar proporsional & nuansa biru lembut -->
         <div class="info-grid-elegan" id="wadah-info-pantai">
           <!-- Skeleton loading sementara data dari Google Sheets dimuat -->
           <div class="info-skeleton-card" style="--d: 0ms;" aria-hidden="true"></div>
-          <div class="info-skeleton-card" style="--d: 120ms;" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -112,7 +114,7 @@
 
   <script src="sheet.js"></script>
   <script>
-    // Menampilkan kartu kosong full-width saat data belum tersedia atau gagal dimuat
+    // Menampilkan kartu kosong proporsional saat data belum tersedia atau gagal dimuat
     function tampilkanKosongInfo(badge, judul, pesan) {
       document.getElementById('wadah-info-pantai').innerHTML = `
         <div class="info-empty-card info-anim-in" style="--d: 120ms;">
@@ -123,7 +125,7 @@
       `;
     }
 
-    // Mengambil data pantai dari Google Sheets lalu merender kartu full-width dengan delay soft
+    // Mengambil data pantai dari Google Sheets lalu merender kartu dengan nuansa biru & delay soft
     async function muatInfoPantai() {
       const wadah = document.getElementById('wadah-info-pantai');
       const statsBar = document.getElementById('info-stats');
@@ -141,7 +143,7 @@
           return;
         }
 
-        // Toggle kelas tunggal bila jumlah pantai 1 agar melebar penuh 100% di desktop maupun HP
+        // Mode 1 kartu tetap nyaman di tengah tanpa melebar ekstrem
         wadah.classList.toggle('is-single', daftar.length === 1);
 
         statsBar.style.display = 'flex';
@@ -164,7 +166,7 @@
           const teksFasilitas = p.fasilitas || 'Area parkir, toilet, mushola, warung';
           const htmlFasilitas = `<div class="info-fasilitas-chips">` +
             teksFasilitas.split(',').map(f => f.trim()).filter(Boolean)
-              .map((f, i) => `<span class="info-chip" style="--d:${baseDelay + 240 + i * 35}ms">${amanHTML(f)}</span>`).join('') +
+              .map((f, i) => `<span class="info-chip" style="--d:${baseDelay + 250 + i * 35}ms">${amanHTML(f)}</span>`).join('') +
             `</div>`;
 
           return `
