@@ -138,31 +138,53 @@
     <p class="lb-caption" id="lb-caption"></p>
   </div>
 
-  <!-- ==================== FOOTER AESTHETIC + OMBAK BERJALAN ==================== -->
-  <footer class="footer-aesthetic footer-ocean-v2">
-    <!-- Ombak 2 lapis yang berjalan mulus tanpa putus -->
+  <!-- ==================== FOOTER AESTHETIC + REAL WAVE BIRU MUDA ==================== -->
+  <footer class="footer-aesthetic footer-ocean-v2 footer-real-wave">
+    <!-- Ombak 3 lapis: swell biru muda, gelombang tengah, dan buih tipis -->
     <div class="footer-wave footer-wave-animated" aria-hidden="true">
-      <div class="wave-track wave-track-back">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0,60 C240,10 480,110 720,60 C960,10 1200,110 1440,60 L1440,120 L0,120 Z"></path>
-        </svg>
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0,60 C240,10 480,110 720,60 C960,10 1200,110 1440,60 L1440,120 L0,120 Z"></path>
-        </svg>
+      <!-- Lapisan 1: Swell biru muda lembut -->
+      <div class="wave-layer wave-layer-back">
+        <div class="wave-track wave-track-back">
+          <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+            <path d="M0,70 C180,22 360,108 540,66 C720,24 900,102 1080,62 C1260,24 1360,78 1440,70 L1440,130 L0,130 Z"></path>
+          </svg>
+          <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+            <path d="M0,70 C180,22 360,108 540,66 C720,24 900,102 1080,62 C1260,24 1360,78 1440,70 L1440,130 L0,130 Z"></path>
+          </svg>
+        </div>
       </div>
-      <div class="wave-track wave-track-front">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0,48 C240,102 480,12 720,56 C960,100 1200,12 1440,48 L1440,120 L0,120 Z"></path>
-        </svg>
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0,48 C240,102 480,12 720,56 C960,100 1200,12 1440,48 L1440,120 L0,120 Z"></path>
-        </svg>
+
+      <!-- Lapisan 2: Ombak tengah biru cerah -->
+      <div class="wave-layer wave-layer-mid">
+        <div class="wave-track wave-track-mid">
+          <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+            <path d="M0,62 C210,106 390,20 600,64 C810,108 990,22 1200,64 C1320,88 1390,52 1440,62 L1440,130 L0,130 Z"></path>
+          </svg>
+          <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+            <path d="M0,62 C210,106 390,20 600,64 C810,108 990,22 1200,64 C1320,88 1390,52 1440,62 L1440,130 L0,130 Z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Lapisan 3: Ombak depan + garis buih biru muda -->
+      <div class="wave-layer wave-layer-front">
+        <div class="wave-track wave-track-front">
+          <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+            <path class="wave-body" d="M0,54 C190,16 340,98 540,56 C740,14 910,96 1120,56 C1270,28 1370,72 1440,54 L1440,130 L0,130 Z"></path>
+            <path class="wave-foam" d="M0,54 C190,16 340,98 540,56 C740,14 910,96 1120,56 C1270,28 1370,72 1440,54" fill="none"></path>
+          </svg>
+          <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+            <path class="wave-body" d="M0,54 C190,16 340,98 540,56 C740,14 910,96 1120,56 C1270,28 1370,72 1440,54 L1440,130 L0,130 Z"></path>
+            <path class="wave-foam" d="M0,54 C190,16 340,98 540,56 C740,14 910,96 1120,56 C1270,28 1370,72 1440,54" fill="none"></path>
+          </svg>
+        </div>
       </div>
     </div>
 
-    <!-- Cahaya biru lembut di latar belakang footer -->
+    <!-- Efek cahaya biru muda di latar belakang footer -->
     <div class="footer-glow glow-a" aria-hidden="true"></div>
     <div class="footer-glow glow-b" aria-hidden="true"></div>
+    <div class="footer-ice-mist" aria-hidden="true"></div>
 
     <div class="wrap footer-inner">
       <div class="footer-brand">Wisata Pantai Kanigoro</div>
@@ -216,7 +238,7 @@
       </p>
     </div>
   </footer>
-
+  
   <script src="sheet.js"></script>
   <script>
 
