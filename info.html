@@ -8,8 +8,8 @@
   <title>Info dan Tarif — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Kontak pengelola resmi, tarif tiket masuk, parkir, jam buka, dan fasilitas pantai di Kalurahan Kanigoro.">
-  <!-- Menggunakan CSS v=49 agar desain elegan & animasi soft halaman Info aktif -->
-  <link rel="stylesheet" href="style.css?v=49">
+  <!-- Naikkan versi CSS ke v=50 agar override lebar kontainer & layout HP langsung aktif -->
+  <link rel="stylesheet" href="style.css?v=50">
 </head>
 
 <body class="layout-sticky-footer page-info">
@@ -43,10 +43,9 @@
         <!-- Ringkasan jumlah pantai terdaftar (tampil otomatis setelah data dimuat) -->
         <div class="info-stats-bar info-anim-in" id="info-stats" style="display:none"></div>
 
-        <!-- Wadah grid kartu info pantai -->
+        <!-- Wadah grid kartu info pantai (bukan .umkm agar tidak tertimpa CSS lama) -->
         <div class="info-grid-elegan" id="wadah-info-pantai">
           <!-- Skeleton loading sementara data dari Google Sheets dimuat -->
-          <div class="info-skeleton-card" aria-hidden="true"></div>
           <div class="info-skeleton-card" aria-hidden="true"></div>
           <div class="info-skeleton-card" aria-hidden="true"></div>
         </div>
@@ -113,7 +112,7 @@
 
   <script src="sheet.js"></script>
   <script>
-    // Menampilkan kartu kosong yang rapi bila data belum tersedia atau gagal dimuat
+    // Menampilkan kartu kosong yang melebar rapi saat data tidak tersedia / gagal dimuat
     function tampilkanKosongInfo(badge, judul, pesan) {
       document.getElementById('wadah-info-pantai').innerHTML = `
         <div class="info-empty-card info-anim-in">
@@ -124,7 +123,7 @@
       `;
     }
 
-    // Mengambil data pantai dari Google Sheets lalu merender kartu info yang elegan
+    // Mengambil data pantai dari Google Sheets lalu merender kartu melebar yang elegan
     async function muatInfoPantai() {
       const wadah = document.getElementById('wadah-info-pantai');
       const statsBar = document.getElementById('info-stats');
@@ -146,12 +145,12 @@
         statsBar.style.display = 'flex';
         statsBar.innerHTML = `
           <span class="info-stat-chip"><strong>${daftar.length}</strong> Pantai Terdaftar</span>
-          <span class="info-stat-chip">Tarif &amp; Kontak Resmi</span>
+          <span class="info-stat-chip">Tarif dan Kontak Resmi</span>
         `;
 
-        // Render kartu pantai dengan animasi masuk bertahap yang lembut
+        // Render kartu pantai dengan tata letak melebar dan animasi masuk yang lembut
         wadah.innerHTML = daftar.map((p, idx) => {
-          const delay = Math.min(idx * 70, 490);
+          const delay = Math.min(idx * 75, 450);
           const hargaTiket = p.tiketMasuk || 'Menyesuaikan retribusi';
           const linkMaps = (p.mapsLink && p.mapsLink.trim() !== '')
             ? p.mapsLink.trim()
@@ -161,7 +160,6 @@
             ? `https://wa.me/${waBersih}?text=${encodeURIComponent(`Halo pengelola ${p.nama}, saya ingin bertanya informasi kunjungan.`)}`
             : '';
 
-          // Pecah daftar fasilitas menjadi chip/pill kecil yang mudah dibaca
           const teksFasilitas = p.fasilitas || 'Area parkir, toilet, mushola, warung';
           const htmlFasilitas = `<div class="info-fasilitas-chips">` +
             teksFasilitas.split(',').map(f => f.trim()).filter(Boolean)
@@ -171,18 +169,21 @@
           return `
             <article class="info-card" style="animation-delay:${delay}ms">
               <div class="info-card-head">
-                <h3>${amanHTML(p.nama)}</h3>
+                <div class="info-title-group">
+                  <span class="info-kicker">Pantai Kanigoro</span>
+                  <h3>${amanHTML(p.nama)}</h3>
+                </div>
                 <span class="info-tiket-badge">${amanHTML(hargaTiket)}</span>
               </div>
 
-              <div class="info-rincian-box">
-                <div class="info-meta-row">
-                  <span class="info-meta-label">Jam buka</span>
-                  <span class="info-meta-val">${amanHTML(p.jamBuka || '24 Jam')}</span>
+              <div class="info-rincian-grid">
+                <div class="info-rincian-box">
+                  <span class="info-meta-label">Jam Buka</span>
+                  <p class="info-meta-val">${amanHTML(p.jamBuka || '24 Jam')}</p>
                 </div>
-                <div class="info-meta-row">
+                <div class="info-rincian-box">
                   <span class="info-meta-label">Parkir</span>
-                  <span class="info-meta-val">${amanHTML(p.parkir || 'Tersedia area parkir')}</span>
+                  <p class="info-meta-val">${amanHTML(p.parkir || 'Tersedia area parkir')}</p>
                 </div>
               </div>
 

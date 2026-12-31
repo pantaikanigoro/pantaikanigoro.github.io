@@ -3311,3 +3311,281 @@ body.layout-sticky-footer main.halaman-dalam {
     transition: none !important;
   }
 }
+
+/* ==================== INFO & TARIF MELEBAR ELEGAN (v=50) ==================== */
+.page-info .info-page-bg {
+  background: linear-gradient(180deg, #f4f9fc 0%, #eaf3f9 100%);
+}
+
+.page-info .wrap.info-wrap {
+  max-width: 1040px;
+}
+
+.page-info .info-anim-in {
+  animation: infoSoftFade 0.6s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+/* Ringkasan jumlah pantai */
+.page-info .info-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0.7rem 0 1.6rem;
+}
+
+.page-info .info-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 50, 74, 0.12);
+  box-shadow: 0 4px 14px rgba(20, 50, 74, 0.04);
+  color: var(--navy);
+  font-size: 0.8rem;
+}
+
+/* Grid kartu melebar (tidak sempit memanjang) */
+.page-info .info-grid-elegan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: 1.35rem;
+  width: 100%;
+}
+
+/* Kartu Info Pantai */
+.page-info .info-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  padding: 1.45rem 1.5rem 1.35rem;
+  background: linear-gradient(165deg, #ffffff 0%, #f7fbfe 100%);
+  border: 1px solid rgba(20, 50, 74, 0.12);
+  border-radius: 1.35rem;
+  box-shadow: 0 10px 28px rgba(20, 50, 74, 0.05);
+  overflow: hidden;
+  animation: infoSoftFade 0.65s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  transition: transform 0.35s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)),
+              box-shadow 0.35s var(--ease-elegan, cubic-bezier(0.22, 1, 0.36, 1)),
+              border-color 0.3s ease;
+}
+
+.page-info .info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #14324a 0%, #2c5778 55%, #84c5e8 100%);
+}
+
+.page-info .info-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(44, 87, 120, 0.28);
+  box-shadow: 0 16px 34px rgba(20, 50, 74, 0.09);
+}
+
+/* Header kartu: judul di kiri, badge tarif di kanan */
+.page-info .info-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(20, 50, 74, 0.09);
+}
+
+.page-info .info-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--slate-blue);
+  margin-bottom: 0.2rem;
+}
+
+.page-info .info-card-head h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.48rem;
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 0;
+  text-align: left;
+}
+
+.page-info .info-tiket-badge {
+  flex-shrink: 0;
+  padding: 0.34rem 0.9rem;
+  border-radius: 999px;
+  background: #e6f2fa;
+  border: 1px solid rgba(44, 87, 120, 0.18);
+  color: #14324a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Rincian 2 kolom sejajar agar tidak tinggi ke bawah */
+.page-info .info-rincian-grid {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 0.8rem;
+}
+
+.page-info .info-rincian-box {
+  padding: 0.82rem 0.95rem;
+  background: #ffffff;
+  border: 1px solid rgba(20, 50, 74, 0.08);
+  border-radius: 1rem;
+}
+
+.page-info .info-meta-label {
+  display: block;
+  color: var(--slate-blue);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.28rem;
+}
+
+.page-info .info-meta-val {
+  color: var(--navy);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Fasilitas rapi melebar */
+.page-info .info-fasilitas-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.page-info .info-fasilitas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.page-info .info-chip {
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 50, 74, 0.13);
+  color: var(--navy);
+  font-size: 0.77rem;
+}
+
+/* Tombol aksi melebar proporsional */
+.page-info .info-card-actions {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.page-info .info-card-actions .btn-kartu {
+  flex: 1 1 120px;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Kartu kosong */
+.page-info .info-empty-card {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid rgba(20, 50, 74, 0.12);
+  border-radius: 1.35rem;
+  box-shadow: 0 8px 24px rgba(20, 50, 74, 0.05);
+}
+
+.page-info .info-empty-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  margin: 0.65rem 0 0.35rem;
+}
+
+.page-info .info-empty-card p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* Skeleton loading */
+.page-info .info-skeleton-card {
+  height: 230px;
+  border-radius: 1.35rem;
+  background: linear-gradient(90deg, #e7f0f7 25%, #f4f8fc 50%, #e7f0f7 75%);
+  background-size: 200% 100%;
+  animation: infoShimmer 1.4s infinite linear;
+}
+
+@keyframes infoSoftFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes infoShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Responsif HP: tetap melebar penuh tanpa terpotong */
+@media (max-width: 720px) {
+  .page-info .info-grid-elegan {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .page-info .info-card {
+    padding: 1.15rem 1.1rem;
+    border-radius: 1.15rem;
+  }
+
+  .page-info .info-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .page-info .info-card-head h3 {
+    font-size: 1.32rem;
+  }
+
+  .page-info .info-rincian-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .page-info .info-card-actions .btn-kartu {
+    flex: 1 1 calc(50% - 0.3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-info .info-anim-in,
+  .page-info .info-card,
+  .page-info .info-skeleton-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
