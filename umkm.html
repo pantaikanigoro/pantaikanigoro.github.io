@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UMKM Pesisir — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description" content="Daftar warung, jajanan, dan layanan warga di seluruh pantai Kalurahan Kanigoro.">
-  <!-- Naikkan versi CSS ke v=37 agar gaya empty state terbaru langsung ter-load -->
+  <!-- Sinkronkan versi CSS dengan revisi terbaru -->
   <link rel="stylesheet" href="style.css?v=37">
 </head>
 
@@ -39,7 +39,7 @@
         <!-- Filter berdasarkan lokasi pantai -->
         <div class="filter-bar" id="filter-pantai" style="display:none"></div>
 
-        <!-- Wadah utama kartu UMKM (full-width saat kosong, geser samping per pantai saat ada data) -->
+        <!-- Wadah utama kartu UMKM -->
         <div id="daftar-umkm">
           <div class="umkm-empty-card">
             <div class="umkm-empty-icon">⏳</div>
@@ -116,7 +116,7 @@
   <script>
     let semuaUmkm = [];
 
-    // Menentukan ikon emoji sesuai kategori UMKM
+    // Memilih ikon kategori yang sesuai dengan jenis usaha UMKM
     function ikonKategori(kategori) {
       const kat = (kategori || '').toLowerCase();
       if (kat.includes('makan') || kat.includes('kuliner')) return '🍽️';
@@ -127,7 +127,19 @@
       return '🏪';
     }
 
-    // Mengubah satu item UMKM menjadi string HTML kartu
+    // Menyaring baris sisa header atau URL mentah yang tidak valid sebagai data UMKM
+    function bersihkanDataUmkm(daftar) {
+      const terlarang = ['nama usaha/warung', 'jenis pengajuan', 'kategori usaha', 'foto produk/tempat usaha'];
+      return (daftar || []).filter(item => {
+        const nama = (item.nama || '').trim().toLowerCase();
+        const pantai = (item.pantai || '').trim().toLowerCase();
+        if (!nama || terlarang.includes(nama)) return false;
+        if (pantai.startsWith('http://') || pantai.startsWith('https://')) return false;
+        return true;
+      });
+    }
+
+    // Mengubah satu item UMKM menjadi markup kartu
     function buatKartuUmkm(item) {
       const waBersih = rapikanNomorWA(item.wa);
       const pesanWA = encodeURIComponent(`Halo ${item.nama}, saya melihat info usaha Anda di website Wisata Pantai Kalurahan Kanigoro.`);
@@ -148,7 +160,7 @@
       `;
     }
 
-    // Menampilkan empty state estetik full-width agar tidak kepotong setengah layar
+    // Menampilkan kartu kosong penuh lebar saat data belum tersedia atau tidak cocok filter
     function tampilkanKosong(ikon, badge, judul, pesan) {
       const wadah = document.getElementById('daftar-umkm');
       wadah.innerHTML = `
@@ -165,7 +177,7 @@
       `;
     }
 
-    // Mengelompokkan dan merender kartu UMKM per pantai agar bisa digeser samping di HP
+    // Mengelompokkan kartu UMKM berdasarkan pantai untuk tata letak geser samping di HP
     function tampilkanKartu(pantaiDipilih = 'Semua') {
       const wadah = document.getElementById('daftar-umkm');
       const hasil = pantaiDipilih === 'Semua'
@@ -184,7 +196,7 @@
 
       const grupMap = new Map();
       hasil.forEach(item => {
-        const namaPantai = (item.pantai || 'Lainnya').trim();
+        const namaPantai = (item.pantai || 'Kanigoro').trim();
         if (!grupMap.has(namaPantai)) grupMap.set(namaPantai, []);
         grupMap.get(namaPantai).push(item);
       });
@@ -199,12 +211,13 @@
       `).join('');
     }
 
-    // Memuat data UMKM dari Google Sheets dan menyusun tombol filter pantai
+    // Mengambil data UMKM dari Google Sheets dan menginisialisasi filter lokasi
     async function muatUMKM() {
       const catatan = document.getElementById('catatan-umkm');
 
       try {
-        semuaUmkm = await ambilDaftarUMKM();
+        const mentah = await ambilDaftarUMKM();
+        semuaUmkm = bersihkanDataUmkm(mentah);
 
         if (semuaUmkm.length === 0) {
           tampilkanKosong(
