@@ -692,3 +692,22 @@ footer.footer-aesthetic .footer-brand { font-family: 'Allura', cursive; font-siz
   .footer-divider { width: min(260px, 78%); margin-bottom: 0.65rem; }
   .footer-credit { font-size: 0.62rem; line-height: 1.45; }
 }
+
+/* ==================== FIX CELAH BAWAH FOOTER (AMAN) ==================== */
+/* Menyamakan warna dasar area bawah agar celah viewport tidak terlihat putih */
+html,
+body {
+  background-color: #0b1f31;
+}
+
+/* Memastikan area konten tetap memakai latar terang bawaan */
+body > main,
+body > .halaman-dalam {
+  background-color: var(--bg);
+}
+
+/* Menjaga footer menempel ke dasar dan menutup area aman bawah */
+footer.footer-aesthetic {
+  margin-top: auto;
+  padding-bottom: calc(2.2rem + env(safe-area-inset-bottom) + 24px);
+}
