@@ -4,14 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Info &amp; Tarif — Wisata Pantai Kalurahan Kanigoro</title>
+  <!-- Judul halaman tanpa simbol & agar konsisten dan rapi -->
+  <title>Info dan Tarif — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Kontak pengelola resmi, tarif tiket masuk, parkir, jam buka, dan fasilitas pantai di Kalurahan Kanigoro.">
-  <!-- Versi CSS v=28 -->
-  <link rel="stylesheet" href="style.css?v=36">
+  <!-- Menggunakan CSS v=49 agar desain elegan & animasi soft halaman Info aktif -->
+  <link rel="stylesheet" href="style.css?v=49">
 </head>
 
-<body class="page-info">
+<body class="layout-sticky-footer page-info">
 
   <!-- ==================== NAVBAR FLOATING GLASS PILL ==================== -->
   <nav id="nav">
@@ -26,22 +27,28 @@
     </div>
   </nav>
 
-  <main class="halaman-dalam">
+  <main class="halaman-dalam info-page-bg">
     <section>
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap info-wrap">
+        <div class="section-head info-anim-in">
           <span class="eyebrow">Direktori Resmi</span>
-          <h2>Kontak Pengelola &amp; Tarif per Pantai</h2>
-          <p class="sub">Hubungi pengelola masing-masing pantai atau buka titik lokasinya di Google Maps.</p>
+          <!-- Judul utama tanpa simbol & -->
+          <h2>Kontak Pengelola dan Tarif per Pantai</h2>
           <div class="divider-halus"></div>
+          <p class="sub" id="sub-info" style="margin-top: 1rem;">
+            Hubungi pengelola masing-masing pantai atau buka titik lokasinya di Google Maps.
+          </p>
         </div>
 
-        <div class="umkm" id="wadah-info-pantai">
-          <article class="kartu">
-            <span class="tag">Memuat...</span>
-            <h3>Mengambil data info pantai</h3>
-            <p>Mohon tunggu sebentar.</p>
-          </article>
+        <!-- Ringkasan jumlah pantai terdaftar (tampil otomatis setelah data dimuat) -->
+        <div class="info-stats-bar info-anim-in" id="info-stats" style="display:none"></div>
+
+        <!-- Wadah grid kartu info pantai -->
+        <div class="info-grid-elegan" id="wadah-info-pantai">
+          <!-- Skeleton loading sementara data dari Google Sheets dimuat -->
+          <div class="info-skeleton-card" aria-hidden="true"></div>
+          <div class="info-skeleton-card" aria-hidden="true"></div>
+          <div class="info-skeleton-card" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -61,7 +68,7 @@
     <div class="wrap footer-inner">
       <div class="footer-brand">Wisata Pantai Kanigoro</div>
       <p class="footer-lokasi">Kalurahan Kanigoro &middot; Kapanewon Saptosari &middot; Gunungkidul, DIY</p>
-      <p class="footer-ajak">Temukan keseruan &amp; dokumentasi terbaru kami</p>
+      <p class="footer-ajak">Temukan keseruan dan dokumentasi terbaru kami</p>
 
       <div class="footer-sosmed">
         <a href="https://www.tiktok.com/@kknt7_kanigoro2026" target="_blank" rel="noopener noreferrer"
@@ -98,7 +105,7 @@
       <div class="footer-divider"></div>
 
       <p class="footer-credit">
-        &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla &amp; Manda</strong>, KKN
+        &copy; 2026 Wisata Pantai Kalurahan Kanigoro &middot; Dibuat oleh <strong>Nayla dan Manda</strong>, KKN
         Kelompok 7
       </p>
     </div>
@@ -106,24 +113,45 @@
 
   <script src="sheet.js"></script>
   <script>
+    // Menampilkan kartu kosong yang rapi bila data belum tersedia atau gagal dimuat
+    function tampilkanKosongInfo(badge, judul, pesan) {
+      document.getElementById('wadah-info-pantai').innerHTML = `
+        <div class="info-empty-card info-anim-in">
+          <span class="umkm-empty-badge">${amanHTML(badge)}</span>
+          <h3>${amanHTML(judul)}</h3>
+          <p>${amanHTML(pesan)}</p>
+        </div>
+      `;
+    }
+
+    // Mengambil data pantai dari Google Sheets lalu merender kartu info yang elegan
     async function muatInfoPantai() {
       const wadah = document.getElementById('wadah-info-pantai');
+      const statsBar = document.getElementById('info-stats');
 
       try {
         const daftar = await ambilDaftarPantai();
 
-        if (daftar.length === 0) {
-          wadah.innerHTML = `
-        <article class="kartu">
-          <span class="tag">Info</span>
-          <h3>Data belum tersedia</h3>
-          <p>Informasi tarif dan pengelola pantai akan segera diperbarui.</p>
-        </article>
-      `;
+        if (!daftar || daftar.length === 0) {
+          statsBar.style.display = 'none';
+          tampilkanKosongInfo(
+            'Info',
+            'Data belum tersedia',
+            'Informasi tarif dan pengelola pantai akan segera diperbarui.'
+          );
           return;
         }
 
-        wadah.innerHTML = daftar.map(p => {
+        // Tampilkan ringkasan jumlah pantai terdaftar
+        statsBar.style.display = 'flex';
+        statsBar.innerHTML = `
+          <span class="info-stat-chip"><strong>${daftar.length}</strong> Pantai Terdaftar</span>
+          <span class="info-stat-chip">Tarif &amp; Kontak Resmi</span>
+        `;
+
+        // Render kartu pantai dengan animasi masuk bertahap yang lembut
+        wadah.innerHTML = daftar.map((p, idx) => {
+          const delay = Math.min(idx * 70, 490);
           const hargaTiket = p.tiketMasuk || 'Menyesuaikan retribusi';
           const linkMaps = (p.mapsLink && p.mapsLink.trim() !== '')
             ? p.mapsLink.trim()
@@ -133,47 +161,52 @@
             ? `https://wa.me/${waBersih}?text=${encodeURIComponent(`Halo pengelola ${p.nama}, saya ingin bertanya informasi kunjungan.`)}`
             : '';
 
-          // Pecah daftar fasilitas menjadi poin-poin rapi
+          // Pecah daftar fasilitas menjadi chip/pill kecil yang mudah dibaca
           const teksFasilitas = p.fasilitas || 'Area parkir, toilet, mushola, warung';
-          const htmlFasilitas = `<ul class="fasilitas-list">` +
+          const htmlFasilitas = `<div class="info-fasilitas-chips">` +
             teksFasilitas.split(',').map(f => f.trim()).filter(Boolean)
-              .map(f => `<li>${amanHTML(f)}</li>`).join('') +
-            `</ul>`;
+              .map(f => `<span class="info-chip">${amanHTML(f)}</span>`).join('') +
+            `</div>`;
 
           return `
-        <article class="kartu kartu-info-pantai">
-          <!-- Judul Pantai rata tengah & lebih besar -->
-          <h3>${amanHTML(p.nama)}</h3>
-          <!-- Badge Harga Tiket rata tengah di bawah judul -->
-          <span class="tag tag-tiket">${amanHTML(hargaTiket)}</span>
+            <article class="info-card" style="animation-delay:${delay}ms">
+              <div class="info-card-head">
+                <h3>${amanHTML(p.nama)}</h3>
+                <span class="info-tiket-badge">${amanHTML(hargaTiket)}</span>
+              </div>
 
-          <div class="info-rincian">
-            <p><strong>Jam buka:</strong> ${amanHTML(p.jamBuka || '24 Jam')}</p>
-            <p><strong>Parkir:</strong> ${amanHTML(p.parkir || 'Tersedia area parkir')}</p>
-            <div class="info-fasilitas-wrap">
-              <strong>Fasilitas:</strong>
-              ${htmlFasilitas}
-            </div>
-          </div>
+              <div class="info-rincian-box">
+                <div class="info-meta-row">
+                  <span class="info-meta-label">Jam buka</span>
+                  <span class="info-meta-val">${amanHTML(p.jamBuka || '24 Jam')}</span>
+                </div>
+                <div class="info-meta-row">
+                  <span class="info-meta-label">Parkir</span>
+                  <span class="info-meta-val">${amanHTML(p.parkir || 'Tersedia area parkir')}</span>
+                </div>
+              </div>
 
-          <!-- Tombol Maps, Detail Pantai & WA tanpa tanda panah -->
-          <div class="kartu-btn-group">
-            <a href="${amanHTML(linkMaps)}" target="_blank" rel="noopener" class="btn-kartu btn-maps">Maps</a>
-            <a href="pantai.html?id=${encodeURIComponent(p.id)}" class="btn-kartu btn-detail">Detail Pantai</a>
-            ${linkWa ? `<a href="${linkWa}" target="_blank" rel="noopener" class="btn-kartu btn-wa">WhatsApp</a>` : ''}
-          </div>
-        </article>
-      `;
+              <div class="info-fasilitas-wrap">
+                <span class="info-meta-label">Fasilitas</span>
+                ${htmlFasilitas}
+              </div>
+
+              <div class="info-card-actions">
+                <a href="${amanHTML(linkMaps)}" target="_blank" rel="noopener" class="btn-kartu btn-maps">Maps</a>
+                <a href="pantai.html?id=${encodeURIComponent(p.id)}" class="btn-kartu btn-detail">Detail Pantai</a>
+                ${linkWa ? `<a href="${linkWa}" target="_blank" rel="noopener" class="btn-kartu btn-wa">WhatsApp</a>` : ''}
+              </div>
+            </article>
+          `;
         }).join('');
       } catch (err) {
         console.warn('Gagal memuat info pantai:', err);
-        wadah.innerHTML = `
-      <article class="kartu">
-        <span class="tag">Info</span>
-        <h3>Gagal memuat data</h3>
-        <p>Silakan periksa koneksi internet Anda lalu muat ulang halaman ini.</p>
-      </article>
-    `;
+        statsBar.style.display = 'none';
+        tampilkanKosongInfo(
+          'Koneksi Terkendala',
+          'Gagal memuat data',
+          'Silakan periksa koneksi internet Anda lalu muat ulang halaman ini.'
+        );
       }
     }
 
