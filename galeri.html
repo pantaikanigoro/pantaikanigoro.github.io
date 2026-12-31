@@ -7,18 +7,18 @@
   <title>Galeri Foto — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Kumpulan foto suasana deretan pantai di Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-  <!-- Versi CSS disamakan dengan index.html agar seluruh desain terbaru ikut diterapkan -->
-  <link rel="stylesheet" href="style.css?v=34">
+  <!-- Versi CSS disamakan agar perubahan terbaru ikut ter-load -->
+  <link rel="stylesheet" href="style.css?v=35">
 </head>
 
 <body>
 
-  <!-- ==================== NAVBAR FLOATING GLASS PILL (TANPA BRAND) ==================== -->
+  <!-- ==================== NAVBAR FLOATING GLASS PILL ==================== -->
   <nav id="nav">
     <div class="wrap">
       <ul>
         <li><a href="index.html">Beranda</a></li>
-        <li><a href="galeri.html" class="aktif">Galeri</a></li> <!-- class="aktif" di sini -->
+        <li><a href="galeri.html" class="aktif">Galeri</a></li>
         <li><a href="umkm.html">UMKM</a></li>
         <li><a href="homestay.html">Homestay</a></li>
         <li><a href="info.html">Info</a></li>
@@ -40,15 +40,15 @@
         <!-- Tombol filter per pantai -->
         <div class="filter-bar" id="filter-galeri" style="display:none"></div>
 
-        <!-- Wadah grid foto galeri -->
-        <div class="galeri-grid" id="wadah-galeri"></div>
+        <!-- Wadah kelompok galeri per pantai -->
+        <div id="wadah-galeri"></div>
 
         <p class="petunjuk" id="petunjuk-galeri">Memuat galeri foto...</p>
       </div>
     </section>
   </main>
 
-  <!-- ==================== LIGHTBOX FOTO (KLIK GAMBAR UNTUK PERBESAR) ==================== -->
+  <!-- ==================== LIGHTBOX FOTO ==================== -->
   <div id="lb" role="dialog" aria-label="Foto diperbesar" aria-hidden="true">
     <button type="button" class="lb-close" id="lb-close" title="Tutup">&times;</button>
     <div class="lb-stage" id="lb-stage">
@@ -57,9 +57,8 @@
     <p class="lb-caption" id="lb-caption"></p>
   </div>
 
-  <!-- ==================== FOOTER AESTHETIC (DOUBLE WAVE + LINK TIKTOK & IG RESMI) ==================== -->
+  <!-- ==================== FOOTER AESTHETIC ==================== -->
   <footer class="footer-aesthetic">
-    <!-- Ornamen ombak ganda halus -->
     <div class="footer-wave" aria-hidden="true">
       <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
         <path class="wave-back" d="M0,55 C280,10 520,95 820,50 C1100,10 1280,75 1440,40 L1440,100 L0,100 Z"></path>
@@ -67,7 +66,6 @@
       </svg>
     </div>
 
-    <!-- Ornamen cahaya lembut (mesh glow) -->
     <div class="footer-glow glow-a" aria-hidden="true"></div>
     <div class="footer-glow glow-b" aria-hidden="true"></div>
 
@@ -76,7 +74,6 @@
       <p class="footer-lokasi">Kalurahan Kanigoro &middot; Kapanewon Saptosari &middot; Gunungkidul, DIY</p>
       <p class="footer-ajak">Temukan keseruan &amp; dokumentasi terbaru kami</p>
 
-      <!-- Kartu tombol sosial media: klik langsung lari ke TikTok & Instagram -->
       <div class="footer-sosmed">
         <a href="https://www.tiktok.com/@kknt7_kanigoro2026" target="_blank" rel="noopener noreferrer"
           class="sosmed-card tiktok" aria-label="Buka profil TikTok @kknt7_kanigoro2026">
@@ -120,7 +117,7 @@
 
   <script src="sheet.js"></script>
   <script>
-    // ==================== 1. KONTROL LIGHTBOX FOTO ====================
+    // Kontrol lightbox untuk memperbesar foto galeri
     const lb = document.getElementById('lb');
     const lbImg = document.getElementById('lb-img');
     const lbCaption = document.getElementById('lb-caption');
@@ -148,13 +145,13 @@
 
     let semuaFoto = [];
 
-    // ==================== 2. TAMPILKAN FOTO BERDASARKAN FILTER ====================
+    // Mengelompokkan foto berdasarkan nama pantai agar tiap pantai punya baris geser samping sendiri
     function tampilkanFoto(pantaiDipilih = 'Semua') {
       const wadah = document.getElementById('wadah-galeri');
       const petunjuk = document.getElementById('petunjuk-galeri');
       const hasil = pantaiDipilih === 'Semua'
         ? semuaFoto
-        : semuaFoto.filter(f => f.pantai.toLowerCase() === pantaiDipilih.toLowerCase());
+        : semuaFoto.filter(f => (f.pantai || '').toLowerCase() === pantaiDipilih.toLowerCase());
 
       if (hasil.length === 0) {
         wadah.innerHTML = '';
@@ -162,15 +159,28 @@
         return;
       }
 
-      petunjuk.textContent = 'Ketuk foto mana saja untuk melihat ukuran penuh.';
-      wadah.innerHTML = hasil.map(item => `
-    <figure>
-      <img src="${amanHTML(item.url)}" alt="${amanHTML(item.ket)}" loading="lazy" onerror="this.parentElement.remove()">
-      <figcaption><strong>${amanHTML(item.pantai)}</strong> &mdash; ${amanHTML(item.ket)}</figcaption>
-    </figure>
-  `).join('');
+      const grupMap = new Map();
+      hasil.forEach(item => {
+        const namaPantai = (item.pantai || 'Lainnya').trim();
+        if (!grupMap.has(namaPantai)) grupMap.set(namaPantai, []);
+        grupMap.get(namaPantai).push(item);
+      });
 
-      // Pasang event klik untuk membuka lightbox lengkap dengan caption
+      petunjuk.textContent = 'Geser ke samping pada tiap pantai, lalu ketuk foto untuk memperbesar.';
+      wadah.innerHTML = [...grupMap.entries()].map(([namaPantai, daftarFoto]) => `
+        <div class="galeri-grup">
+          <h3 class="galeri-grup-judul">${amanHTML(namaPantai)}</h3>
+          <div class="galeri-grid">
+            ${daftarFoto.map(item => `
+              <figure>
+                <img src="${amanHTML(item.url)}" alt="${amanHTML(item.ket)}" loading="lazy" onerror="this.parentElement.remove()">
+                <figcaption>${amanHTML(item.ket)}</figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
       wadah.querySelectorAll('figure').forEach(fig => {
         const foto = fig.querySelector('img');
         const cap = fig.querySelector('figcaption');
@@ -181,7 +191,7 @@
       });
     }
 
-    // ==================== 3. MUAT DATA GALERI DARI GOOGLE SHEETS ====================
+    // Memuat data galeri dari Google Sheets dan membuat tombol filter pantai
     async function muatGaleri() {
       const petunjuk = document.getElementById('petunjuk-galeri');
       try {
@@ -197,10 +207,10 @@
         if (daftarPantai.length > 2) {
           wadahFilter.style.display = 'flex';
           wadahFilter.innerHTML = daftarPantai.map((nama, idx) => `
-        <button type="button" class="filter-btn ${idx === 0 ? 'aktif' : ''}" data-pantai="${amanHTML(nama)}">
-          ${amanHTML(nama)}
-        </button>
-      `).join('');
+            <button type="button" class="filter-btn ${idx === 0 ? 'aktif' : ''}" data-pantai="${amanHTML(nama)}">
+              ${amanHTML(nama)}
+            </button>
+          `).join('');
 
           wadahFilter.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {

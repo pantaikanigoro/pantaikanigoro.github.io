@@ -711,3 +711,51 @@ footer.footer-aesthetic {
   margin-top: auto;
   padding-bottom: calc(2.2rem + env(safe-area-inset-bottom) + 24px);
 }
+
+/* ==================== GALERI PER PANTAI GESER SAMPING DI HP ==================== */
+/* Memberi jarak antar kelompok pantai pada halaman galeri */
+.galeri-grup {
+  margin-bottom: 1.8rem;
+}
+
+/* Judul nama pantai di atas deretan foto horizontal */
+.galeri-grup-judul {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.65rem;
+}
+
+@media (max-width: 720px) {
+  /* Mengubah grid galeri menjadi carousel geser samping (2 foto per layar) */
+  .galeri-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.7rem;
+    padding: 0.2rem 0.1rem 0.75rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .galeri-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Menjaga ukuran kartu foto agar pas 2 kolom dan tidak menyusut */
+  .galeri-grid figure {
+    flex: 0 0 calc(50% - 0.35rem);
+    min-width: 0;
+    scroll-snap-align: start;
+    transform: none !important;
+  }
+
+  .galeri-grid figcaption {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+}
