@@ -4,11 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Judul halaman diubah dari simbol & menjadi kata 'dan' agar lebih rapi -->
+  <!-- Judul halaman tanpa simbol & agar konsisten dan rapi -->
   <title>Homestay dan Penginapan — Wisata Pantai Kalurahan Kanigoro</title>
   <meta name="description"
     content="Daftar homestay dan penginapan nyaman di sekitar pantai Kalurahan Kanigoro, Saptosari, Gunungkidul.">
-  <!-- Menggunakan CSS v=48 agar desain elegan dan animasi halus langsung aktif -->
+  <!-- Menggunakan CSS v=48 agar desain elegan dan animasi halus aktif -->
   <link rel="stylesheet" href="style.css?v=48">
 </head>
 
@@ -28,7 +28,7 @@
   </nav>
 
   <main class="halaman-dalam hs-page-bg">
-    <!-- Dekorasi cahaya lembut di latar belakang agar tampilan tidak kaku -->
+    <!-- Dekorasi cahaya lembut di latar belakang -->
     <div class="hs-orb hs-orb-1" aria-hidden="true"></div>
     <div class="hs-orb hs-orb-2" aria-hidden="true"></div>
 
@@ -36,7 +36,7 @@
       <div class="wrap hs-wrap">
         <div class="section-head hs-anim-in">
           <span class="eyebrow">Akomodasi Wisata</span>
-          <!-- Judul utama tanpa simbol & keriting -->
+          <!-- Judul utama tanpa simbol & -->
           <h2>Homestay dan Penginapan</h2>
           <div class="divider-halus"></div>
           <p class="sub" id="sub-homestay" style="margin-top: 1rem;">
@@ -162,7 +162,7 @@
       return teks;
     }
 
-    // Menampilkan kartu kosong yang rapi saat data belum ada / error
+    // Menampilkan kartu kosong tanpa tombol navigasi duplikat karena sudah ada navbar
     function tampilkanKosongHomestay(ikon, badge, judul, pesan) {
       document.getElementById('wadah-homestay').innerHTML = `
         <div class="umkm-empty-card hs-anim-in">
@@ -170,10 +170,6 @@
           <span class="umkm-empty-badge">${amanHTML(badge)}</span>
           <h3>${amanHTML(judul)}</h3>
           <p>${amanHTML(pesan)}</p>
-          <div class="umkm-empty-actions">
-            <a href="index.html" class="btn-kartu btn-detail">Kembali ke Beranda</a>
-            <a href="info.html" class="btn-kartu btn-maps">Info dan Kontak Pantai</a>
-          </div>
         </div>
       `;
     }
